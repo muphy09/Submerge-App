@@ -1,6 +1,6 @@
 {
   "name": "submerge-proposal-builder",
-  "version": "3.5.1",
+  "version": "3.5.2",
   "description": "Submerge Proposal Builder",
   "main": "main.js",
   "scripts": {
