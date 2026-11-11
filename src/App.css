@@ -2,7 +2,7 @@
   --base-spacing: clamp(0.5rem, 1vw, 1.5rem);
   --app-sidebar-width: clamp(218px, 16.25vw, 268px);
   --header-offset: 0px;
-  --test-mode-banner-height: 30px;
+  --franchise-preview-banner-height: 30px;
 }
 
 .app {
@@ -10,13 +10,13 @@
   position: relative;
 }
 
-.app.app--test-mode {
-  --header-offset: var(--test-mode-banner-height);
+.app.app--franchise-preview {
+  --header-offset: var(--franchise-preview-banner-height);
 }
 
-.app--test-mode .navigation-bar {
-  top: var(--test-mode-banner-height);
-  height: calc(100dvh - var(--test-mode-banner-height));
+.app--franchise-preview .navigation-bar {
+  top: var(--franchise-preview-banner-height);
+  height: calc(100dvh - var(--franchise-preview-banner-height));
 }
 
 .app--with-navigation .app-route-shell {
@@ -32,24 +32,24 @@
   }
 }
 
-.app--test-mode .proposal-form {
+.app--franchise-preview .proposal-form {
   box-sizing: border-box;
-  padding-top: var(--test-mode-banner-height);
+  padding-top: var(--franchise-preview-banner-height);
 }
 
-.app--test-mode .proposal-view {
+.app--franchise-preview .proposal-view {
   box-sizing: border-box;
-  padding-top: calc(24px + var(--test-mode-banner-height));
+  padding-top: calc(24px + var(--franchise-preview-banner-height));
 }
 
-.app-test-mode-banner {
+.app-franchise-preview-banner {
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
   z-index: 9400;
   box-sizing: border-box;
-  height: var(--test-mode-banner-height);
+  height: var(--franchise-preview-banner-height);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -191,8 +191,8 @@
     --header-offset: 64px;
   }
 
-  .app.app--with-navigation.app--test-mode {
-    --header-offset: calc(64px + var(--test-mode-banner-height));
+  .app.app--with-navigation.app--franchise-preview {
+    --header-offset: calc(64px + var(--franchise-preview-banner-height));
   }
 
   .app--with-navigation .app-route-shell {
@@ -200,7 +200,7 @@
     margin-left: 0;
   }
 
-  .app--test-mode .nav-mobile-toggle {
-    top: calc(var(--test-mode-banner-height) + 11px);
+  .app--franchise-preview .nav-mobile-toggle {
+    top: calc(var(--franchise-preview-banner-height) + 11px);
   }
 }

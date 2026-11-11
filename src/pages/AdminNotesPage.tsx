@@ -1,3 +1,4 @@
+import { getFranchisePreview } from '../services/session';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
@@ -44,6 +45,7 @@ function getTextareaId(categoryKey: ProposalNoteCategoryKey, subcategory: Propos
 }
 
 function AdminNotesPage({ franchiseId, franchiseName, franchiseCode }: AdminNotesPageProps) {
+  const previewReadOnly = Boolean(getFranchisePreview());
   const navigate = useNavigate();
   const targetFranchiseId = franchiseId || getSessionFranchiseId();
   const targetFranchiseLabel =
@@ -380,7 +382,7 @@ function AdminNotesPage({ franchiseId, franchiseName, franchiseCode }: AdminNote
                                 type="button"
                                 className="pricing-chip-button ghost"
                                 onClick={() => handleResetNote(activeCategory.key, subcategory)}
-                                disabled={isDefaultValue}
+                                disabled={previewReadOnly || isDefaultValue}
                               >
                                 Reset to Default
                               </button>
@@ -388,6 +390,7 @@ function AdminNotesPage({ franchiseId, franchiseName, franchiseCode }: AdminNote
                             <label className="pricing-input-block" htmlFor={textareaId}>
                               <span className="pricing-input-block__label">Description shown to users</span>
                               <textarea
+                                  readOnly={previewReadOnly}
                                 id={textareaId}
                                 className="pricing-input admin-note-textarea"
                                 value={currentValue}
@@ -427,7 +430,7 @@ function AdminNotesPage({ franchiseId, franchiseName, franchiseCode }: AdminNote
                   <button
                     className={`pricing-chip-button ${!hasChanges || isLoading ? 'disabled' : ''}`}
                     type="button"
-                    disabled={!hasChanges || isLoading}
+                    disabled={previewReadOnly || !hasChanges || isLoading}
                     onClick={handleResetChanges}
                   >
                     Reset Changes

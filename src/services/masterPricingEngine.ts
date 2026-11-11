@@ -4,7 +4,7 @@
 
 import { Proposal, CostBreakdown, CostLineItem, PAPDiscounts, CustomOption } from '../types/proposal-new';
 import pricingData from './pricingData';
-import { buildAddOnItems, equipmentAllowsAddOns } from '../utils/addOns';
+import { ADD_ON_SUBCATEGORY, buildAddOnItems, equipmentAllowsAddOns } from '../utils/addOns';
 import { getPricingTaxRate } from './taxRate';
 import { CalculationModules } from './pricingEngineComplete';
 import { isBronzePricingTier } from './pricingTiers';
@@ -276,7 +276,7 @@ export class MasterPricingEngine {
           : item.description,
     }));
     equipmentItems = rebuildEquipmentTax([...equipmentItems, ...waterFeaturesAsEquipment,
-      ...(equipmentAllowsAddOns(equipment) ? buildAddOnItems('equipment', equipment.addOns) : []),
+      ...(equipmentAllowsAddOns(equipment) ? buildAddOnItems('equipment', equipment.addOns, 1) : []),
     ]);
     const interiorForPricing = isPpasEast
       ? { ...interiorFinish, hasWaterproofing: false }
@@ -286,7 +286,7 @@ export class MasterPricingEngine {
       interiorForPricing,
       equipment
     );
-    const interiorAddOnItems = buildAddOnItems('interiorFinish', interiorFinish.addOns);
+    const interiorAddOnItems = buildAddOnItems('interiorFinish', interiorFinish.addOns, interior.chargeArea);
     const interiorFinishItems = [...interior.labor, ...interior.material, ...interiorAddOnItems]
       .concat(buildCustomOptionItems(interiorFinish.customOptions, 'Interior Finish'));
     const cleanupItems = CalculationModules.Cleanup.calculateCleanupCost(poolSpecs, normalizedExcavation, tileCopingDecking);
@@ -487,7 +487,7 @@ export class MasterPricingEngine {
         interiorFinishItems.push({
           category: 'Interior Finish', description: 'Add-ons PAP Discount',
           unitPrice: amount, quantity: 1, total: amount,
-          details: { subcategory: 'Add-ons', addOnDiscount: true },
+          details: { subcategory: ADD_ON_SUBCATEGORY.interiorFinish, addOnDiscount: true },
         });
       }
 

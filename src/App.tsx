@@ -43,6 +43,8 @@ import { assertLoginAllowed, clearLoginAttempts, recordLoginFailure } from './se
 import { APP_SESSION_HEARTBEAT_INTERVAL_MS, heartbeatUserAppSession } from './services/appSession';
 import {
   DEFAULT_FRANCHISE_ID,
+  PREVIEW_ROLES,
+  type PreviewRole,
   type MasterImpersonation,
   type UserSession,
   clearSession,
@@ -292,12 +294,12 @@ function AppContent() {
   }, [appVersion]);
 
   useEffect(() => {
-    if (!session?.userId || session.isTestAccount) return;
+    if (!session?.userId) return;
     void reportCurrentUserAppVersion({
       userId: session.userId,
       version: appVersion,
     });
-  }, [appVersion, session?.isTestAccount, session?.userId]);
+  }, [appVersion, session?.userId]);
 
   useEffect(() => {
     if (!session?.userId || !window.electron?.checkForUpdates) return;
@@ -504,10 +506,8 @@ function AppContent() {
   const canAccessWorkflow =
     Boolean(effectiveSession?.franchiseId) &&
     (effectiveRole === 'owner' || effectiveRole === 'admin' || effectiveRole === 'bookkeeper');
-  const isMasterActingAsOwner =
-    isMaster &&
-    Boolean(masterImpersonation?.franchiseId) &&
-    (masterImpersonation?.actingRole || 'owner') === 'owner';
+  const isPreviewing = isMaster && Boolean(masterImpersonation?.franchiseId);
+  const previewRole = isPreviewing ? masterImpersonation?.actingRole || 'owner' : undefined;
 
   const scheduleNextMessagePrompt = useCallback(() => {
     setMessagePromptReady(false);
@@ -596,7 +596,7 @@ function AppContent() {
   }, []);
   const canSubmitFeedback =
     Boolean(session) &&
-    session?.isTestAccount !== true &&
+    !isPreviewing &&
     feedbackAvailable &&
     globalFeedbackEnabled &&
     !globalFeedbackEnabledLoading &&
@@ -632,8 +632,7 @@ function AppContent() {
   const adminPanelRequiresPin =
     isAdmin &&
     Boolean(effectiveSession?.franchiseId) &&
-    !isMasterActingAsOwner &&
-    effectiveSession?.isTestAccount !== true;
+    !isPreviewing;
   const { displayName } = useFranchiseAppName(effectiveSession?.franchiseId ?? null);
 
   useEffect(() => {
@@ -852,7 +851,7 @@ function AppContent() {
     }
   };
 
-  const handleActAsFranchise = useCallback(
+  const handlePreviewFranchise = useCallback(
     async (franchise: MasterFranchise) => {
       if (!franchise?.id) return;
       const next: MasterImpersonation = {
@@ -870,27 +869,20 @@ function AppContent() {
     [loadPricingForFranchise, navigate]
   );
 
-  const handleStopActing = useCallback(async () => {
+  const handlePreviewRoleChange = (role: PreviewRole) => {
+    if (!isPreviewing || !masterImpersonation || role === previewRole) return;
+    setShowAdminSettings(false);
+    saveMasterImpersonation({ ...masterImpersonation, actingRole: role });
+  };
+
+  const handleExitPreview = useCallback(async () => {
+    setShowAdminSettings(false);
     clearMasterImpersonation();
     setMasterImpersonation(null);
     const targetId = session?.franchiseId || DEFAULT_FRANCHISE_ID;
     await loadPricingForFranchise(targetId);
     navigate('/master', { replace: true });
   }, [loadPricingForFranchise, navigate, session?.franchiseId]);
-
-  const handleMasterFranchiseUpdated = useCallback((franchise: MasterFranchise) => {
-    if (!franchise?.id) return;
-    setMasterImpersonation((current) => {
-      if (!current || current.franchiseId !== franchise.id) return current;
-      const next: MasterImpersonation = {
-        ...current,
-        franchiseName: franchise.name || undefined,
-        franchiseCode: franchise.franchiseCode || undefined,
-      };
-      saveMasterImpersonation(next);
-      return next;
-    });
-  }, []);
 
   const handlePasswordReset = async (newPassword: string) => {
     await completePasswordReset(newPassword);
@@ -924,7 +916,7 @@ function AppContent() {
     scheduleNextMessagePrompt();
   }, [scheduleNextMessagePrompt]);
 
-  const showTestModeBanner = !isContractPrintPreviewRoute && effectiveSession?.isTestAccount === true;
+  const showPreviewBanner = !isContractPrintPreviewRoute && !showLogin && Boolean(previewRole);
 
   // Show navigation bar on main pages, hide it on proposal form/view pages
   const showNavigation =
@@ -945,12 +937,12 @@ function AppContent() {
     : null;
   useEffect(() => {
     if (showChangelogPrompt) return;
-    if (!effectiveSession || showLogin || showPasswordReset) return;
+    if (!effectiveSession || isPreviewing || showLogin || showPasswordReset) return;
     if (!['owner', 'admin', 'bookkeeper', 'designer'].includes(effectiveRole)) return;
     if (!hasPendingChangelog(appVersion)) return;
 
     setShowChangelogPrompt(true);
-  }, [appVersion, effectiveRole, effectiveSession, showChangelogPrompt, showLogin, showPasswordReset]);
+  }, [appVersion, effectiveRole, effectiveSession, isPreviewing, showChangelogPrompt, showLogin, showPasswordReset]);
 
   const openAdminPanelPrompt = useCallback(
     (options?: { targetPath?: string | null; cancelDestination?: string | null }) => {
@@ -1176,11 +1168,10 @@ function AppContent() {
   }, [canSubmitFeedback]);
 
   return (
-    <div className={`app${showTestModeBanner ? ' app--test-mode' : ''}${showNavigation ? ' app--with-navigation' : ''}`}>
-      {showTestModeBanner && (
-        <div className="app-test-mode-banner" role="status">
-          TEST MODE · {effectiveSession.franchiseName || effectiveSession.franchiseCode || 'Franchise'} ·{' '}
-          {String(effectiveSession.role || 'designer').toUpperCase()} · Live franchise settings are read-only
+    <div className={`app${showPreviewBanner ? ' app--franchise-preview' : ''}${showNavigation ? ' app--with-navigation' : ''}`}>
+      {showPreviewBanner && (
+        <div className="app-franchise-preview-banner" role="status">
+          Previewing {actingLabel} as {previewRole && PREVIEW_ROLES[previewRole]} · Read-only live data
         </div>
       )}
       {showNavigation && (
@@ -1189,30 +1180,32 @@ function AppContent() {
           onLogout={session ? handleLogout : undefined}
           onProfileSettings={session ? () => setShowProfileSettings(true) : undefined}
           isAdmin={isAdmin}
-          isMaster={isMaster}
+          isMaster={isMaster && !isPreviewing}
           franchiseId={effectiveSession?.franchiseId}
           showWorkflowTab={canAccessWorkflow}
           workflowUnreadCount={workflowUnreadCount}
-          messageUnreadCount={messageUnreadCount}
+          messageUnreadCount={isPreviewing ? 0 : messageUnreadCount}
           onAdminPanelClick={handleAdminPanelTabClick}
           onAdminSettings={isAdmin ? handleAdminSettingsClick : undefined}
           isAdminSettingsOpen={showAdminSettings}
           showFeedback={canSubmitFeedback && !isProposalBuilderRoute}
           onFeedback={handleOpenFeedbackModal}
           actingLabel={actingLabel}
-          onStopActing={actingLabel ? handleStopActing : undefined}
+          previewRole={previewRole}
+          onPreviewRoleChange={handlePreviewRoleChange}
+          onStopActing={actingLabel ? handleExitPreview : undefined}
           appVersion={displayAppVersion}
         />
       )}
       <div className="app-route-shell">
         {(isContractPrintPreviewRoute || (session && !showLogin)) && (
           <Suspense fallback={<RouteLoading />}>
-            <Routes>
+            <Routes key={isPreviewing ? `${masterImpersonation?.franchiseId}:${previewRole}` : 'signed-in'}>
               <Route
                 path="/"
                 element={<HomePage session={effectiveSession} />}
               />
-          <Route path="/messages" element={<MessagesPage session={session} />} />
+          <Route path="/messages" element={isPreviewing ? <Navigate to="/" replace /> : <MessagesPage session={session} />} />
           <Route
             path="/admin"
             element={
@@ -1229,11 +1222,10 @@ function AppContent() {
           <Route
             path="/admin/messages"
             element={
-              canRenderAdminPanel ? (
+              canRenderAdminPanel && !isPreviewing ? (
                 <MessagesPage
                   session={effectiveSession}
                   adminMode
-                  masterActingAsOwner={isMasterActingAsOwner}
                 />
               ) : <Navigate to="/" replace />
             }
@@ -1269,11 +1261,9 @@ function AppContent() {
           <Route
             path="/master"
             element={
-              isMaster ? <MasterPage
+              isMaster && !isPreviewing ? <MasterPage
                 session={session}
-                onActAsFranchise={handleActAsFranchise}
-                actingFranchiseId={masterImpersonation?.franchiseId}
-                onFranchiseUpdated={handleMasterFranchiseUpdated}
+                onPreviewFranchise={handlePreviewFranchise}
               /> : <Navigate to="/" replace />
             }
           />
@@ -1309,9 +1299,8 @@ function AppContent() {
         <div className="app-bottom-left-meta">
           {actingLabel && (
             <div className="app-acting">
-              <span className="app-acting-text">Acting as Owner for Franchise {actingLabel}</span>
-              <button className="app-acting-btn" type="button" onClick={handleStopActing}>
-                Stop Acting
+              <button className="app-acting-btn" type="button" onClick={handleExitPreview}>
+                Exit Preview
               </button>
             </div>
           )}
@@ -1449,7 +1438,7 @@ function AppContent() {
           onClose={handleCloseChangelogPrompt}
         />
       )}
-      {!isContractPrintPreviewRoute && !showLogin && !showPasswordReset && !showChangelogPrompt && messagePromptReady && (
+      {!isContractPrintPreviewRoute && !showLogin && !showPasswordReset && !showChangelogPrompt && !isPreviewing && messagePromptReady && (
         <MessageDetailModal
           message={pendingMessages[0] || null}
           mode="delivery"

@@ -1,3 +1,4 @@
+import { getFranchisePreview } from '../services/session';
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import {
@@ -34,6 +35,7 @@ import {
   type PricingModelRevisionSummary,
 } from '../services/pricingModelsAdapter';
 import { getDefaultCleanerIndex } from '../utils/cleanerDefaults';
+import { ADD_ON_SUBCATEGORY, type AddOnCategory } from '../utils/addOns';
 import { formatFiberglassSize, hasCompleteFiberglassSpecifications, type FiberglassSpecifications } from '../utils/fiberglass';
 import { normalizeEquipmentPackageOptions } from '../utils/equipmentPackages';
 import { slugifyMasonryFacingId } from '../utils/masonryFacing';
@@ -115,16 +117,16 @@ type ListConfig = {
   canRemove?: (entry: any, index: number) => boolean;
 };
 
-const addOnList = (category: 'equipment' | 'interiorFinish'): ListConfig => ({
-  title: 'Add-ons',
+const addOnList = (category: AddOnCategory): ListConfig => ({
+  title: ADD_ON_SUBCATEGORY[category],
   path: [category, 'addOns'],
   variant: 'table',
   addLabel: 'Add add-on',
   defaultItem: () => ({ id: crypto.randomUUID(), name: '', cost1: 0, cost2: 0, includeByDefault: false }),
   fields: [
     { key: 'name', label: 'Add-On Name', type: 'text' },
-    { key: 'cost1', label: 'Cost 1', type: 'number', prefix: '$' },
-    { key: 'cost2', label: 'Cost 2', type: 'number', prefix: '$' },
+    { key: 'cost1', label: category === 'interiorFinish' ? 'Cost 1 per sq ft' : 'Cost 1', type: 'number', prefix: '$' },
+    { key: 'cost2', label: category === 'interiorFinish' ? 'Cost 2 per sq ft' : 'Cost 2', type: 'number', prefix: '$' },
     { key: 'includeByDefault', label: 'Include by Default', type: 'boolean' },
   ],
 });
@@ -213,6 +215,7 @@ const PricingDataModal: React.FC<PricingDataModalProps> = ({ onClose, franchiseI
   const [activeListFieldRenameDraft, setActiveListFieldRenameDraft] = useState('');
   const [pricingModels, setPricingModels] = useState<any[]>([]);
   const [pricingModelRevisions, setPricingModelRevisions] = useState<PricingModelRevisionSummary[]>([]);
+  const previewReadOnly = Boolean(getFranchisePreview());
   const [viewingHistoricalRevision, setViewingHistoricalRevision] = useState<PricingModelRevisionSummary | null>(null);
   const [selectedModelId, setSelectedModelId] = useState<string | null>(() => {
     const meta = getActivePricingModelMeta();
@@ -525,6 +528,7 @@ const PricingDataModal: React.FC<PricingDataModalProps> = ({ onClose, franchiseI
   };
 
   const handleSaveModel = async () => {
+    if (previewReadOnly) return;
     if (viewingHistoricalRevision) {
       setSaveError('Historical pricing revisions are read-only. Return to the current revision to make changes.');
       return;
@@ -3229,7 +3233,7 @@ const PricingDataModal: React.FC<PricingDataModalProps> = ({ onClose, franchiseI
       {
         title: 'Interior Finish',
         groups: [
-          { title: 'Add-ons', lists: [addOnList('interiorFinish')] },
+          { title: ADD_ON_SUBCATEGORY.interiorFinish, lists: [addOnList('interiorFinish')] },
           {
             title: 'Prep & extras',
             scalars: [
@@ -4438,7 +4442,7 @@ const PricingDataModal: React.FC<PricingDataModalProps> = ({ onClose, franchiseI
     const isCostDifferent = isTierPathDifferent(field.path);
     const isDefaultDifferent = isTierPathDifferent(field.defaultEnabledPath);
     const isEnabledByDefault = Boolean(getValue(data, field.defaultEnabledPath));
-    const isReadOnly = Boolean(viewingHistoricalRevision);
+    const isReadOnly = (previewReadOnly || Boolean(viewingHistoricalRevision));
 
     const updateDefault = (enabled: boolean) => {
       if (isReadOnly) return;
@@ -5009,7 +5013,7 @@ const PricingDataModal: React.FC<PricingDataModalProps> = ({ onClose, franchiseI
           <button
             className={`pricing-chip-button ${!hasChanges || isInitializing ? 'disabled' : ''}`}
             type="button"
-            disabled={!selectedModelId || !hasChanges || isInitializing || Boolean(viewingHistoricalRevision)}
+            disabled={!selectedModelId || !hasChanges || isInitializing || (previewReadOnly || Boolean(viewingHistoricalRevision))}
             onClick={() => selectedModelId && void handleLoadModel(selectedModelId)}
           >
             Reset Changes
@@ -5017,7 +5021,7 @@ const PricingDataModal: React.FC<PricingDataModalProps> = ({ onClose, franchiseI
           <button
             className={`pricing-chip-button primary ${!hasChanges || isInitializing ? 'disabled' : ''}`}
             onClick={handleSaveModel}
-            disabled={!hasChanges || savingModel || isInitializing || Boolean(viewingHistoricalRevision)}
+            disabled={!hasChanges || savingModel || isInitializing || (previewReadOnly || Boolean(viewingHistoricalRevision))}
           >
             {savingModel
               ? 'Publishing...'
@@ -5122,7 +5126,7 @@ const PricingDataModal: React.FC<PricingDataModalProps> = ({ onClose, franchiseI
                         <input
                           type="checkbox"
                           checked={hideModelFromView}
-                          disabled={isInitializing}
+                          disabled={previewReadOnly || isInitializing}
                           onChange={(e) => {
                             setHideModelFromView(e.target.checked);
                             setHasChanges(true);
@@ -5137,7 +5141,7 @@ const PricingDataModal: React.FC<PricingDataModalProps> = ({ onClose, franchiseI
                     className="pricing-input"
                     value={modelName}
                     placeholder="'Black Friday', 'Summer Promo', etc."
-                    disabled={isInitializing}
+                    disabled={previewReadOnly || isInitializing}
                     onChange={(e) => {
                       setModelName(e.target.value);
                       setHasChanges(true);
@@ -5149,7 +5153,7 @@ const PricingDataModal: React.FC<PricingDataModalProps> = ({ onClose, franchiseI
                     className="pricing-chip-button ghost"
                     type="button"
                     onClick={handleCreateNewModel}
-                    disabled={isInitializing}
+                    disabled={previewReadOnly || isInitializing}
                   >
                     Create New Model
                   </button>
@@ -5157,7 +5161,7 @@ const PricingDataModal: React.FC<PricingDataModalProps> = ({ onClose, franchiseI
                     <button
                       className="pricing-chip-button"
                       type="button"
-                      disabled={!selectedModelId || activatedFlash || isInitializing}
+                      disabled={previewReadOnly || !selectedModelId || activatedFlash || isInitializing}
                       onClick={handleActivateSelected}
                     >
                       {activatedFlash ? 'Activated!' : 'Set Active'}
@@ -5170,7 +5174,7 @@ const PricingDataModal: React.FC<PricingDataModalProps> = ({ onClose, franchiseI
                     <button
                       className={`pricing-chip-button danger ${selectedModelIsDefault || isInitializing ? 'disabled' : ''}`}
                       type="button"
-                      disabled={!selectedModelId || selectedModelIsDefault || isInitializing}
+                      disabled={previewReadOnly || !selectedModelId || selectedModelIsDefault || isInitializing}
                       onClick={() => {
                         if (!selectedModelId || selectedModelIsDefault) return;
                         setConfirmDeleteModel({
@@ -5208,9 +5212,10 @@ const PricingDataModal: React.FC<PricingDataModalProps> = ({ onClose, franchiseI
           {saveError && <div className="pricing-model-error">{saveError}</div>}
 
           <div className="pricing-workspace">
-            <div
-              className={`pricing-workspace__center${viewingHistoricalRevision ? ' is-read-only-revision' : ''}`}
-              aria-readonly={viewingHistoricalRevision ? 'true' : undefined}
+            <fieldset
+              className={`pricing-workspace__center${previewReadOnly || viewingHistoricalRevision ? ' is-read-only-revision' : ''}`}
+              aria-readonly={previewReadOnly || viewingHistoricalRevision ? 'true' : undefined}
+              disabled={previewReadOnly}
             >
               {isInitializing ? (
                 <div className="pricing-empty">Loading pricing model data...</div>
@@ -5285,7 +5290,7 @@ const PricingDataModal: React.FC<PricingDataModalProps> = ({ onClose, franchiseI
                   </section>
                 </>
               )}
-            </div>
+            </fieldset>
 
             <aside className="pricing-workspace__rail pricing-workspace__rail--desktop">
               {selectedAdditionalFeatureEditor
@@ -5328,7 +5333,7 @@ const PricingDataModal: React.FC<PricingDataModalProps> = ({ onClose, franchiseI
                   <button
                     className={`pricing-chip-button ${!hasChanges || isInitializing ? 'disabled' : ''}`}
                     type="button"
-                    disabled={!selectedModelId || !hasChanges || isInitializing || Boolean(viewingHistoricalRevision)}
+                    disabled={!selectedModelId || !hasChanges || isInitializing || (previewReadOnly || Boolean(viewingHistoricalRevision))}
                     onClick={() => selectedModelId && void handleLoadModel(selectedModelId)}
                   >
                     Reset Changes
@@ -5336,7 +5341,7 @@ const PricingDataModal: React.FC<PricingDataModalProps> = ({ onClose, franchiseI
                   <button
                     className={`pricing-chip-button primary ${!hasChanges || isInitializing ? 'disabled' : ''}`}
                     onClick={handleSaveModel}
-                    disabled={!hasChanges || savingModel || isInitializing || Boolean(viewingHistoricalRevision)}
+                    disabled={!hasChanges || savingModel || isInitializing || (previewReadOnly || Boolean(viewingHistoricalRevision))}
                   >
                     {savingModel
                       ? 'Publishing...'

@@ -4,6 +4,11 @@ import { getSelectedEquipmentPackage, isFixedEquipmentPackage } from './equipmen
 
 export type AddOnCategory = 'equipment' | 'interiorFinish';
 
+export const ADD_ON_SUBCATEGORY: Record<AddOnCategory, string> = {
+  equipment: 'Add-ons',
+  interiorFinish: 'Add-ons (cost is per sq ft)',
+};
+
 export function equipmentAllowsAddOns(equipment: Equipment): boolean {
   const pkg = getSelectedEquipmentPackage(equipment);
   return !isFixedEquipmentPackage(pkg) || pkg?.allowAddOns !== false;
@@ -16,20 +21,20 @@ export function selectedAddOns(category: AddOnCategory, selections?: AddOnSelect
   return (pricingData[category].addOns || []).filter(item => ids.has(item.id));
 }
 
-export function buildAddOnItems(category: AddOnCategory, selections?: AddOnSelection[]): CostLineItem[] {
+export function buildAddOnItems(category: AddOnCategory, selections: AddOnSelection[] | undefined, quantity: number): CostLineItem[] {
   const label = category === 'equipment' ? 'Equipment' : 'Interior Finish';
   return selectedAddOns(category, selections).map(item => {
     if ([item.cost1, item.cost2].some(value => typeof value !== 'number' || !Number.isFinite(value) || value < 0)) {
       throw new Error(`Invalid add-on cost: ${item.name}`);
     }
-    const cost = item.cost1 + item.cost2;
+    const unitPrice = item.cost1 + item.cost2;
     return {
       category: label,
       description: item.name,
-      unitPrice: cost,
-      quantity: 1,
-      total: cost,
-      details: { subcategory: 'Add-ons', selectionId: `addon:${item.id}`, addOnId: item.id },
+      unitPrice,
+      quantity,
+      total: unitPrice * quantity,
+      details: { subcategory: ADD_ON_SUBCATEGORY[category], selectionId: `addon:${item.id}`, addOnId: item.id },
     };
   });
 }

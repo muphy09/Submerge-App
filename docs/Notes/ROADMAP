@@ -25,6 +25,9 @@ Immediate Changes -
 
 ## Notes:
 
+INT Finish colors should just be a list of the options, not a choice - do not transfer to contract
+
+
 Comparison view between different versions of proposals
 
 -------------------------------------

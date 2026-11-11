@@ -1,10 +1,11 @@
-import { getSessionFranchiseId, isTestSession, readSession } from './session';
+import { getSessionFranchiseId, readSession } from './session';
 import { proposalCacheEnvironment } from './proposalContext';
 
 // Keep receipts across sign-out, scoped to the account and workspace. Store only
 // a digest, never the contents of a potentially private sharing message.
 export async function collaborationNoteReceiptKey(proposalNumber: string, shareId: string, note: string) {
-  const scope = JSON.stringify([proposalCacheEnvironment(), isTestSession(), readSession()?.userId,
+  // Preserve the original receipt keys for live proposals.
+  const scope = JSON.stringify([proposalCacheEnvironment(), false, readSession()?.userId,
     getSessionFranchiseId(), proposalNumber, shareId, note.trim()]);
   const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(scope));
   return 'submerge.collaborationNoteSeen.v1.' + Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, '0')).join('');

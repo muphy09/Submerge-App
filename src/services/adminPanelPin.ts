@@ -1,3 +1,4 @@
+import { assertLiveFranchiseMutationAllowed } from './session';
 import {
   DEFAULT_ADMIN_PANEL_PIN,
   ADMIN_PANEL_PIN_LENGTH,
@@ -257,6 +258,7 @@ export async function saveAdminPanelPin(
   pin: string,
   options: { updatedBy?: string | null } = {}
 ) {
+  assertLiveFranchiseMutationAllowed();
   const normalizedPin = sanitizeAdminPanelPinInput(pin);
   if (normalizedPin.length !== ADMIN_PANEL_PIN_LENGTH) {
     throw new Error(`PIN must be exactly ${ADMIN_PANEL_PIN_LENGTH} digits.`);
@@ -278,6 +280,7 @@ export async function resetAdminPanelPin(
   franchiseId: string,
   options: { updatedBy?: string | null } = {}
 ) {
+  assertLiveFranchiseMutationAllowed();
   await saveFranchiseAdminPanelPin({
     franchiseId,
     adminPanelPin: null,

@@ -21,8 +21,6 @@ const testSession = {
   franchiseName: 'Playwright Franchise',
   franchiseCode: 'PWTEST',
   role: 'designer',
-  isTestAccount: true,
-  testAccountId: 'playwright-proposal-safety-account',
 };
 
 function encodeJwtPart(value: unknown) {
@@ -178,7 +176,7 @@ async function seedSessionAndProposals(window: Page, proposals: unknown[]) {
 }
 
 test('locks a partially loaded existing proposal and preserves its local file', async ({}, testInfo) => {
-  const proposalNumber = 'TEST-PWTEST-LOAD-GUARD';
+  const proposalNumber = 'PROP-PWTEST-LOAD-GUARD';
   const original = buildLocalProposal(proposalNumber, 'Protected Existing Customer', true);
   let electronApp: ElectronApplication | null = null;
 
@@ -217,7 +215,7 @@ test('locks a partially loaded existing proposal and preserves its local file', 
 });
 
 test('still opens and saves a normal existing proposal without changing its identity', async ({}, testInfo) => {
-  const proposalNumber = 'TEST-PWTEST-NORMAL-SAVE';
+  const proposalNumber = 'PROP-PWTEST-NORMAL-SAVE';
   const original = buildLocalProposal(proposalNumber, 'Normal Existing Customer');
   let electronApp: ElectronApplication | null = null;
 
@@ -258,8 +256,8 @@ test('still opens and saves a normal existing proposal without changing its iden
 });
 
 test('West contract revision choices stay with separate locally saved proposals', async ({}, testInfo) => {
-  const firstNumber = 'TEST-PWTEST-CONTRACT-CHOICE-A';
-  const secondNumber = 'TEST-PWTEST-CONTRACT-CHOICE-B';
+  const firstNumber = 'PROP-PWTEST-CONTRACT-CHOICE-A';
+  const secondNumber = 'PROP-PWTEST-CONTRACT-CHOICE-B';
   const oldRevision = `bundled:${testSession.franchiseId}:nc-gunite:r1`;
   const newRevision = 'remote-nc-gunite-r2';
   const makeProposal = (number: string, name: string) => ({
@@ -363,7 +361,7 @@ test('West contract revision choices stay with separate locally saved proposals'
 });
 
 test('does not display a positive historical price adjustment as negative customer savings', async ({}, testInfo) => {
-  const proposalNumber = 'TEST-PWTEST-SAVINGS-SUMMARY';
+  const proposalNumber = 'PROP-PWTEST-SAVINGS-SUMMARY';
   const proposal = buildPositiveHistoricalAdjustmentProposal(
     proposalNumber,
     'Savings Summary Regression Customer'
@@ -411,7 +409,7 @@ test('does not display a positive historical price adjustment as negative custom
 });
 
 test('fiberglass spa summary pairs its model with dimensions and combines approximate gallons', async ({}, testInfo) => {
-  const proposalNumber = 'TEST-PWTEST-FIBERGLASS-SUMMARY';
+  const proposalNumber = 'PROP-PWTEST-FIBERGLASS-SUMMARY';
   const base = buildLocalProposal(proposalNumber, 'Fiberglass Summary Customer');
   const proposal = {
     ...base,
@@ -467,7 +465,7 @@ test('fiberglass spa summary pairs its model with dimensions and combines approx
 });
 
 test('creates and saves a new proposal version with its own creation date', async ({}, testInfo) => {
-  const proposalNumber = 'TEST-PWTEST-NEW-VERSION';
+  const proposalNumber = 'PROP-PWTEST-NEW-VERSION';
   const original = buildLocalProposal(proposalNumber, 'Versioned Existing Customer');
   let electronApp: ElectronApplication | null = null;
 
@@ -517,7 +515,7 @@ test('creates and saves a new proposal version with its own creation date', asyn
 });
 
 test('shared recipient keeps owner correction controls locked and cached pricing unchanged', async ({}, testInfo) => {
-  const proposalNumber = 'TEST-PWTEST-SHARED-CORRECTION';
+  const proposalNumber = 'PROP-PWTEST-SHARED-CORRECTION';
   const original = buildLocalProposal(proposalNumber, 'Shared Correction Customer');
   const shared = {
     ...original,
@@ -529,7 +527,7 @@ test('shared recipient keeps owner correction controls locked and cached pricing
     pricing: { ...original.pricing, offContractTotal: 5_000 },
   };
   // --mode test has no backend; its cache environment is deliberately local.
-  const cacheKey = `submerge.sharedProposalCache.v1.local.test.${testSession.userId}.${proposalNumber}`;
+  const cacheKey = `submerge.sharedProposalCache.v1.local.live.${testSession.userId}.${proposalNumber}`;
   let electronApp: ElectronApplication | null = null;
 
   try {
@@ -573,7 +571,7 @@ test('shared recipient keeps owner correction controls locked and cached pricing
 });
 
 test('summary workflow starts closed and expands its version details', async ({}, testInfo) => {
-  const proposalNumber = 'TEST-PWTEST-SUMMARY-WORKFLOW';
+  const proposalNumber = 'PROP-PWTEST-SUMMARY-WORKFLOW';
   const original = buildLocalProposal(proposalNumber, 'Summary Layout Customer');
   const proposal = {
     ...original,

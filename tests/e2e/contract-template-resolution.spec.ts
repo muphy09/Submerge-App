@@ -1032,8 +1032,8 @@ test('West construction timing: older trees, signed contracts and new scratch/co
       contractOverrides: { p1_8: '10/18/2026', p1_9: '4/18/2027' },
     })));
   });
-  for (const result of results) {
-    expect(result.requiresReview).toBe(false);
+  for (const [index, result] of results.entries()) {
+    expect(result.requiresReview).toBe(index === 0);
     expect(result.patches).toEqual([]);
     expect(result.dateFields.map((field: any) => field.value)).toEqual(['10/18/2026', '4/18/2027']);
     expect(result.versions).toEqual([
@@ -1042,6 +1042,37 @@ test('West construction timing: older trees, signed contracts and new scratch/co
     ]);
   }
 });
+
+for (const accept of [true, false]) {
+  test(`West construction timing: an existing proposal can ${accept ? 'apply' : 'decline'} the update`, async ({ page }) => {
+    await setup(page, { westContract: true, newTreeTimingRevision: true });
+    await page.evaluate(() => {
+      const fixture = (window as any).contractFixture;
+      Object.assign(fixture.storedProposals.get(fixture.proposal.proposalNumber), {
+        createdDate: '2026-09-23T00:00:00.000Z', contractTemplateRevisionId: undefined,
+        contractOverrides: { p1_8: '10/18/2026', p1_9: '4/18/2027' },
+      });
+      fixture.remountSummary();
+    });
+    const viewContract = page.getByRole('button', { name: /View Contract/ });
+    const dialog = page.getByRole('dialog');
+    const dateFields = page.locator('[data-field-id="p1_8"], [data-field-id="p1_9"]');
+    await viewContract.click();
+    await expect(dialog).toContainText('The start and completion date fields are replaced');
+    await expect(dialog).toContainText('8–12 weeks from the dig date');
+    await dialog.getByRole('button', { name: accept ? 'Apply Update' : 'Keep Current', exact: true }).click();
+    await expect(page.locator('[data-field-id="p1_36"] input')).toBeVisible();
+    await expect(dateFields).toHaveCount(accept ? 0 : 2);
+    const saved = await page.evaluate(() => (window as any).contractFixture.saved.at(-1));
+    expect(saved.contractRevisionReview.decision).toBe(accept ? 'upgraded' : 'declined');
+    expect(saved.contractTemplateRevisionId).toBe(accept ? 'west-nc-gunite-r3' : 'west-nc-gunite-r2');
+    await page.getByRole('button', { name: 'Close contract' }).click();
+    await viewContract.click();
+    await expect(page.locator('[data-field-id="p1_36"] input')).toBeVisible();
+    await expect(dialog).toHaveCount(0);
+    await expect(dateFields).toHaveCount(accept ? 0 : 2);
+  });
+}
 
 test('West construction timing: East ignores the marker even in a master proposal', async ({ page }) => {
   await setup(page, { newTreeTimingRevision: true });
@@ -1102,7 +1133,7 @@ test('West construction timing: opening and saving an old proposal never marks i
   expect(await page.evaluate(() => (window as any).contractFixture.saved.at(-1)?.westConstructionTimingVersion)).toBeUndefined();
 });
 
-test('West construction timing: an older client and an unmarked future-dated proposal both retain the legacy head', async ({ page }) => {
+test('West construction timing: an unmarked future-dated proposal is offered the update while older clients retain the legacy head', async ({ page }) => {
   await setup(page, { newTreeTimingRevision: true });
   const result = await page.evaluate(async (west) => {
     const check = await (window as any).contractFixture.check({
@@ -1118,9 +1149,9 @@ test('West construction timing: an older client and an unmarked future-dated pro
     return { check: check.check, legacyCurrent: template.current_revision_id, legacyInferred: atCreation.at(-1)?.id };
   }, west);
   expect(result.check.pinned.revisionId).toBe('west-nc-gunite-r2');
-  expect(result.check.latest.revisionId).toBe('west-nc-gunite-r2');
-  expect(result.check.requiresReview).toBe(false);
-  expect(result.check.changeNotes).toEqual([]);
+  expect(result.check.latest.revisionId).toBe('west-nc-gunite-r3');
+  expect(result.check.requiresReview).toBe(true);
+  expect(result.check.changeNotes).toHaveLength(1);
   expect(result.legacyCurrent).toBe('west-nc-gunite-r2');
   expect(result.legacyInferred).toBe('west-nc-gunite-r2');
 });

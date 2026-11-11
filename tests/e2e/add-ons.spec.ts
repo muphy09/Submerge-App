@@ -36,6 +36,8 @@ test('admin edits independent add-on catalogs, both costs, defaults and package 
   await page.getByRole('button', { name: /^IF Interior Finish$/ }).click();
   const interiorTable = page.locator('.pricing-table').filter({ hasText: 'Add-On Name' });
   await expect(interiorTable).toContainText('Finish Fixture Add-on');
+  await expect(interiorTable).toContainText('Cost 1 per sq ft');
+  await expect(interiorTable).toContainText('Cost 2 per sq ft');
   await expect(interiorTable).not.toContainText('Updated Equipment Add-on');
   await page.evaluate(() => (window as any).saveAddOnPricing());
   await expect.poll(() => page.evaluate(() => (window as any).savedAddOnPricing?.equipment?.addOns?.[0]?.cost1)).toBe(175);
@@ -63,7 +65,10 @@ test('equipment cards toggle, show actual price impact, respect packages and sur
 test('interior finish add-ons remain available with fiberglass and show price impact', async ({ page }, testInfo) => {
   await page.goto(`${url}?view=interiorFinish&fiberglass=1`);
   const block = page.getByTestId('interiorFinish-add-ons');
+  await expect(block.getByRole('heading', { name: 'Add-ons (cost is per sq ft)', exact: true })).toBeVisible();
   await expect(block.getByRole('switch', { name: 'Finish Fixture Add-on', exact: true })).toBeChecked();
+  const lineItem = await page.evaluate(() => (window as any).getAddOnProposal().costBreakdown.interiorFinish.find((item: any) => item.details?.addOnId === 'i1'));
+  expect(lineItem).toMatchObject({ quantity: 877.5, unitPrice: 0.5, total: 438.75 });
   await block.getByRole('button', { name: 'Show Price Impact for Finish Fixture Add-on', exact: true }).click();
   await expect(page.getByRole('dialog', { name: 'Price Impact for Finish Fixture Add-on', exact: true })).toContainText(/Finish Fixture Add[ -]On/i);
   await page.keyboard.press('Escape');
@@ -102,7 +107,9 @@ test('COGS groups selected add-ons under their own subcategory', async ({ page }
   const details = page.locator('.cogs-report-page--detail');
   await expect(details).toContainText('Equipment Fixture Add-on');
   await expect(details).toContainText('Finish Fixture Add-on');
-  await expect(details.getByText('Add-ons', { exact: true })).toHaveCount(2);
+  await expect(details.getByText('Add-ons', { exact: true })).toHaveCount(1);
+  await expect(details.getByText('Add-ons (cost is per sq ft)', { exact: true })).toBeVisible();
+  await expect(details).toContainText('$500.00');
   await expect(details).not.toContainText('Second Equipment Add-on');
   await details.screenshot({ path: testInfo.outputPath('add-ons-cogs.png') });
 });

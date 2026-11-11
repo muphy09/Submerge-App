@@ -248,6 +248,7 @@ export async function listMessageRecipientOptions(
 }
 
 export async function confirmFranchiseMessage(messageId: string) {
+  assertLiveFranchiseMutationAllowed();
   const supabase = requireSupabase();
   const { data, error } = await supabase.rpc('confirm_franchise_message', {
     p_message_id: messageId,

@@ -1431,7 +1431,7 @@ export class InteriorFinishCalculations {
     poolSpecs: PoolSpecs,
     interiorFinish: InteriorFinish,
     equipment?: Equipment
-  ): { labor: CostLineItem[]; material: CostLineItem[]; waterTruck: CostLineItem[] } {
+  ): { labor: CostLineItem[]; material: CostLineItem[]; waterTruck: CostLineItem[]; chargeArea: number } {
     const laborItems: CostLineItem[] = [];
     const materialItems: CostLineItem[] = [];
     const waterTruckItems: CostLineItem[] = [];
@@ -1440,14 +1440,14 @@ export class InteriorFinishCalculations {
     const isGuniteSpa = poolSpecs.spaType === 'gunite';
 
     if (!hasPoolDefinition(poolSpecs)) {
-      return { labor: laborItems, material: materialItems, waterTruck: waterTruckItems };
+      return { labor: laborItems, material: materialItems, waterTruck: waterTruckItems, chargeArea: 0 };
     }
 
+    const interiorArea =
+      ((poolSpecs.shallowDepth + poolSpecs.endDepth) / 2) * poolSpecs.perimeter + poolSpecs.surfaceArea;
+    const chargeArea = isFiberglass ? interiorArea : Math.max(interiorArea, prices.minimumChargeSqft ?? 850);
+
     if (!isFiberglass) {
-      // Interior area from sheet: ((shallow+end)/2 * perimeter) + surfaceArea
-      const interiorArea =
-        ((poolSpecs.shallowDepth + poolSpecs.endDepth) / 2) * poolSpecs.perimeter + poolSpecs.surfaceArea;
-      const chargeArea = Math.max(interiorArea, prices.minimumChargeSqft ?? 850);
       const finish = this.getFinish(prices, interiorFinish.finishType);
       const finishName = finish?.name || interiorFinish.finishType || 'Interior Finish';
       const materialRate = finish?.costPerSqft ?? 0;
@@ -1609,7 +1609,7 @@ export class InteriorFinishCalculations {
       });
     }
 
-    return { labor: laborItems, material: materialItems, waterTruck: waterTruckItems };
+    return { labor: laborItems, material: materialItems, waterTruck: waterTruckItems, chargeArea };
   }
   private static getFinish(prices: any, finishType: string | undefined) {
     if (!finishType) return undefined;

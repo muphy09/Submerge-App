@@ -292,6 +292,12 @@
   position: relative;
 }
 
+fieldset.pricing-workspace__center {
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+
 .pricing-workspace__center.is-read-only-revision::before {
   content: 'Historical revision — read-only';
   display: block;
@@ -302,6 +308,10 @@
   background: #fff8e7;
   color: #76520f;
   font-weight: 700;
+}
+
+.pricing-workspace__center.is-read-only-revision:disabled::before {
+  content: 'Franchise preview — read-only';
 }
 
 .pricing-revision-history__list {

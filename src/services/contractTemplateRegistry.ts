@@ -1,5 +1,6 @@
 import type { Proposal, ProposalWorkflowActor } from '../types/proposal-new';
 import { getSupabaseClient } from './supabaseClient';
+import { isVersionPermanentlyLocked } from './proposalWorkflow';
 import { DEFAULT_FRANCHISE_ID, getSessionFranchiseCode, getSessionFranchiseId } from './session';
 import {
   type ContractTemplate,
@@ -335,17 +336,18 @@ function currentRevisionRow(catalog: RemoteCatalog, proposal: Proposal, west: bo
       revision = legacy[legacy.length - 1];
       if (!revision) throw new Error('The historical contract revision could not be found.');
     }
-    const eligible = catalog.revisions.filter((row) => {
+    const timingRevisions = catalog.revisions.filter((row) => {
       if (row.contract_template_id !== templateRow.id) return false;
       const rules = revisionRules(row, true);
       return rules.newProposalTreesOnly === true &&
-        rules.westConstructionTimingVersion === 'permit-and-dig-v1' &&
-        proposal.westConstructionTimingVersion === rules.westConstructionTimingVersion;
+        rules.westConstructionTimingVersion === 'permit-and-dig-v1';
     }).sort((left, right) => left.revision_number - right.revision_number);
-    // New-tree-only revisions are published without advancing the legacy head.
-    // Older installed clients therefore never offer them to existing contracts.
-    const newTreeRevision = eligible[eligible.length - 1];
-    if (newTreeRevision && newTreeRevision.revision_number > revision.revision_number) revision = newTreeRevision;
+    const timingRevision = timingRevisions[timingRevisions.length - 1];
+    const useTiming = proposal.westConstructionTimingVersion === 'permit-and-dig-v1' ||
+      !isVersionPermanentlyLocked(proposal);
+    if (useTiming && timingRevision && timingRevision.revision_number > revision.revision_number) {
+      revision = timingRevision;
+    }
   }
   return { templateRow, revision };
 }
@@ -373,6 +375,7 @@ export async function checkProposalContractRevision(proposal: Proposal): Promise
     throw new Error('A current contract template has not been published for this proposal type. The saved revision was not changed.');
   }
   if (!current) return null;
+  const currentRules = revisionRules(current.revision, west);
   const latest = await descriptorFromRemote(current.templateRow, current.revision, west);
   const createdAt = Date.parse(String(proposal.createdDate || ''));
   let saved = proposal.contractTemplateRevisionId
@@ -387,7 +390,9 @@ export async function checkProposalContractRevision(proposal: Proposal): Promise
       const publishedAt = Date.parse(String(revisionRules(row, true).effectivePublishedAt || ''));
       return Number.isFinite(createdAt) && Number.isFinite(publishedAt) && publishedAt <= createdAt;
     });
-    const revision = revisionRules(current.revision, true).newProposalTreesOnly
+    // Infer the original revision for unpinned existing proposals before offering an update.
+    const revision = currentRules.newProposalTreesOnly &&
+      proposal.westConstructionTimingVersion === currentRules.westConstructionTimingVersion
       ? current.revision
       : atCreation[atCreation.length - 1] || history[0];
     if (revision) saved = { template: current.templateRow, revision };
@@ -411,15 +416,21 @@ export async function checkProposalContractRevision(proposal: Proposal): Promise
     proposal.contractRevisionReview?.decision === 'declined' &&
     (proposal.contractRevisionReview.latestRevisionId === latest.revisionId ||
       proposal.contractRevisionReview.latestRevisionId === latest.legacyBundledId);
+  const timingUpdate = west && currentRules.newProposalTreesOnly &&
+    currentRules.westConstructionTimingVersion === 'permit-and-dig-v1';
   const changeNotes = changed && pinned.templateId === latest.templateId
     ? catalog.revisions
         .filter((row) => row.contract_template_id === latest.templateId &&
           row.revision_number > pinned.revisionNumber && row.revision_number <= latest.revisionNumber &&
           (!west || !revisionRules(row, true).newProposalTreesOnly ||
             proposal.westConstructionTimingVersion === revisionRules(row, true).westConstructionTimingVersion))
+        .filter((row) => !(timingUpdate && row.id === current.revision.id))
         .sort((left, right) => left.revision_number - right.revision_number)
         .flatMap((row) => revisionRules(row, west).changeNotes || [])
     : [];
+  if (changed && timingUpdate) {
+    changeNotes.push('The start and completion date fields are replaced with estimated construction timing: 2–4 weeks after the permit is issued and full HOA approval is received, and 8–12 weeks from the dig date.');
+  }
   return {
     pinned,
     latest,

@@ -40,7 +40,7 @@ import {
 } from '../utils/costBreakdownSubcategories';
 import { isOffContractLineItem } from '../utils/offContractLineItems';
 import { listAllVersions, ORIGINAL_VERSION_ID } from '../utils/proposalVersions';
-import { isMasterActingAsOwnerSession, type UserSession } from '../services/session';
+import { getFranchisePreview, type UserSession } from '../services/session';
 import './WorkflowPage.css';
 
 type WorkflowPageProps = {
@@ -529,7 +529,7 @@ function WorkflowPage({ session, cloudIssue }: WorkflowPageProps) {
   const navigate = useNavigate();
   const { proposalNumber } = useParams();
   const isOffline = cloudIssue === 'no-internet' || cloudIssue === 'server-issue';
-  const isMasterInspection = isMasterActingAsOwnerSession();
+  const isMasterInspection = Boolean(getFranchisePreview());
   const inspectionDisabledReason = isMasterInspection
     ? 'Master inspection mode is read-only.'
     : undefined;

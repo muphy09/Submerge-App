@@ -2,7 +2,7 @@ import { useEffect, useState, type ReactNode } from 'react';
 import type { AddOnSelection } from '../types/proposal-new';
 import pricingData from '../services/pricingData';
 import { subscribeToPricingData } from '../services/pricingDataStore';
-import type { AddOnCategory } from '../utils/addOns';
+import { ADD_ON_SUBCATEGORY, type AddOnCategory } from '../utils/addOns';
 import type { ProposalNoteOverrides } from '../utils/proposalNotes';
 import ProposalNote from './ProposalNote';
 
@@ -20,7 +20,7 @@ export default function AddOnsSection({ category, selections, onChange, allowed 
   return (
     <div className="spec-block tile-additional-options-block" data-testid={`${category}-add-ons`}>
       <div className="spec-block-header">
-        <h2 className="spec-block-title">Add-ons</h2>
+        <h2 className="spec-block-title">{ADD_ON_SUBCATEGORY[category]}</h2>
         <ProposalNote categoryKey={category} subcategoryId="addOns" overrides={noteOverrides} />
       </div>
       {!allowed && <p>Add-ons are unavailable with this equipment package.</p>}

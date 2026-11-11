@@ -19,7 +19,6 @@ localStorage.setItem(
     franchiseId,
     franchiseCode: 'PWTEST',
     role: 'designer',
-    isTestAccount: true,
   })
 );
 

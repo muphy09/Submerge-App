@@ -1,6 +1,13 @@
 import { normalizeUserCommissionRates, type UserCommissionRates } from './userCommissionRates';
 
 export type UserRole = 'master' | 'owner' | 'admin' | 'bookkeeper' | 'designer';
+export const PREVIEW_ROLES = {
+  owner: 'Owner',
+  admin: 'Admin',
+  bookkeeper: 'Book Keeper',
+  designer: 'Designer',
+} as const;
+export type PreviewRole = keyof typeof PREVIEW_ROLES;
 
 export type UserSession = Partial<UserCommissionRates> & {
   userId?: string;
@@ -16,15 +23,13 @@ export type UserSession = Partial<UserCommissionRates> & {
   approvalMarginThresholdPercent?: number;
   discountAllowanceThresholdPercent?: number;
   alwaysRequireApproval?: boolean;
-  isTestAccount?: boolean;
-  testAccountId?: string;
 };
 
 export type MasterImpersonation = {
   franchiseId: string;
   franchiseName?: string;
   franchiseCode?: string;
-  actingRole?: UserRole;
+  actingRole?: PreviewRole;
   startedAt?: string;
 };
 
@@ -33,8 +38,7 @@ export const MASTER_IMPERSONATION_KEY = 'submerge-master-impersonation';
 export const REMOTE_SIGNOUT_NOTICE_KEY = 'submerge-remote-signout-notice';
 export const DEFAULT_FRANCHISE_ID = 'default';
 export const MASTER_IMPERSONATION_UPDATED_EVENT = 'submerge-master-impersonation-updated';
-export const TEST_MODE_LIVE_SETTINGS_READ_ONLY_MESSAGE =
-  'Test Mode uses live franchise settings as read-only data. This change was not applied.';
+export const FRANCHISE_PREVIEW_READ_ONLY_MESSAGE = 'Live franchise data is read-only in Preview.';
 export let sessionContextGeneration = 0;
 
 function emitMasterImpersonationUpdate(impersonation: MasterImpersonation | null) {
@@ -48,7 +52,9 @@ export function readSession(): UserSession | null {
   if (typeof localStorage === 'undefined') return null;
   try {
     const raw = localStorage.getItem(SESSION_STORAGE_KEY);
-    return raw ? (JSON.parse(raw) as UserSession) : null;
+    const saved = raw ? JSON.parse(raw) as UserSession & { isTestAccount?: boolean } : null;
+    // Discard cached sessions created by older versions for retired accounts.
+    return saved?.isTestAccount ? null : saved;
   } catch (error) {
     console.warn('Unable to read saved session:', error);
     return null;
@@ -60,7 +66,7 @@ export function saveSession(session: UserSession) {
   // session. Only a change of authority invalidates in-flight proposal work.
   const identity = (value: UserSession | null) => JSON.stringify([
     value?.userId, value?.userEmail, value?.appSessionId, value?.role,
-    value?.franchiseId, value?.isTestAccount === true, value?.testAccountId,
+    value?.franchiseId,
   ]);
   if (identity(readSession()) !== identity(session)) sessionContextGeneration++;
   if (typeof localStorage === 'undefined') return;
@@ -100,7 +106,11 @@ export function readMasterImpersonation(): MasterImpersonation | null {
     const raw = localStorage.getItem(MASTER_IMPERSONATION_KEY);
     const parsed = raw ? (JSON.parse(raw) as MasterImpersonation) : null;
     if (!parsed?.franchiseId) return null;
-    return parsed;
+    return {
+      ...parsed,
+      actingRole: parsed.actingRole && Object.prototype.hasOwnProperty.call(PREVIEW_ROLES, parsed.actingRole)
+        ? parsed.actingRole : 'owner',
+    };
   } catch (error) {
     console.warn('Unable to read master impersonation:', error);
     return null;
@@ -109,12 +119,16 @@ export function readMasterImpersonation(): MasterImpersonation | null {
 
 export function saveMasterImpersonation(impersonation: MasterImpersonation) {
   if (typeof localStorage === 'undefined') return;
+  const previous = readMasterImpersonation();
+  if (previous?.franchiseId !== impersonation.franchiseId ||
+      previous?.actingRole !== (impersonation.actingRole || 'owner')) sessionContextGeneration++;
   localStorage.setItem(MASTER_IMPERSONATION_KEY, JSON.stringify(impersonation));
   emitMasterImpersonationUpdate(impersonation);
 }
 
 export function clearMasterImpersonation() {
   if (typeof localStorage === 'undefined') return;
+  if (readMasterImpersonation()) sessionContextGeneration++;
   localStorage.removeItem(MASTER_IMPERSONATION_KEY);
   emitMasterImpersonationUpdate(null);
 }
@@ -135,18 +149,16 @@ export function isMasterSession(): boolean {
   return (readSession()?.role || '').toLowerCase() === 'master';
 }
 
-export function isTestSession(): boolean {
-  return readSession()?.isTestAccount === true;
+export function getFranchisePreview() {
+  return isMasterSession() ? readMasterImpersonation() : null;
 }
 
 export function assertLiveFranchiseMutationAllowed() {
-  if (isTestSession()) throw new Error(TEST_MODE_LIVE_SETTINGS_READ_ONLY_MESSAGE);
+  if (getFranchisePreview()) throw new Error(FRANCHISE_PREVIEW_READ_ONLY_MESSAGE);
 }
 
-export function isMasterActingAsOwnerSession(): boolean {
-  if (!isMasterSession()) return false;
-  const impersonation = readMasterImpersonation();
-  return Boolean(impersonation?.franchiseId) && (impersonation?.actingRole || 'owner') === 'owner';
+export function canCreatePracticeProposal() {
+  return Boolean(getFranchisePreview() && readSession()?.userId);
 }
 
 export function updateSession(partial: Partial<UserSession>): UserSession | null {

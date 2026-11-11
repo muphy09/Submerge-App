@@ -1,12 +1,12 @@
 import { getEnvVar } from './env';
-import { getSessionFranchiseId, isTestSession, readSession, sessionContextGeneration } from './session';
+import { getSessionFranchiseId, getSessionRole, readSession, sessionContextGeneration } from './session';
 
 // An identity is captured before asynchronous work, never reconstructed at commit time.
 export function captureProposalContext(): string {
   const session = readSession();
   return JSON.stringify([getEnvVar('VITE_SUPABASE_URL') || 'local',
     session?.userId, session?.appSessionId, session?.role, getSessionFranchiseId(),
-    isTestSession(), session?.testAccountId, session?.userEmail, sessionContextGeneration]);
+    getSessionRole(), session?.userEmail, sessionContextGeneration]);
 }
 
 export function assertProposalContext(context: string) {

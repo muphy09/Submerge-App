@@ -1,3 +1,10 @@
+## [3.5.2] - 11/11/26
+### Interior Finish Add-Ons
+- Changed cost columns to bill per sq ft of the billable interior finish area
+### Backend
+- Reworked test accounts and franchise preview for greatly improved testing
+- Admin Pricing Panel UI refresh framework completed
+-----
 ## [3.5.1] - 10/29/26
 ### Pricing Model Update
 - Introduced a new subcategory inside Equipment and Interior Finish: Add-ons

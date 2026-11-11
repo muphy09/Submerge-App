@@ -31,9 +31,9 @@ const fixturePricing = {
       { id: 'restricted', name: 'Restricted Package', mode: 'fixed', enabled: true, basePrice: 1000, allowAddOns: false },
     ],
   },
-  interiorFinish: { addOns: [
-    { id: 'i1', name: 'Finish Fixture Add-on', cost1: 200, cost2: 25, includeByDefault: true },
-    { id: 'i2', name: 'Second Finish Add-on', cost1: 20, cost2: 30, includeByDefault: false },
+  interiorFinish: { minimumChargeSqft: 1000, addOns: [
+    { id: 'i1', name: 'Finish Fixture Add-on', cost1: 0.35, cost2: 0.15, includeByDefault: true },
+    { id: 'i2', name: 'Second Finish Add-on', cost1: 0.2, cost2: 0.3, includeByDefault: false },
   ] },
 };
 (window as any).electron = {

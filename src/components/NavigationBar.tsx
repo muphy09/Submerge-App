@@ -11,6 +11,7 @@ import FeedbackLauncher from './FeedbackLauncher';
 import { useFranchiseAppName } from '../hooks/useFranchiseAppName';
 import { useFranchiseCapability } from '../hooks/useFranchiseCapability';
 import { getCollaborationAttentionCount, isCollaborationAvailable } from '../services/proposalCollaboration';
+import { PREVIEW_ROLES, type PreviewRole } from '../services/session';
 import './NavigationBar.css';
 
 interface NavigationBarProps {
@@ -29,6 +30,8 @@ interface NavigationBarProps {
   showFeedback?: boolean;
   onFeedback?: () => void;
   actingLabel?: string | null;
+  previewRole?: PreviewRole;
+  onPreviewRoleChange?: (role: PreviewRole) => void;
   onStopActing?: () => void;
   appVersion?: string;
 }
@@ -113,6 +116,8 @@ function NavigationBar({
   showFeedback = false,
   onFeedback,
   actingLabel,
+  previewRole,
+  onPreviewRoleChange,
   onStopActing,
   appVersion,
 }: NavigationBarProps) {
@@ -125,7 +130,7 @@ function NavigationBar({
   const { enabled: collaborationCapability } = useFranchiseCapability('sharedProposals', franchiseId);
   const [dashboardAttention, setDashboardAttention] = useState(0);
   useEffect(() => {
-    if (!franchiseId || !collaborationCapability) { setDashboardAttention(0); return; }
+    if (previewRole || !franchiseId || !collaborationCapability) { setDashboardAttention(0); return; }
     let canceled = false;
     const refresh = async () => {
       try {
@@ -138,7 +143,7 @@ function NavigationBar({
     const interval = window.setInterval(() => { if (document.visibilityState !== 'hidden') void refresh(); }, 30000);
     window.addEventListener('focus', refresh);
     return () => { canceled = true; window.clearInterval(interval); window.removeEventListener('focus', refresh); };
-  }, [collaborationCapability, franchiseId]);
+  }, [collaborationCapability, franchiseId, previewRole]);
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
@@ -157,13 +162,23 @@ function NavigationBar({
   }, [location.pathname]);
 
   useEffect(() => {
-    if (!drawerOpen) return;
+    if (menuOpen && previewRole) {
+      menuRef.current?.querySelector<HTMLButtonElement>('[aria-checked="true"]')?.focus();
+    }
+  }, [menuOpen, previewRole]);
+
+  useEffect(() => {
+    if (!drawerOpen && !menuOpen) return;
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setDrawerOpen(false);
+      if (event.key !== 'Escape') return;
+      if (menuOpen) {
+        setMenuOpen(false);
+        menuRef.current?.querySelector('button')?.focus();
+      } else setDrawerOpen(false);
     };
     document.addEventListener('keydown', handleKeyDown);
     return () => document.removeEventListener('keydown', handleKeyDown);
-  }, [drawerOpen]);
+  }, [drawerOpen, menuOpen]);
 
   const linkClassName = ({ isActive }: { isActive: boolean }) =>
     isActive ? 'nav-link active' : 'nav-link';
@@ -248,7 +263,7 @@ function NavigationBar({
               <span className="nav-link-content">Dashboard{dashboardAttention > 0 && <span className="nav-unread-pill">{dashboardAttention}</span>}</span>
             </NavLink>
 
-            <NavLink
+            {!previewRole && <NavLink
               to="/messages"
               className={linkClassName}
               data-navigation-label="Messages"
@@ -262,7 +277,7 @@ function NavigationBar({
                 <span>Messages</span>
                 {messageUnreadCount > 0 && <span className="nav-unread-pill">{messageUnreadCount}</span>}
               </span>
-            </NavLink>
+            </NavLink>}
 
             {showWorkflowTab && (
               <NavLink
@@ -350,11 +365,10 @@ function NavigationBar({
 
           {actingLabel && onStopActing && (
             <div className="nav-acting-block">
-              <span className="nav-acting-label">Acting for {actingLabel}</span>
               <button
                 className="nav-link nav-action-link"
                 type="button"
-                data-navigation-label="Stop Acting"
+                data-navigation-label="Exit Preview"
                 onMouseEnter={showNavItemTooltip}
                 onMouseLeave={hideNavItemTooltip}
                 onFocus={showNavItemTooltip}
@@ -362,7 +376,7 @@ function NavigationBar({
                 onClick={onStopActing}
               >
                 <NavigationIcon name="exit" />
-                <span className="nav-link-content">Stop Acting</span>
+                <span className="nav-link-content">Exit Preview</span>
               </button>
             </div>
           )}
@@ -373,18 +387,53 @@ function NavigationBar({
           <div className="nav-footer-actions">
             <div className="nav-right" ref={menuRef}>
               <button
-                className="nav-avatar"
+                className={previewRole ? 'nav-avatar nav-avatar--preview' : 'nav-avatar'}
                 type="button"
-                aria-label="Profile Settings"
+                aria-label={previewRole ? `Preview role: ${PREVIEW_ROLES[previewRole]}` : 'Profile Settings'}
                 aria-haspopup="menu"
                 aria-expanded={menuOpen}
                 onClick={() => setMenuOpen((open) => !open)}
               >
                 {userName.charAt(0).toUpperCase()}
               </button>
-              <span className="nav-profile-tooltip" aria-hidden="true">Profile Settings</span>
+              <span className="nav-profile-tooltip" aria-hidden="true">
+                {previewRole ? 'Switch preview role' : 'Profile Settings'}
+              </span>
 
-              {menuOpen && (onProfileSettings || onLogout) && (
+              {menuOpen && previewRole && (
+                <div
+                  className="nav-user-menu nav-preview-role-menu"
+                  role="menu"
+                  aria-label="Preview role"
+                  onKeyDown={(event) => {
+                    if (event.key !== 'ArrowUp' && event.key !== 'ArrowDown') return;
+                    const options = Array.from(event.currentTarget.querySelectorAll<HTMLButtonElement>('button'));
+                    const current = options.findIndex((option) => option === document.activeElement);
+                    const step = event.key === 'ArrowUp' ? -1 : 1;
+                    event.preventDefault();
+                    options[(current + step + options.length) % options.length]?.focus();
+                  }}
+                >
+                  <div className="nav-user-menu-heading">Preview role</div>
+                  {(Object.keys(PREVIEW_ROLES) as PreviewRole[]).map((role) => (
+                    <button
+                      key={role}
+                      type="button"
+                      role="menuitemradio"
+                      aria-checked={role === previewRole}
+                      className="nav-user-menu-item"
+                      onClick={() => {
+                        onPreviewRoleChange?.(role);
+                        setMenuOpen(false);
+                        menuRef.current?.querySelector('button')?.focus();
+                      }}
+                    >
+                      {PREVIEW_ROLES[role]}
+                    </button>
+                  ))}
+                </div>
+              )}
+              {menuOpen && !previewRole && (onProfileSettings || onLogout) && (
                 <div className="nav-user-menu" role="menu">
                   <div className="nav-user-menu-heading">{userName}</div>
                   {onProfileSettings && (

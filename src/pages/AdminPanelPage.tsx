@@ -14,7 +14,7 @@ import {
   updateFranchiseUserCommissionRates,
   updateFranchiseUserRole,
 } from '../services/franchiseUsersAdapter';
-import { updateSession } from '../services/session';
+import { getFranchisePreview, updateSession } from '../services/session';
 import {
   formatCommissionRatePercent,
   parseCommissionPercentInput,
@@ -170,11 +170,13 @@ const renderAdminActionIcon = (type: 'pricing' | 'contracts' | 'users' | 'messag
 };
 
 function AdminPanelPage({ onOpenPricingData, session }: AdminPanelPageProps) {
+  const previewReadOnly = Boolean(getFranchisePreview());
   const navigate = useNavigate();
   const { enabled: sharedProposalsEnabled } = useFranchiseCapability('sharedProposals', session?.franchiseId);
   const [showOwnershipRecovery, setShowOwnershipRecovery] = useState(false);
   const [proposals, setProposals] = useState<Proposal[]>([]);
   const [loadingProposals, setLoadingProposals] = useState(true);
+  const [previewLoadFailed, setPreviewLoadFailed] = useState(false);
   const [pricingModels, setPricingModels] = useState<any[]>([]);
   const [loadingModels, setLoadingModels] = useState(true);
   const [activatingModelId, setActivatingModelId] = useState<string | null>(null);
@@ -294,6 +296,7 @@ function AdminPanelPage({ onOpenPricingData, session }: AdminPanelPageProps) {
 
   const loadProposals = async (targetFranchiseId: string) => {
     setLoadingProposals(true);
+    setPreviewLoadFailed(false);
     try {
       // Proposal rows already contain their immutable saved pricing snapshot.
       // Recalculating the entire franchise here blocked the admin screen and
@@ -302,6 +305,7 @@ function AdminPanelPage({ onOpenPricingData, session }: AdminPanelPageProps) {
     } catch (error) {
       console.error('Failed to load proposals for admin panel:', error);
       setProposals([]);
+      if (previewReadOnly) setPreviewLoadFailed(true);
     } finally {
       setLoadingProposals(false);
     }
@@ -775,7 +779,7 @@ function AdminPanelPage({ onOpenPricingData, session }: AdminPanelPageProps) {
                             event.target.value as 'owner' | 'admin' | 'bookkeeper' | 'designer'
                           )
                         }
-                        disabled={updatingRoleUserId === selectedUser.id}
+                        disabled={previewReadOnly || updatingRoleUserId === selectedUser.id}
                       >
                         <option value="admin">Admin</option>
                         <option value="bookkeeper">Book Keeper</option>
@@ -787,7 +791,7 @@ function AdminPanelPage({ onOpenPricingData, session }: AdminPanelPageProps) {
                     className="admin-primary-btn"
                     type="button"
                     onClick={() => handleChangeUserRole(selectedUser.id, selectedRole)}
-                    disabled={updatingRoleUserId === selectedUser.id || selectedRole === selectedUser.role}
+                    disabled={previewReadOnly || updatingRoleUserId === selectedUser.id || selectedRole === selectedUser.role}
                   >
                     {updatingRoleUserId === selectedUser.id ? 'Saving...' : 'Save Role'}
                   </button>
@@ -811,7 +815,7 @@ function AdminPanelPage({ onOpenPricingData, session }: AdminPanelPageProps) {
                         step="0.01"
                         value={selectedCloseoutCommissionPercent}
                         onChange={(event) => setSelectedCloseoutCommissionPercent(event.target.value)}
-                        disabled={savingCommissionUserId === selectedUser.id}
+                        disabled={previewReadOnly || savingCommissionUserId === selectedUser.id}
                       />
                       <span>%</span>
                     </div>
@@ -828,7 +832,7 @@ function AdminPanelPage({ onOpenPricingData, session }: AdminPanelPageProps) {
                         step="0.01"
                         value={selectedDigCommissionPercent}
                         onChange={(event) => setSelectedDigCommissionPercent(event.target.value)}
-                        disabled={savingCommissionUserId === selectedUser.id}
+                        disabled={previewReadOnly || savingCommissionUserId === selectedUser.id}
                       />
                       <span>%</span>
                     </div>
@@ -838,7 +842,7 @@ function AdminPanelPage({ onOpenPricingData, session }: AdminPanelPageProps) {
                   className="admin-primary-btn"
                   type="button"
                   onClick={() => handleSaveCommissionRates(selectedUser.id)}
-                  disabled={savingCommissionUserId === selectedUser.id}
+                  disabled={previewReadOnly || savingCommissionUserId === selectedUser.id}
                 >
                   {savingCommissionUserId === selectedUser.id ? 'Saving...' : 'Save Commission Settings'}
                 </button>
@@ -870,7 +874,7 @@ function AdminPanelPage({ onOpenPricingData, session }: AdminPanelPageProps) {
                         step="0.01"
                         value={selectedApprovalMarginThresholdPercent}
                         onChange={(event) => setSelectedApprovalMarginThresholdPercent(event.target.value)}
-                        disabled={savingApprovalSettingsUserId === selectedUser.id}
+                        disabled={previewReadOnly || savingApprovalSettingsUserId === selectedUser.id}
                       />
                       <span>%</span>
                     </div>
@@ -896,7 +900,7 @@ function AdminPanelPage({ onOpenPricingData, session }: AdminPanelPageProps) {
                         step="0.01"
                         value={selectedDiscountAllowanceThresholdPercent}
                         onChange={(event) => setSelectedDiscountAllowanceThresholdPercent(event.target.value)}
-                        disabled={savingApprovalSettingsUserId === selectedUser.id}
+                        disabled={previewReadOnly || savingApprovalSettingsUserId === selectedUser.id}
                       />
                       <span>%</span>
                     </div>
@@ -907,7 +911,7 @@ function AdminPanelPage({ onOpenPricingData, session }: AdminPanelPageProps) {
                     type="checkbox"
                     checked={selectedAlwaysRequireApproval}
                     onChange={(event) => setSelectedAlwaysRequireApproval(event.target.checked)}
-                    disabled={savingApprovalSettingsUserId === selectedUser.id}
+                    disabled={previewReadOnly || savingApprovalSettingsUserId === selectedUser.id}
                   />
                   <span>Approval Required</span>
                 </label>
@@ -915,7 +919,7 @@ function AdminPanelPage({ onOpenPricingData, session }: AdminPanelPageProps) {
                   className="admin-primary-btn"
                   type="button"
                   onClick={() => handleSaveApprovalSettings(selectedUser.id)}
-                  disabled={savingApprovalSettingsUserId === selectedUser.id}
+                  disabled={previewReadOnly || savingApprovalSettingsUserId === selectedUser.id}
                 >
                   {savingApprovalSettingsUserId === selectedUser.id ? 'Saving...' : 'Save Workflow Settings'}
                 </button>
@@ -941,7 +945,7 @@ function AdminPanelPage({ onOpenPricingData, session }: AdminPanelPageProps) {
                         id="designer-transfer-select"
                         value={selectedTransferUserId}
                         onChange={(event) => setSelectedTransferUserId(event.target.value)}
-                        disabled={removingUserId === selectedUser.id}
+                        disabled={previewReadOnly || removingUserId === selectedUser.id}
                       >
                         <option value="">Select a transfer user...</option>
                         {transferTargetOptions.map((user) => (
@@ -964,7 +968,7 @@ function AdminPanelPage({ onOpenPricingData, session }: AdminPanelPageProps) {
                     className="admin-primary-btn ghost"
                     type="button"
                     onClick={() => handleResetPassword(selectedUser.id)}
-                    disabled={resettingUserId === selectedUser.id}
+                    disabled={previewReadOnly || resettingUserId === selectedUser.id}
                   >
                     {resettingUserId === selectedUser.id ? 'Resetting...' : 'Reset Password'}
                   </button>
@@ -974,7 +978,7 @@ function AdminPanelPage({ onOpenPricingData, session }: AdminPanelPageProps) {
                     className="admin-remove-btn"
                     type="button"
                     onClick={() => handleRemoveUser(selectedUser.id, selectedUser.role)}
-                    disabled={
+                    disabled={previewReadOnly ||
                       removingUserId === selectedUser.id ||
                       (selectedUser.role === 'designer' &&
                         selectedUserProposalCount > 0 &&
@@ -1256,11 +1260,11 @@ function AdminPanelPage({ onOpenPricingData, session }: AdminPanelPageProps) {
               <span className="admin-page-action-icon">{renderAdminActionIcon('users')}</span>
               User Management
             </button>
-            <button type="button" className="admin-page-action" onClick={() => navigate('/admin/messages')}>
+            <button type="button" className="admin-page-action" disabled={previewReadOnly} onClick={() => navigate('/admin/messages')}>
               <span className="admin-page-action-icon">{renderAdminActionIcon('messages')}</span>
               Message Center
             </button>
-            {sharedProposalsEnabled && <button type="button" className="admin-page-action" onClick={() => setShowOwnershipRecovery(true)}>
+            {sharedProposalsEnabled && !previewReadOnly && <button type="button" className="admin-page-action" onClick={() => setShowOwnershipRecovery(true)}>
               <span className="admin-page-action-icon">{renderAdminActionIcon('users')}</span>
               Proposal Ownership
             </button>}
@@ -1383,6 +1387,13 @@ function AdminPanelPage({ onOpenPricingData, session }: AdminPanelPageProps) {
 
         {loadingProposals ? (
           <div className="admin-empty padded">Loading proposals...</div>
+        ) : previewLoadFailed ? (
+          <div className="admin-empty padded is-error" role="alert">
+            Unable to load live proposals.{' '}
+            <button className="admin-secondary-action" type="button" onClick={() => void loadProposals(franchiseId)}>
+              Retry
+            </button>
+          </div>
         ) : filteredProposals.length === 0 ? (
           <div className="admin-empty padded">
             {sortedProposals.length === 0
@@ -1564,7 +1575,7 @@ function AdminPanelPage({ onOpenPricingData, session }: AdminPanelPageProps) {
                     {model.isDefault ? (
                       <span className="admin-active-pill">Active</span>
                     ) : (
-                      <button type="button" className="admin-secondary-action" onClick={() => void handleSetActiveModel(model.id)} disabled={activatingModelId === model.id}>
+                      <button type="button" className="admin-secondary-action" onClick={() => void handleSetActiveModel(model.id)} disabled={previewReadOnly || activatingModelId === model.id}>
                         {activatingModelId === model.id ? 'Setting...' : 'Set Active'}
                       </button>
                     )}
@@ -1577,7 +1588,7 @@ function AdminPanelPage({ onOpenPricingData, session }: AdminPanelPageProps) {
                       }}
                       disabled={!onOpenPricingData}
                     >
-                      Edit
+                      {previewReadOnly ? 'View' : 'Edit'}
                     </button>
                   </div>
                 </div>
@@ -1649,7 +1660,7 @@ function AdminPanelPage({ onOpenPricingData, session }: AdminPanelPageProps) {
                     <h2 id="user-management-title">User Management</h2>
                   </div>
                   <div className="admin-user-management-header-actions">
-                    <button type="button" className="admin-primary-action" onClick={handleOpenAddUserForm}>Add User</button>
+                    <button type="button" className="admin-primary-action" disabled={previewReadOnly} onClick={handleOpenAddUserForm}>Add User</button>
                     <button type="button" className="admin-resource-modal-close" onClick={() => setShowUserManagement(false)} aria-label="Close user management">×</button>
                   </div>
                 </div>
@@ -1806,7 +1817,7 @@ function AdminPanelPage({ onOpenPricingData, session }: AdminPanelPageProps) {
                       step="0.01"
                       value={selectedCloseoutCommissionPercent}
                       onChange={(event) => setSelectedCloseoutCommissionPercent(event.target.value)}
-                      disabled={savingCommissionUserId === selectedUser!.id}
+                      disabled={previewReadOnly || savingCommissionUserId === selectedUser!.id}
                     />
                     <span>%</span>
                   </div>
@@ -1823,7 +1834,7 @@ function AdminPanelPage({ onOpenPricingData, session }: AdminPanelPageProps) {
                       step="0.01"
                       value={selectedDigCommissionPercent}
                       onChange={(event) => setSelectedDigCommissionPercent(event.target.value)}
-                      disabled={savingCommissionUserId === selectedUser!.id}
+                      disabled={previewReadOnly || savingCommissionUserId === selectedUser!.id}
                     />
                     <span>%</span>
                   </div>
@@ -1833,7 +1844,7 @@ function AdminPanelPage({ onOpenPricingData, session }: AdminPanelPageProps) {
                 className="admin-primary-btn"
                 type="button"
                 onClick={() => handleSaveCommissionRates(selectedUser!.id)}
-                disabled={savingCommissionUserId === selectedUser!.id}
+                disabled={previewReadOnly || savingCommissionUserId === selectedUser!.id}
               >
                 {savingCommissionUserId === selectedUser!.id ? 'Saving...' : 'Save Commission Settings'}
               </button>
@@ -1850,7 +1861,7 @@ function AdminPanelPage({ onOpenPricingData, session }: AdminPanelPageProps) {
                   className="admin-primary-btn ghost"
                   type="button"
                   onClick={() => handlePromoteUser(selectedUser!.id)}
-                  disabled={promotingUserId === selectedUser!.id}
+                  disabled={previewReadOnly || promotingUserId === selectedUser!.id}
                 >
                   {promotingUserId === selectedUser!.id ? 'Promoting...' : 'Make Admin'}
                 </button>
@@ -1860,7 +1871,7 @@ function AdminPanelPage({ onOpenPricingData, session }: AdminPanelPageProps) {
                   className="admin-primary-btn ghost"
                   type="button"
                   onClick={() => handleResetPassword(selectedUser!.id)}
-                  disabled={resettingUserId === selectedUser!.id}
+                  disabled={previewReadOnly || resettingUserId === selectedUser!.id}
                 >
                   {resettingUserId === selectedUser!.id ? 'Resetting...' : 'Reset Password'}
                 </button>
@@ -1869,6 +1880,7 @@ function AdminPanelPage({ onOpenPricingData, session }: AdminPanelPageProps) {
                 <button
                   className="admin-remove-btn"
                   type="button"
+                  disabled={previewReadOnly}
                   onClick={() => handleRemoveUser(selectedUser!.id, selectedUser!.role)}
                 >
                   Remove User

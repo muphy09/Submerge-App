@@ -1,3 +1,4 @@
+import { isPracticeProposalNumber, newPracticeProposalNumber } from '../services/practiceProposals';
 import { defaultAddOns, equipmentAllowsAddOns } from '../utils/addOns';
 import { useState, useEffect, useRef, type SyntheticEvent } from 'react';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
@@ -103,7 +104,8 @@ import {
   getSessionFranchiseId,
   getSessionRole,
   getSessionUserName,
-  isMasterActingAsOwnerSession,
+  getFranchisePreview,
+  canCreatePracticeProposal,
   isMasterSession,
   readSession,
 } from '../services/session';
@@ -464,8 +466,10 @@ function ProposalForm({ cloudIssue, showFeedbackButton = false, onOpenFeedback }
   const { showToast } = useToast();
   const location = useLocation();
   const sessionRole = getSessionRole();
-  const isMasterUser = isMasterSession();
-  const isProposalEditingRestricted = isMasterActingAsOwnerSession();
+  const preview = getFranchisePreview();
+  const isPractice = Boolean(preview && (!proposalNumber || isPracticeProposalNumber(proposalNumber)));
+  const isMasterUser = isMasterSession() && !preview;
+  const isProposalEditingRestricted = Boolean(preview && !isPractice);
   const isSharedWorkingCopy = Boolean((location.state as any)?.sharedWorkingCopy);
   const sharedRequestRef = useRef<CollaborationRequest | undefined>((location.state as any)?.sharedRequest);
   const loadedContextRef = useRef(captureProposalContext());
@@ -485,8 +489,8 @@ function ProposalForm({ cloudIssue, showFeedbackButton = false, onOpenFeedback }
     ? (location.state as any)?.readOnlyOffContractCorrection
       ? 'Read-only mode preserves the saved contract total. Apply the Off-Contract correction on the proposal summary before editing this version.'
       : 'Read-only mode for archived proposal versions. Review the builder, but changes are disabled.'
-    : 'Read-only mode while acting as franchise owner. Review the proposal builder, but changes are disabled.';
-  const isCreationRestricted = isProposalEditingRestricted && !proposalNumber;
+    : 'Live proposals are read-only in franchise preview.';
+  const isCreationRestricted = Boolean(preview && !proposalNumber && !canCreatePracticeProposal());
   const canViewCostBreakdown =
     sessionRole === 'master' || sessionRole === 'admin' || sessionRole === 'owner' || Boolean(sharedAccess);
   const canOpenCogsBreakdown = canViewCostBreakdown;
@@ -1077,19 +1081,19 @@ function ProposalForm({ cloudIssue, showFeedbackButton = false, onOpenFeedback }
 
   useEffect(() => {
     if (restrictedRedirectHandledRef.current) return;
-    if (!isProposalEditingRestricted) return;
+    if (!isProposalEditingRestricted && !isCreationRestricted) return;
     restrictedRedirectHandledRef.current = true;
     if (isCreationRestricted) {
       showToast({
         type: 'warning',
-        message: 'Master accounts acting as owner cannot create proposals.',
+        message: 'This preview cannot create practice proposals.',
       });
       navigate('/', { replace: true });
       return;
     }
     showToast({
       type: 'warning',
-      message: 'Master accounts acting as owner can view proposals here, but this builder is read-only.',
+      message: 'Live proposals are read-only in franchise preview.',
     });
   }, [isCreationRestricted, isProposalEditingRestricted, navigate, showToast]);
 
@@ -2202,7 +2206,7 @@ function ProposalForm({ cloudIssue, showFeedbackButton = false, onOpenFeedback }
       silent?: boolean;
     }
   ): Promise<Proposal | null> => {
-    if (isProposalEditingRestricted) return null;
+    if (isProposalEditingRestricted || isCreationRestricted || (isPractice && mode === 'submit')) return null;
     if (isReadOnlyBuilderView) return null;
     if (saveInFlightRef.current) return null;
     if (proposalNumber && needsOffContractSeparation(proposal)) {
@@ -2337,9 +2341,13 @@ function ProposalForm({ cloudIssue, showFeedbackButton = false, onOpenFeedback }
         totals.versionName ||
         versionNameFromState ||
         (currentVersionId === 'original' ? 'Original Version' : `Version ${versionList.length}`);
+      const currentNumber = proposal.proposalNumber || proposalNumber;
+      const saveNumber = isPractice && !isPracticeProposalNumber(currentNumber)
+        ? newPracticeProposalNumber()
+        : currentNumber || `PROP-${Date.now()}`;
       const finalProposal: Proposal = {
         ...totals,
-        proposalNumber: proposal.proposalNumber || proposalNumber || `PROP-${Date.now()}`,
+        proposalNumber: saveNumber,
         status: effectiveMode === 'submit' ? 'submitted' : 'draft',
         versionId: currentVersionId,
         versionName,
@@ -3457,7 +3465,7 @@ function ProposalForm({ cloudIssue, showFeedbackButton = false, onOpenFeedback }
         <div className="form-header-row">
           <div className="form-header-title">
             <FranchiseLogo className="form-logo" alt="Franchise Logo" franchiseId={franchiseLogoId} />
-            <h1>{headerTitle}</h1>
+            <h1>{isPractice && !proposalNumber ? 'New Practice Proposal' : headerTitle}</h1>
           </div>
         </div>
       </header>

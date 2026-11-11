@@ -20,12 +20,13 @@ const snapshot = clone(getPricingDataSnapshot());
 snapshot.misc.taxRate = 0.08;
 snapshot.papDiscountRates.equipment = 0.1;
 snapshot.papDiscountRates.interiorFinish = 0.2;
+snapshot.interiorFinish.minimumChargeSqft = 1000;
 snapshot.equipment.addOns = [
   { id: 'e1', name: 'Equipment Add-on', cost1: 100, cost2: 50, includeByDefault: true },
   { id: 'e2', name: 'Taxable Add-on', cost1: 40, cost2: 10, includeByDefault: false },
 ];
 snapshot.interiorFinish.addOns = [
-  { id: 'i1', name: 'Finish Add-on', cost1: 200, cost2: 25, includeByDefault: true },
+  { id: 'i1', name: 'Finish Add-on', cost1: 0.35, cost2: 0.15, includeByDefault: true },
   { id: 'i2', name: 'Free Finish Add-on', cost1: 0, cost2: 0, includeByDefault: false },
 ];
 snapshot.equipment.packageOptions = [
@@ -53,20 +54,33 @@ withTemporaryPricingSnapshot(snapshot, () => {
   const before = calc(without);
   const after = calc(p);
   near(after.costBreakdown.totals.equipmentOrdered - before.costBreakdown.totals.equipmentOrdered, 150 * 0.9 * 1.08);
-  near(after.costBreakdown.totals.interiorFinish - before.costBreakdown.totals.interiorFinish, 225 * 0.8);
-  near(after.pricing.totalCostsBeforeOverhead - before.pricing.totalCostsBeforeOverhead, 325.8);
+  near(after.costBreakdown.totals.interiorFinish - before.costBreakdown.totals.interiorFinish, 500 * 0.8);
+  near(after.pricing.totalCostsBeforeOverhead - before.pricing.totalCostsBeforeOverhead, 545.8);
   assert.equal(buildLineItemSubcategories(after.costBreakdown.equipmentOrdered)?.[0].name, 'Add-ons');
-  assert.equal(buildLineItemSubcategories(after.costBreakdown.interiorFinish)?.[0].name, 'Add-ons');
+  const finishGroup = buildLineItemSubcategories(after.costBreakdown.interiorFinish)?.[0];
+  assert.equal(finishGroup?.name, 'Add-ons (cost is per sq ft)');
+  assert.equal(finishGroup?.items[0].quantity, 1000);
+  assert.equal(finishGroup?.items[0].unitPrice, 0.5);
+  assert.equal(finishGroup?.items[1].total, -100);
+  const larger = clone(p);
+  larger.poolSpecs.surfaceArea = 700;
+  const largerFinishItems = calc(larger).costBreakdown.interiorFinish;
+  const largerAddOn = largerFinishItems.find(item => item.details?.addOnId === 'i1');
+  assert.equal(largerAddOn?.quantity, 1127.5);
+  assert.equal(largerAddOn?.quantity, largerFinishItems[0].quantity);
+  assert.equal(largerAddOn?.total, 563.75);
   assert.ok(buildAdditionalSpecificationLines(p).includes('Equipment Add-on: Equipment Add-on'));
   assert.ok(buildAdditionalSpecificationLines(p).includes('Interior Finish Add-on: Finish Add-on'));
   const order = buildMaterialsOrderForm(p, after.costBreakdown);
   assert.ok(order.groups.some(g => g.title === 'Equipment Add-ons' && g.items[0].name === 'Equipment Add-on'));
-  assert.ok(order.groups.some(g => g.title === 'Interior Finish Add-ons' && g.items[0].name === 'Finish Add-on'));
+  const finishOrderItem = order.groups.find(g => g.title === 'Interior Finish Add-ons')?.items[0];
+  assert.equal(finishOrderItem?.name, 'Finish Add-on');
+  assert.deepEqual(finishOrderItem?.measures, [{ label: 'Billable SF', value: 1000, unit: 'SF' }]);
 
   const inputBefore = JSON.stringify(p);
   for (const [calculate, id, expected] of [
     [calculateEquipmentPriceImpact, 'e1', 145.8],
-    [calculateInteriorFinishPriceImpact, 'i1', 180],
+    [calculateInteriorFinishPriceImpact, 'i1', 400],
   ] as const) {
     const impact = calculate({ proposal: p, target: { kind: 'addOn', id }, pricingSnapshot: snapshot });
     assert.equal(impact.status, 'available');
@@ -100,7 +114,9 @@ withTemporaryPricingSnapshot(snapshot, () => {
   const fiberglass = clone(p);
   fiberglass.poolSpecs.poolType = 'fiberglass';
   fiberglass.poolSpecs.fiberglassModelName = 'Fixture Shell';
-  assert.ok(calc(fiberglass).costBreakdown.interiorFinish.some(item => item.details?.addOnId));
+  const fiberglassAddOn = calc(fiberglass).costBreakdown.interiorFinish.find(item => item.details?.addOnId === 'i1');
+  assert.equal(fiberglassAddOn?.quantity, 877.5);
+  assert.equal(fiberglassAddOn?.total, 438.75);
   const duplicate = clone(p);
   duplicate.equipment.addOns = [p.equipment.addOns![0], p.equipment.addOns![0]];
   assert.equal(calc(duplicate).costBreakdown.equipmentOrdered.filter(item => item.details?.addOnId).length, 1);

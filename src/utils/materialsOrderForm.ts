@@ -1,5 +1,6 @@
 import type { CostBreakdown, Equipment, EquipmentPackageOption, Proposal } from '../types/proposal-new';
 import pricingData from '../services/pricingData';
+import { ADD_ON_SUBCATEGORY } from './addOns';
 import { getAdditionalDeckingOption, getAdditionalDeckingSelections, getDeckingTypeFullLabel, getResolvedProposalPrimaryDeckingArea } from './decking';
 import { getSelectedEquipmentPackage } from './equipmentPackages';
 import { formatMasonryFacingLabel, getMasonryFacingOptions, normalizeMasonryFacingId } from './masonryFacing';
@@ -358,8 +359,11 @@ export const buildMaterialsOrderForm = (
   groups.push(...equipmentGroups(proposal, pkg, packageName).filter((group) => group.items.length > 0));
   for (const category of ['equipment', 'interiorFinish'] as const) {
     const source = category === 'equipment' ? costBreakdown.equipmentOrdered : costBreakdown.interiorFinish;
-    const items = (source || []).filter(item => item.details?.addOnId).map(item => ({
-      name: item.description, measures: countMeasure(item.quantity),
+    const items: OrderFormItem[] = (source || []).filter(item => item.details?.addOnId).map(item => ({
+      name: item.description,
+      measures: item.details?.subcategory === ADD_ON_SUBCATEGORY.interiorFinish
+        ? [{ label: 'Billable SF', value: rounded(item.quantity), unit: 'SF' }]
+        : countMeasure(item.quantity),
     }));
     if (items.length) groups.push({ title: category === 'equipment' ? 'Equipment Add-ons' : 'Interior Finish Add-ons', items });
   }

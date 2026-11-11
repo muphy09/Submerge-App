@@ -12,14 +12,14 @@ test('routine session refresh preserves proposal context while authority changes
     const session = await import('/src/services/session.ts');
     const context = await import('/src/services/proposalContext.ts');
     const original = { userId: 'owner', userEmail: 'owner@playwright.invalid', appSessionId: 'lease',
-      franchiseId: 'franchise', role: 'designer' as const, isTestAccount: false };
+      franchiseId: 'franchise', role: 'designer' as const };
     session.saveSession(original);
     const captured = context.captureProposalContext();
     session.saveSession({ ...original });
     session.updateSession({ userName: 'Refreshed name', passwordResetRequired: false, digCommissionRate: 0.03 });
     context.assertProposalContext(captured);
     for (const change of [{ userId: 'other' }, { appSessionId: 'other' }, { franchiseId: 'other' },
-      { role: 'admin' as const }, { isTestAccount: true }, { testAccountId: 'other' }]) {
+      { role: 'admin' as const }]) {
       session.saveSession(original);
       const before = context.captureProposalContext();
       session.updateSession(change);
@@ -28,6 +28,17 @@ test('routine session refresh preserves proposal context while authority changes
       try { context.assertProposalContext(before); } catch { rejected = true; }
       if (!rejected) throw Error(`Authority transition was missed: ${JSON.stringify(change)}`);
     }
+    session.saveSession({ ...original, role: 'master' });
+    const preview = { franchiseId: 'franchise', actingRole: 'owner' as const };
+    session.saveMasterImpersonation(preview);
+    const ownerPreview = context.captureProposalContext();
+    session.saveMasterImpersonation({ ...preview, actingRole: 'admin' });
+    session.saveMasterImpersonation(preview);
+    let previewRejected = false;
+    try { context.assertProposalContext(ownerPreview); } catch { previewRejected = true; }
+    if (!previewRejected) throw Error('Returning to a preview role must invalidate old work');
+    session.clearMasterImpersonation();
+    session.saveSession(original);
     const beforeLogout = context.captureProposalContext();
     session.clearSession(); session.saveSession(original);
     let rejected = false;

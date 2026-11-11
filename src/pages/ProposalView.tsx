@@ -1,3 +1,4 @@
+import { isPracticeProposalNumber } from '../services/practiceProposals';
 import ProposalVersionsHeader from '../components/ProposalVersionsHeader';
 import VersionComparisonModal from '../components/VersionComparisonModal';
 import { selectComparisonVersions, versionKey } from '../utils/versionComparison';
@@ -54,7 +55,7 @@ import {
 import {
   getSessionFranchiseId,
   getSessionRole,
-  isMasterActingAsOwnerSession,
+  getFranchisePreview,
   readSession,
 } from '../services/session';
 import { recordRecentProposalOpen } from '../services/recentProposalActivity';
@@ -984,9 +985,11 @@ function ProposalView({ cloudIssue }: ProposalViewProps) {
   }, []);
   const locationState = (location.state as ProposalViewLocationState | null) ?? null;
   const sessionRole = getSessionRole();
-  const isProposalEditingRestricted = isMasterActingAsOwnerSession() || Boolean(proposal?.sharedPermission);
+  const preview = getFranchisePreview();
+  const isPractice = isPracticeProposalNumber(proposalNumber);
+  const isProposalEditingRestricted = Boolean(preview && !isPractice) || Boolean(proposal?.sharedPermission);
   const { enabled: collaborationCapability } = useFranchiseCapability('sharedProposals', proposal?.franchiseId);
-  const collaborationAvailable = collaborationCapability && collaborationRollout;
+  const collaborationAvailable = !preview && collaborationCapability && collaborationRollout;
   const isCurrentProposalOwner = Boolean(proposal && readSession()?.userId
     && (proposal.ownerAuthUserId || proposal.designerAuthUserId) === readSession()?.userId);
   const isReviewerRole = sessionRole === 'owner' || sessionRole === 'admin' || sessionRole === 'bookkeeper';
@@ -1017,7 +1020,7 @@ function ProposalView({ cloudIssue }: ProposalViewProps) {
     proposal?.sharedPermission
       ? 'Shared recipients can propose changes through Collaboration, but cannot edit the owner draft directly.'
       : isProposalEditingRestricted
-      ? 'Master accounts acting as owner can view proposals but cannot edit them.'
+      ? 'Live proposals are read-only in franchise preview.'
       : isReadOnlyReviewerView
       ? 'Proposals opened from the reviewer workspace are read-only. Return to Dashboard to edit drafts.'
       : isProposalCompleted
@@ -1257,7 +1260,7 @@ function ProposalView({ cloudIssue }: ProposalViewProps) {
       const data = await getProposalRemote(num);
       if (requestId !== loadRequestRef.current) return;
       if (!data) {
-        setAccessEnded(await hasEndedSharedAccess(num));
+        setAccessEnded(!preview && !isPractice && await hasEndedSharedAccess(num));
         return;
       }
       setAccessEnded(false);
@@ -1269,7 +1272,7 @@ function ProposalView({ cloudIssue }: ProposalViewProps) {
       const needsApprovedCleanup = JSON.stringify(approvedVersionCleanup) !== JSON.stringify(sourceProposal);
       sourceProposal = approvedVersionCleanup;
       const currentUserId = readSession()?.userId;
-      const readUpdated = isProposalEditingRestricted || Boolean(data.sharedPermission)
+      const readUpdated = preview || isProposalEditingRestricted || Boolean(data.sharedPermission)
         ? sourceProposal
         : markWorkflowRead(sourceProposal, currentUserId);
       if (
@@ -4939,6 +4942,7 @@ function ProposalView({ cloudIssue }: ProposalViewProps) {
         : undefined;
     const canDeleteVersion = !deleteVersionDisabledReason;
     const shouldRenderSubmitAction =
+      !preview &&
       !isReadOnlyReviewerView &&
       !isArchived &&
       !(
@@ -4966,7 +4970,8 @@ function ProposalView({ cloudIssue }: ProposalViewProps) {
       : 'Submit Proposal';
     const hasPendingOffContractCorrection = needsOffContractSeparation(vm.proposal);
     const openBuilderReadOnly = isArchived || hasPendingOffContractCorrection;
-    const archivedEditLabel = openBuilderReadOnly ? 'Open Read-Only Builder' : 'Edit Proposal';
+    const archivedEditLabel = openBuilderReadOnly || (preview && canOpenReadOnlyBuilder)
+      ? 'Open Read-Only Builder' : 'Edit Proposal';
     const canUseSubmitAction = shouldRenderSubmitAction && !submitActionDisabledReason;
     const signActionTooltip = showSignProposalButton ? signProposalDisabledReason : undefined;
     const shouldRenderArchivedNote =

@@ -13,7 +13,6 @@ localStorage.setItem(
     franchiseId: 'playwright-franchise',
     franchiseCode: 'PWTEST',
     role: 'owner',
-    isTestAccount: true,
   })
 );
 

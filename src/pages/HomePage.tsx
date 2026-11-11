@@ -15,7 +15,7 @@ import {
   type LocalProposalLoadIssue,
 } from '../services/proposalsAdapter';
 import { isCloudOnlyRenderRecoveryEnabled } from '../services/renderRecovery';
-import { getSessionFranchiseId, isMasterActingAsOwnerSession, readSession, type UserSession } from '../services/session';
+import { getSessionFranchiseId, canCreatePracticeProposal, getFranchisePreview, readSession, type UserSession } from '../services/session';
 import { recordRecentProposalOpen } from '../services/recentProposalActivity';
 import { captureProposalContext } from '../services/proposalContext';
 import {
@@ -52,15 +52,17 @@ function HomePage({ session }: HomePageProps) {
   const [acknowledgingFeedbackId, setAcknowledgingFeedbackId] = useState<string | null>(null);
   const proposalLoadRequestRef = useRef(0);
   const { showToast } = useToast();
+  const preview = getFranchisePreview();
+  const canCreate = !preview || canCreatePracticeProposal();
   const sessionFranchiseId = session?.franchiseId || getSessionFranchiseId();
   const { enabled: collaborationCapability, isLoading: capabilityLoading, isRefreshing: capabilityRefreshing } = useFranchiseCapability('sharedProposals', sessionFranchiseId);
   const dashboardContext = captureProposalContext();
   const rolloutKey = JSON.stringify([dashboardContext, capabilityLoading || capabilityRefreshing, collaborationCapability]);
-  const rolloutReady = !capabilityLoading && !capabilityRefreshing && collaborationRollout?.key === rolloutKey;
-  const collaborationAvailable = rolloutReady && Boolean(collaborationRollout?.enabled);
+  const rolloutReady = Boolean(preview) || (!capabilityLoading && !capabilityRefreshing && collaborationRollout?.key === rolloutKey);
+  const collaborationAvailable = !preview && rolloutReady && Boolean(collaborationRollout?.enabled);
   const dashboardKey = JSON.stringify([rolloutKey, collaborationAvailable]);
   useEffect(() => {
-    if (capabilityLoading || capabilityRefreshing) return;
+    if (preview || capabilityLoading || capabilityRefreshing) return;
     if (!collaborationCapability) { setCollaborationRollout({ key: rolloutKey, enabled: false }); return; }
     let canceled = false;
     let requestId = 0;
@@ -86,10 +88,7 @@ function HomePage({ session }: HomePageProps) {
       window.removeEventListener('online', recoverRollout);
       window.removeEventListener(PROPOSAL_CLOUD_SYNC_EVENT, recoverRollout);
     };
-  }, [rolloutKey, capabilityLoading, capabilityRefreshing, collaborationCapability, sessionFranchiseId]);
-  const isProposalEditingRestricted = isMasterActingAsOwnerSession();
-  const proposalEditingRestrictedReason =
-    'Master accounts acting as owner can view proposals but cannot create or edit them.';
+  }, [rolloutKey, capabilityLoading, capabilityRefreshing, collaborationCapability, sessionFranchiseId, preview?.actingRole]);
 
   const loadProposals = useCallback(async (options: { silent?: boolean } = {}) => {
     if (!rolloutReady) return;
@@ -135,7 +134,7 @@ function HomePage({ session }: HomePageProps) {
       const directory = await directoryPromise;
       if (requestId !== proposalLoadRequestRef.current || dashboardContext !== captureProposalContext()) return;
       setProposals(loadedProposals);
-      setProposalLoadIssues(getLocalProposalLoadIssues());
+      setProposalLoadIssues(preview ? [] : getLocalProposalLoadIssues());
       setPricingDirectory(directory);
       setSharedProposals(shared);
       setSharedOwnedProposalNumbers(Object.keys(ownedSharedRecipients));
@@ -161,7 +160,7 @@ function HomePage({ session }: HomePageProps) {
     } finally {
       if (requestId === proposalLoadRequestRef.current) setLoading(false);
     }
-  }, [session, sessionFranchiseId, collaborationAvailable, rolloutReady, dashboardKey, dashboardContext]);
+  }, [session, sessionFranchiseId, collaborationAvailable, rolloutReady, dashboardKey, dashboardContext, preview?.actingRole]);
 
   useEffect(() => {
     void loadProposals();
@@ -187,7 +186,7 @@ function HomePage({ session }: HomePageProps) {
   }, [loadProposals]);
 
   const loadFeedbackReplies = useCallback(async () => {
-    if (!session?.userId) {
+    if (getFranchisePreview() || !session?.userId) {
       setPendingFeedbackReplies([]);
       setFeedbackInboxOpen(false);
       return;
@@ -245,13 +244,7 @@ function HomePage({ session }: HomePageProps) {
   );
 
   const handleNewProposal = () => {
-    if (isProposalEditingRestricted) {
-      showToast({
-        type: 'warning',
-        message: proposalEditingRestrictedReason,
-      });
-      return;
-    }
+    if (!canCreate) return;
     navigate('/proposal/new');
   };
 
@@ -264,10 +257,6 @@ function HomePage({ session }: HomePageProps) {
   };
 
   const handleDeleteProposal = async (proposalNumber: string) => {
-    if (isProposalEditingRestricted) {
-      showToast({ type: 'warning', message: proposalEditingRestrictedReason });
-      return;
-    }
     try {
       await deleteProposal(proposalNumber, sessionFranchiseId);
       setProposals(prev => prev.filter(p => p.proposalNumber !== proposalNumber));
@@ -310,11 +299,10 @@ function HomePage({ session }: HomePageProps) {
           onCreateProposal={handleNewProposal}
           onDeleteProposal={handleDeleteProposal}
           onOpenProposal={handleOpenProposal}
-          disableCreateProposal={isProposalEditingRestricted}
-          createProposalDisabledReason={proposalEditingRestrictedReason}
-          disableDeleteProposal={isProposalEditingRestricted}
+          disableCreateProposal={!canCreate}
+          practiceMode={Boolean(preview)}
           viewerRole={session?.role}
-          recoveryMode={isCloudOnlyRenderRecoveryEnabled()}
+          recoveryMode={!preview && isCloudOnlyRenderRecoveryEnabled()}
           recoveryIssues={proposalLoadIssues}
         />
       </div>

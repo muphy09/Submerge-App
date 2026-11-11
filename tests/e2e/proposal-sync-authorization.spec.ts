@@ -26,6 +26,9 @@ async function mockCloud(page: import('@playwright/test').Page, options: {
     if (url.pathname === '/auth/v1/health') {
       return route.fulfill({ status: 200, contentType: 'application/json', body: '{}' });
     }
+    if (url.pathname === '/rest/v1/rpc/preview_franchise_proposals') {
+      return route.fulfill({ json: options.row ? [options.row] : [] });
+    }
     if (url.pathname === '/rest/v1/franchise_proposals') {
       const method = route.request().method();
       if (method !== 'GET') {
@@ -161,7 +164,7 @@ test('a 403 preserves the local save and stops automatic retries', async ({ page
   expect(result.localMessage).toContain('Local changes are preserved');
 });
 
-test('master acting as owner only reads and cannot save', async ({ page }) => {
+test('franchise preview reads live proposals and blocks saves', async ({ page }) => {
   const row = await page.evaluate(() => (window as any).proposalSyncFixture.cloudRow());
   const { writes } = await mockCloud(page, { row });
   const result = await page.evaluate(() => (window as any).proposalSyncFixture.masterInspects());

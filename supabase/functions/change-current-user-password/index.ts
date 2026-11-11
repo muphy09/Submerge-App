@@ -79,18 +79,7 @@ Deno.serve(async (req) => {
       .maybeSingle();
 
     if (franchiseProfileError && franchiseProfileError.code !== 'PGRST116') throw franchiseProfileError;
-    const testProfileResult = franchiseProfile
-      ? { data: null, error: null }
-      : await supabase
-          .from('app_test_accounts')
-          .select('id,auth_user_id,role,name,email')
-          .eq('auth_user_id', user.id)
-          .maybeSingle();
-    if (testProfileResult.error && testProfileResult.error.code !== 'PGRST116') throw testProfileResult.error;
-    const target = franchiseProfile || testProfileResult.data;
-    const isTestAccount = !franchiseProfile && Boolean(testProfileResult.data);
-
-    if (!target?.auth_user_id) {
+    if (!franchiseProfile?.auth_user_id) {
       return new Response(JSON.stringify({ error: 'User profile not found.' }), {
         status: 404,
         headers: { ...corsHeaders, 'Content-Type': 'application/json' },
@@ -98,17 +87,17 @@ Deno.serve(async (req) => {
     }
 
     if (mode !== 'reset') {
-      await verifyCurrentPassword(String(target.email || user.email || '').trim().toLowerCase(), oldPassword, target.auth_user_id);
+      await verifyCurrentPassword(String(franchiseProfile.email || user.email || '').trim().toLowerCase(), oldPassword, franchiseProfile.auth_user_id);
     }
 
-    const { error: updateAuthError } = await supabase.auth.admin.updateUserById(target.auth_user_id, {
+    const { error: updateAuthError } = await supabase.auth.admin.updateUserById(franchiseProfile.auth_user_id, {
       password: newPassword,
     });
     if (updateAuthError) throw updateAuthError;
 
     const now = new Date().toISOString();
     const { error: updateProfileError } = await supabase
-      .from(isTestAccount ? 'app_test_accounts' : 'franchise_users')
+      .from('franchise_users')
       .update({
         password_reset_required: false,
         password_updated_at: now,
@@ -117,30 +106,28 @@ Deno.serve(async (req) => {
       .eq('auth_user_id', user.id);
     if (updateProfileError) throw updateProfileError;
 
-    if (!isTestAccount && franchiseProfile) {
-      try {
-        await insertLedgerEvent(supabase, {
-          franchiseId: franchiseProfile.franchise_id,
-          actorUser: {
-            id: user?.id || null,
-            email: user?.email || null,
-          },
-          actorProfile: franchiseProfile,
-          effectiveRole: String(franchiseProfile.role || '').toLowerCase() || 'designer',
-          action,
-          targetType: 'user',
-          targetId: target.id,
-          details: {
-            targetUserId: target.id,
-            targetAuthUserId: target.auth_user_id,
-            targetRole: target.role || null,
-            targetName: target.name || null,
-            targetEmail: target.email || null,
-          },
-        });
-      } catch (ledgerError) {
-        console.error('Unable to write ledger event for change-current-user-password:', ledgerError);
-      }
+    try {
+      await insertLedgerEvent(supabase, {
+        franchiseId: franchiseProfile.franchise_id,
+        actorUser: {
+          id: user?.id || null,
+          email: user?.email || null,
+        },
+        actorProfile: franchiseProfile,
+        effectiveRole: String(franchiseProfile.role || '').toLowerCase() || 'designer',
+        action,
+        targetType: 'user',
+        targetId: franchiseProfile.id,
+        details: {
+          targetUserId: franchiseProfile.id,
+          targetAuthUserId: franchiseProfile.auth_user_id,
+          targetRole: franchiseProfile.role || null,
+          targetName: franchiseProfile.name || null,
+          targetEmail: franchiseProfile.email || null,
+        },
+      });
+    } catch (ledgerError) {
+      console.error('Unable to write ledger event for change-current-user-password:', ledgerError);
     }
 
     return new Response(JSON.stringify({ success: true }), {

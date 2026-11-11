@@ -30,7 +30,7 @@ test('direct master cannot save a franchise-user-owned proposal', async ({ page 
   expect(result.persistedProposal).toBeNull();
 });
 
-test('Act as Owner remains read-only for proposal saves', async ({ page }) => {
+test('Franchise preview blocks saves to live proposals', async ({ page }) => {
   const result = await page.evaluate(() =>
     (window as any).masterProposalAuthorizationFixture.saveWhileActingAsOwner()
   );

@@ -2,7 +2,6 @@ import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { useNavigate } from 'react-router-dom';
 import MasterFranchiseEditorModal from '../components/MasterFranchiseEditorModal';
 import TempPasswordModal from '../components/TempPasswordModal';
-import TestAccountsPanel from '../components/TestAccountsPanel';
 import { useGlobalFeedbackEnabled } from '../hooks/useGlobalFeedbackEnabled';
 import {
   archiveFeedback,
@@ -34,9 +33,7 @@ import './MasterPage.css';
 
 type MasterPageProps = {
   session?: UserSession | null;
-  onActAsFranchise?: (franchise: MasterFranchise) => void;
-  actingFranchiseId?: string | null;
-  onFranchiseUpdated?: (franchise: MasterFranchise) => void;
+  onPreviewFranchise?: (franchise: MasterFranchise) => void;
 };
 
 const LEDGER_PAGE_SIZE = 10;
@@ -136,7 +133,7 @@ function FeedbackActionIconButton({
   );
 }
 
-function MasterPage({ session, onActAsFranchise, actingFranchiseId, onFranchiseUpdated }: MasterPageProps) {
+function MasterPage({ session, onPreviewFranchise }: MasterPageProps) {
   const navigate = useNavigate();
   const [franchises, setFranchises] = useState<MasterFranchise[]>([]);
   const [users, setUsers] = useState<MasterUser[]>([]);
@@ -577,9 +574,9 @@ function MasterPage({ session, onActAsFranchise, actingFranchiseId, onFranchiseU
     }
   };
 
-  const handleActAsFranchise = (franchise: MasterFranchise) => {
-    if (!onActAsFranchise) return;
-    onActAsFranchise(franchise);
+  const handlePreviewFranchise = (franchise: MasterFranchise) => {
+    if (!onPreviewFranchise) return;
+    onPreviewFranchise(franchise);
   };
 
   const handleEditFranchise = (franchise: MasterFranchise) => {
@@ -598,7 +595,6 @@ function MasterPage({ session, onActAsFranchise, actingFranchiseId, onFranchiseU
   const handleFranchiseUpdated = (franchise: MasterFranchise) => {
     setEditingFranchise(franchise);
     setFranchises((prev) => prev.map((row) => (row.id === franchise.id ? { ...row, ...franchise } : row)));
-    onFranchiseUpdated?.(franchise);
     void loadLedger();
   };
 
@@ -799,11 +795,10 @@ function MasterPage({ session, onActAsFranchise, actingFranchiseId, onFranchiseU
                   ? 'Unnamed'
                   : 'None';
                 const inactive = franchise.deletedAt || franchise.isActive === false;
-                const canActAs = Boolean(onActAsFranchise);
-                const isActing = Boolean(actingFranchiseId && actingFranchiseId === franchise.id);
+                const canPreview = Boolean(onPreviewFranchise);
                 return (
                   <div
-                    className={`master-franchise-row is-clickable${inactive ? ' is-inactive' : ''}${isActing ? ' is-acting' : ''}`}
+                    className={`master-franchise-row is-clickable${inactive ? ' is-inactive' : ''}`}
                     key={franchise.id}
                     role="button"
                     tabIndex={0}
@@ -819,7 +814,6 @@ function MasterPage({ session, onActAsFranchise, actingFranchiseId, onFranchiseU
                     <div className="master-franchise-meta">
                       <div className="master-franchise-name">{franchise.name || franchise.id}</div>
                       <div className="master-franchise-code">{franchise.franchiseCode || 'No code'}</div>
-                      {isActing && <div className="master-franchise-acting">Acting as Owner</div>}
                       {inactive && <div className="master-franchise-status">Inactive</div>}
                     </div>
                     <div className="master-franchise-users">
@@ -856,11 +850,11 @@ function MasterPage({ session, onActAsFranchise, actingFranchiseId, onFranchiseU
                         type="button"
                         onClick={(event) => {
                           event.stopPropagation();
-                          handleActAsFranchise(franchise);
+                          handlePreviewFranchise(franchise);
                         }}
-                        disabled={!canActAs}
+                        disabled={!canPreview}
                       >
-                        Act as Owner
+                        Preview Franchise
                       </button>
                       <button
                         className="master-danger-btn"
@@ -880,8 +874,6 @@ function MasterPage({ session, onActAsFranchise, actingFranchiseId, onFranchiseU
             </div>
           )}
         </div>
-
-        <TestAccountsPanel />
 
         <div className="master-card">
           <div className="master-card-header">

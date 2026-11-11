@@ -345,6 +345,14 @@
   outline-offset: 3px;
 }
 
+.nav-avatar--preview::after {
+  content: '';
+  margin-left: 4px;
+  border: 4px solid transparent;
+  border-bottom-color: currentColor;
+  transform: translateY(-2px);
+}
+
 .nav-profile-tooltip {
   position: absolute;
   right: auto;
@@ -403,6 +411,15 @@
   font-weight: 750;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.nav-user-menu.nav-preview-role-menu {
+  bottom: 64px;
+}
+
+.nav-preview-role-menu [aria-checked='true'] {
+  background: #e8f1fa;
+  font-weight: 700;
 }
 
 .nav-user-menu-item {

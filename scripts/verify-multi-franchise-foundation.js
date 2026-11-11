@@ -239,25 +239,12 @@ const costBreakdownDisplay = read('src/utils/costBreakdownDisplay.ts');
 const franchiseConfiguration = read('src/services/franchiseConfiguration.ts');
 const franchiseCapabilityHook = read('src/hooks/useFranchiseCapability.ts');
 const proposalAdapter = read('src/services/proposalsAdapter.ts');
-const authService = read('src/services/auth.ts');
-const testAccountsPanel = read('src/components/TestAccountsPanel.tsx');
-const manageTestAccountsFunction = read('supabase/functions/manage-test-accounts/index.ts');
-for (const [name, content] of [
-  ['Dashboard', proposalHome],
-  ['Proposal Builder', proposalForm],
-  ['Proposal View', proposalView],
-]) {
-  requireText(content, /isProposalEditingRestricted\s*=\s*isMasterActingAsOwnerSession\(\)/, `${name} does not enforce read-only master inspection mode.`);
-  if (/isProposalEditingRestricted\s*=\s*false/.test(content)) {
-    failures.push(`${name} hardcodes master inspection editing to enabled.`);
-  }
-}
-requireText(proposalAdapter, /canAttemptProposalWrite[\s\S]{0,180}isMasterActingAsOwnerSession\(\)[\s\S]{0,40}return false/, 'Background proposal sync is not blocked for master inspection sessions.');
+requireText(proposalAdapter, /canAttemptProposalWrite[\s\S]{0,180}getFranchisePreview\(\)[\s\S]{0,40}return false/, 'Background proposal sync is not blocked for master inspection sessions.');
 requireText(proposalAdapter, /canAttemptProposalWrite[\s\S]{0,260}isMasterSession\(\)[\s\S]{0,80}isMasterOwnedProposal/, 'Background proposal sync does not allow direct masters to sync only their own proposals.');
-requireText(proposalAdapter, /export async function saveProposal[\s\S]{0,220}isMasterActingAsOwnerSession\(\)[\s\S]{0,100}MASTER_INSPECTION_READ_ONLY_MESSAGE/, 'Proposal saves are not blocked during master inspection.');
-requireText(proposalAdapter, /export async function saveProposal[\s\S]{0,1500}assertMasterProposalMutationAllowed/, 'Proposal saves do not enforce master-area ownership.');
-requireText(proposalAdapter, /export async function deleteProposal[\s\S]{0,220}isMasterActingAsOwnerSession\(\)[\s\S]{0,100}MASTER_INSPECTION_READ_ONLY_MESSAGE/, 'Proposal deletes are not blocked during master inspection.');
-requireText(proposalAdapter, /export async function deleteProposal[\s\S]{0,1800}designer_auth_user_id[\s\S]{0,900}MASTER_PROPOSAL_OWNERSHIP_MESSAGE/, 'Proposal deletes do not enforce master-area ownership.');
+requireText(proposalAdapter, /export async function saveProposal[\s\S]{0,600}getFranchisePreview\(\)[\s\S]{0,100}MASTER_INSPECTION_READ_ONLY_MESSAGE/, 'Proposal saves are not blocked during master inspection.');
+requireText(proposalAdapter, /export async function saveProposal[\s\S]{0,3900}assertMasterProposalMutationAllowed/, 'Proposal saves do not enforce master-area ownership.');
+requireText(proposalAdapter, /export async function deleteProposal[\s\S]{0,220}getFranchisePreview\(\)[\s\S]{0,100}MASTER_INSPECTION_READ_ONLY_MESSAGE/, 'Proposal deletes are not blocked during master inspection.');
+requireText(proposalAdapter, /export async function deleteProposal[\s\S]{0,2400}designer_auth_user_id[\s\S]{0,900}MASTER_PROPOSAL_OWNERSHIP_MESSAGE/, 'Proposal deletes do not enforce master-area ownership.');
 requireText(proposalView, /previewOnly=\{isProposalEditingRestricted\}/, 'Contract revision prompts are not preview-only during master inspection.');
 requireText(franchiseConfiguration, /splitCustomerCostWarranty\?:\s*boolean/, 'Franchise configuration is missing the customer-cost/warranty split capability.');
 requireText(franchiseCapabilityHook, /isFranchiseCapabilityEnabled[\s\S]*subscribeToFranchiseConfigurationUpdates/, 'The franchise capability hook does not load and subscribe to franchise-scoped configuration.');
@@ -268,15 +255,8 @@ requireText(proposalView, /startViewTransition[\s\S]{0,420}flushSync\(toggle\)/,
 requireText(proposalViewCss, /::view-transition-group\(proposal-customer-card\)[\s\S]{0,500}animation-duration:\s*180ms/, 'The proposal-card layout transition is missing its short animation timing.');
 requireText(proposalView, /customerBreakdownMode\s*!==\s*'warranty'[\s\S]{0,600}BreakdownCostExportPageComponent[\s\S]{0,600}customerBreakdownMode\s*!==\s*'cost'[\s\S]{0,300}BreakdownWarrantyExportPagesComponent/, 'Customer cost and warranty exports are not independently composed.');
 requireText(proposalView, /customerBreakdownMode\s*===\s*'warranty'[\s\S]{0,180}cloneRetailAdjustments\(targetVersion\.retailAdjustments\)[\s\S]{0,260}customerBreakdownMode\s*===\s*'cost'[\s\S]{0,180}cloneWarrantySections\(targetVersion\.warrantySections\)/, 'Independent customer breakdown saves do not preserve the untouched section.');
-requireText(proposalAdapter, /TEST_PROPOSALS_TABLE\s*=\s*'franchise_test_proposals'[\s\S]{0,180}getProposalTableName\(\)[\s\S]{0,100}isTestSession\(\)\s*\?\s*TEST_PROPOSALS_TABLE/, 'Test sessions do not route proposals to the isolated table.');
-requireText(proposalAdapter, /TEST-\$\{code\}-\$\{suffix\}/, 'Testing proposals do not receive an unmistakable proposal-number prefix.');
-requireText(proposalAdapter, /isProposalNumberForCurrentMode[\s\S]*isTestSession\(\)\s*===\s*isTestProposalNumber/, 'Local proposal queues are not separated between testing and production modes.');
-requireText(proposalAdapter, /for \(const proposal of pending\)[\s\S]{0,180}!isProposalNumberForCurrentMode\(proposal\.proposalNumber\)/, 'Pending proposal sync can cross testing and production modes.');
-requireText(proposalAdapter, /for \(const record of pendingDeletes\)[\s\S]{0,180}!isProposalNumberForCurrentMode\(record\.proposalNumber\)/, 'Pending proposal deletes can cross testing and production modes.');
-requireText(authService, /getTestAccountByAuthId[\s\S]*app_test_accounts/, 'Authentication does not resolve designated testing identities.');
-requireText(authService, /buildTestSession[\s\S]*isTestAccount:\s*true/, 'Testing authentication does not mark the session as isolated.');
-requireText(testAccountsPanel, /dtest[\s\S]*bktest[\s\S]*atest[\s\S]*otest/, 'Master testing-account controls are missing one or more designated roles.');
-requireText(manageTestAccountsFunction, /getRequesterProfile[\s\S]*role[^\n]*master/, 'Testing-account management is not restricted to the master role.');
+requireText(proposalAdapter, /for \(const proposal of pending\)[\s\S]{0,180}!isLiveProposalNumber\(proposal\.proposalNumber\)/, 'Pending proposal sync can cross testing and production modes.');
+requireText(proposalAdapter, /for \(const record of pendingDeletes\)[\s\S]{0,180}!isLiveProposalNumber\(record\.proposalNumber\)/, 'Pending proposal deletes can cross testing and production modes.');
 requireText(pricingDataModal, /title:\s*'Pool Specifications'[\s\S]{0,140}title:\s*'Additional Options'[\s\S]{0,180}title:\s*'Pool Specifications Additional Options'/, 'Pool Specification additional options are not grouped in their correctly named Admin pricing table.');
 requireText(pricingDataModal, /title:\s*'Excavation'[\s\S]{0,4000}title:\s*'Additional Options'[\s\S]{0,180}title:\s*'Excavation Additional Options'/, 'Excavation additional options are not grouped in their correctly named Admin pricing table.');
 requireText(pricingDataModal, /title:\s*'Interior Finish'[\s\S]{0,5000}title:\s*'Additional Options'[\s\S]{0,180}title:\s*'Interior Finish Additional Options'/, 'Interior Finish additional options are not grouped in their correctly named Admin pricing table.');
@@ -403,11 +383,10 @@ requireText(devStart, /SUBMERGE_DATA_PARTITION\s*=\s*'staging'/, 'The staging ta
 const app = read('src/App.tsx');
 const appCss = read('src/App.css');
 requireText(app, /VITE_SUBMERGE_ENVIRONMENT[\s\S]{0,220}\[\$\{environmentLabel\}\]/, 'The staging environment is not visible in the window title.');
-requireText(app, /app-test-mode-banner[\s\S]{0,220}Live franchise settings are read-only/, 'Test sessions do not show a persistent safety banner.');
-requireText(app, /className=\{`app\$\{showTestModeBanner\s*\?\s*' app--test-mode'/, 'Test sessions do not activate the non-overlapping top-banner layout.');
-requireText(appCss, /\.app-test-mode-banner\s*\{[\s\S]{0,180}top:\s*0;/, 'The Test Mode banner is not anchored to the top of the app window.');
-requireText(appCss, /\.app--test-mode \.navigation-bar\s*\{[\s\S]{0,100}top:\s*var\(--test-mode-banner-height\)/, 'The navigation bar is not offset below the Test Mode banner.');
-requireText(app, /session\?\.isTestAccount !== true[\s\S]{0,180}canSubmitFeedback|canSubmitFeedback[\s\S]{0,180}session\?\.isTestAccount !== true/, 'Test sessions are not excluded from live franchise feedback.');
+requireText(app, /app-franchise-preview-banner[\s\S]{0,220}Read-only live data/, 'Franchise previews do not show a persistent safety banner.');
+requireText(app, /className=\{`app\$\{showPreviewBanner\s*\?\s*' app--franchise-preview'/, 'Franchise previews do not activate the non-overlapping top-banner layout.');
+requireText(appCss, /\.app-franchise-preview-banner\s*\{[\s\S]{0,180}top:\s*0;/, 'The franchise preview banner is not anchored to the top of the app window.');
+requireText(appCss, /\.app--franchise-preview \.navigation-bar\s*\{[\s\S]{0,100}top:\s*var\(--franchise-preview-banner-height\)/, 'The navigation bar is not offset below the franchise preview banner.');
 
 if (failures.length) {
   console.error('Multi-franchise foundation verification failed:');

@@ -50,6 +50,7 @@ type DashboardProposalsPanelProps = {
   disableCreateProposal?: boolean;
   createProposalDisabledReason?: string;
   disableDeleteProposal?: boolean;
+  practiceMode?: boolean;
   viewerRole?: string | null;
   recoveryMode?: boolean;
   recoveryIssues?: LocalProposalLoadIssue[];
@@ -287,6 +288,7 @@ function DashboardProposalsPanel({
   disableCreateProposal = false,
   createProposalDisabledReason,
   disableDeleteProposal = false,
+  practiceMode = false,
   viewerRole,
   recoveryMode = false,
   recoveryIssues = [],
@@ -478,7 +480,7 @@ function DashboardProposalsPanel({
         <div className="dashboard-proposals-header-copy">
           <p className="dashboard-proposals-kicker">Dashboard Workspace</p>
           <div className="dashboard-proposals-title-row">
-            <h2>{activeTab === 'shared' ? 'Shared with Me' : 'My Proposals'}</h2>
+            <h2>{activeTab === 'shared' ? 'Shared with Me' : practiceMode ? 'Practice Proposals' : 'My Proposals'}</h2>
           </div>
         </div>
         <div className="dashboard-proposals-header-actions">
@@ -489,7 +491,7 @@ function DashboardProposalsPanel({
             disabled={disableCreateProposal}
             title={disableCreateProposal ? createProposalDisabledReason : undefined}
           >
-            Create New Proposal
+            {practiceMode ? 'Create Practice Proposal' : 'Create New Proposal'}
           </button>
         </div>
       </div>
@@ -625,7 +627,7 @@ function DashboardProposalsPanel({
             ) : proposals.length === 0 ? (
               <div className="dashboard-proposals-state">
                 <h3>No proposals yet</h3>
-                <p>Use Create New Proposal above to start building out this workspace.</p>
+                <p>{practiceMode ? 'Practice proposals are saved on this device.' : 'Use Create New Proposal above to start building out this workspace.'}</p>
               </div>
             ) : filteredProposals.length === 0 ? (
               <div className="dashboard-proposals-state">

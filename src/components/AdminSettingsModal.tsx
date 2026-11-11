@@ -19,6 +19,7 @@ import {
 } from '../services/franchiseBranding';
 import { saveFranchiseCode } from '../services/franchisesAdapter';
 import {
+  getFranchisePreview,
   getSessionFranchiseCode,
   getSessionFranchiseId,
   getSessionUserName,
@@ -48,6 +49,7 @@ interface AdminSettingsModalProps {
 }
 
 function AdminSettingsModal({ isOpen, onClose, onEditProposalNotes }: AdminSettingsModalProps) {
+  const previewReadOnly = Boolean(getFranchisePreview());
   const franchiseId = getSessionFranchiseId();
   const sessionFranchiseCode = getSessionFranchiseCode() || '';
   const { appName: savedAppName, displayName, isLoading: appNameLoading } = useFranchiseAppName(franchiseId);
@@ -531,7 +533,7 @@ function AdminSettingsModal({ isOpen, onClose, onEditProposalNotes }: AdminSetti
                       className="admin-settings-file-input"
                       accept={ALLOWED_LOGO_TYPES.join(',')}
                       onChange={handleLogoFileChange}
-                      disabled={logoSaving}
+                      disabled={previewReadOnly || logoSaving}
                     />
                   </label>
                   {pendingLogoName && (
@@ -542,7 +544,7 @@ function AdminSettingsModal({ isOpen, onClose, onEditProposalNotes }: AdminSetti
                       type="button"
                       className="admin-settings-button admin-settings-button--primary"
                       onClick={handleSaveLogo}
-                      disabled={!hasPendingLogo || logoSaving}
+                      disabled={previewReadOnly || !hasPendingLogo || logoSaving}
                     >
                       {logoSaving && hasPendingLogo ? 'Saving...' : 'Save Logo'}
                     </button>
@@ -551,7 +553,7 @@ function AdminSettingsModal({ isOpen, onClose, onEditProposalNotes }: AdminSetti
                         type="button"
                         className="admin-settings-button admin-settings-button--ghost"
                         onClick={handleDiscardLogo}
-                        disabled={logoSaving}
+                        disabled={previewReadOnly || logoSaving}
                       >
                         Discard
                       </button>
@@ -560,7 +562,7 @@ function AdminSettingsModal({ isOpen, onClose, onEditProposalNotes }: AdminSetti
                       type="button"
                       className="admin-settings-button admin-settings-button--danger"
                       onClick={handleResetLogo}
-                      disabled={!hasCustomLogo || logoSaving}
+                      disabled={previewReadOnly || !hasCustomLogo || logoSaving}
                     >
                       Reset to Default
                     </button>
@@ -594,7 +596,7 @@ function AdminSettingsModal({ isOpen, onClose, onEditProposalNotes }: AdminSetti
                       setAppNameStatus(null);
                       setPendingAppName(event.target.value);
                     }}
-                    disabled={appNameSaving}
+                    disabled={previewReadOnly || appNameSaving}
                   />
                 </label>
               </div>
@@ -603,7 +605,7 @@ function AdminSettingsModal({ isOpen, onClose, onEditProposalNotes }: AdminSetti
                   type="button"
                   className="admin-settings-button admin-settings-button--primary"
                   onClick={handleSaveAppName}
-                  disabled={!hasPendingNameChange || appNameSaving}
+                  disabled={previewReadOnly || !hasPendingNameChange || appNameSaving}
                 >
                   {appNameSaving ? 'Saving...' : 'Save Name'}
                 </button>
@@ -611,7 +613,7 @@ function AdminSettingsModal({ isOpen, onClose, onEditProposalNotes }: AdminSetti
                   type="button"
                   className="admin-settings-button admin-settings-button--danger"
                   onClick={handleResetAppName}
-                  disabled={!canResetAppName || appNameSaving}
+                  disabled={previewReadOnly || !canResetAppName || appNameSaving}
                 >
                   Reset to Default
                 </button>
@@ -645,7 +647,7 @@ function AdminSettingsModal({ isOpen, onClose, onEditProposalNotes }: AdminSetti
                       setFranchiseCodeStatus(null);
                       setPendingFranchiseCode(event.target.value.toUpperCase());
                     }}
-                    disabled={franchiseCodeSaving}
+                    disabled={previewReadOnly || franchiseCodeSaving}
                   />
                 </label>
               </div>
@@ -654,7 +656,7 @@ function AdminSettingsModal({ isOpen, onClose, onEditProposalNotes }: AdminSetti
                   type="button"
                   className="admin-settings-button admin-settings-button--primary"
                   onClick={handleSaveFranchiseCode}
-                  disabled={!hasPendingCodeChange || !hasPendingCodeValue || franchiseCodeSaving}
+                  disabled={previewReadOnly || !hasPendingCodeChange || !hasPendingCodeValue || franchiseCodeSaving}
                 >
                   {franchiseCodeSaving ? 'Saving...' : 'Save Code'}
                 </button>
@@ -662,7 +664,7 @@ function AdminSettingsModal({ isOpen, onClose, onEditProposalNotes }: AdminSetti
                   type="button"
                   className="admin-settings-button admin-settings-button--ghost"
                   onClick={handleResetFranchiseCode}
-                  disabled={!canResetFranchiseCode || franchiseCodeSaving}
+                  disabled={previewReadOnly || !canResetFranchiseCode || franchiseCodeSaving}
                 >
                   Reset to Current
                 </button>
@@ -698,7 +700,7 @@ function AdminSettingsModal({ isOpen, onClose, onEditProposalNotes }: AdminSetti
                   aria-label="Price Impact"
                   aria-checked={priceImpactEnabled}
                   onClick={() => void handlePriceImpactToggle()}
-                  disabled={priceImpactLoading || priceImpactSaving}
+                  disabled={previewReadOnly || priceImpactLoading || priceImpactSaving}
                 >
                   <span className="admin-settings-switch-track" aria-hidden="true">
                     <span className="admin-settings-switch-thumb" />
@@ -764,13 +766,13 @@ function AdminSettingsModal({ isOpen, onClose, onEditProposalNotes }: AdminSetti
                         setAdminPinStatus(null);
                         setPendingAdminPin(sanitizeAdminPanelPinInput(event.target.value));
                       }}
-                      disabled={adminPinLoading || adminPinSaving}
+                      disabled={previewReadOnly || adminPinLoading || adminPinSaving}
                     />
                     <button
                       type="button"
                       className="admin-settings-button admin-settings-button--ghost admin-settings-pin-toggle"
                       onClick={() => setShowAdminPin((current) => !current)}
-                      disabled={adminPinLoading || adminPinSaving}
+                      disabled={previewReadOnly || adminPinLoading || adminPinSaving}
                     >
                       {showAdminPin ? 'Hide' : 'Show'}
                     </button>
@@ -783,7 +785,7 @@ function AdminSettingsModal({ isOpen, onClose, onEditProposalNotes }: AdminSetti
                   type="button"
                   className="admin-settings-button admin-settings-button--primary"
                   onClick={handleSaveAdminPin}
-                  disabled={!hasPendingAdminPinChange || adminPinLoading || adminPinSaving}
+                  disabled={previewReadOnly || !hasPendingAdminPinChange || adminPinLoading || adminPinSaving}
                 >
                   {adminPinSaving ? 'Saving...' : 'Save PIN'}
                 </button>
@@ -791,7 +793,7 @@ function AdminSettingsModal({ isOpen, onClose, onEditProposalNotes }: AdminSetti
                   type="button"
                   className="admin-settings-button admin-settings-button--danger"
                   onClick={handleResetAdminPin}
-                  disabled={!canResetAdminPin || adminPinLoading || adminPinSaving}
+                  disabled={previewReadOnly || !canResetAdminPin || adminPinLoading || adminPinSaving}
                 >
                   Reset to Default
                 </button>
