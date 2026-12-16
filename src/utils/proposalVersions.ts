@@ -64,6 +64,7 @@ const inheritSharedVersionMetadata = (container: Proposal, version: Proposal): P
     // Access and concurrency belong to the whole proposal, never a version snapshot.
     ownerAuthUserId: container.ownerAuthUserId,
     contentRevision: container.contentRevision,
+    cloudSaveBaseline: container.cloudSaveBaseline,
     collaborationEnabled: container.collaborationEnabled,
     sharedPermission: container.sharedPermission,
     currentOwnerName: container.currentOwnerName,
@@ -234,6 +235,7 @@ const buildVersionDraftSeed = (
   const calculationProfile =
     sourceSnapshot.calculationProfile || container.calculationProfile;
   const sharedMetadata = {
+    cloudSaveBaseline: container.cloudSaveBaseline,
     proposalNumber: sourceSnapshot.proposalNumber || container.proposalNumber || defaults.proposalNumber,
     // A scratch version is still part of this proposal tree, not a new proposal.
     westConstructionTimingVersion: container.westConstructionTimingVersion,

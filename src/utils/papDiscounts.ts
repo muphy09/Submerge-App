@@ -1,5 +1,11 @@
 import type { CostBreakdown, CostLineItem, PAPDiscounts, Proposal } from '../types/proposal-new';
 
+const savedBreakdowns = new WeakMap<CostBreakdown, CostBreakdown>();
+
+export function getBreakdownBeforePapNormalization(breakdown: CostBreakdown): CostBreakdown {
+  return savedBreakdowns.get(breakdown) ?? breakdown;
+}
+
 const PAP_DISCOUNT_KEYS: Array<keyof PAPDiscounts> = [
   'excavation',
   'plumbing',
@@ -187,6 +193,8 @@ function removePapLineItemsForZeroRates(
       ...(costBreakdown.totals || {}),
     },
   };
+  const saved = getBreakdownBeforePapNormalization(costBreakdown);
+  let rewroteCosts = saved !== costBreakdown;
 
   PAP_DISCOUNT_KEYS.forEach((papKey) => {
     if ((discounts[papKey] || 0) > 0) return;
@@ -194,6 +202,7 @@ function removePapLineItemsForZeroRates(
     (PAP_BREAKDOWN_KEYS[papKey] || []).forEach((breakdownKey) => {
       const items = costBreakdown[breakdownKey];
       if (!Array.isArray(items) || !items.some(isPapDiscountLine)) return;
+      rewroteCosts = true;
 
       let removedDiscountTotal = 0;
       const filteredItems = items.filter((item) => {
@@ -221,6 +230,7 @@ function removePapLineItemsForZeroRates(
   });
   next.totals.grandTotal = grandTotal;
 
+  if (rewroteCosts) savedBreakdowns.set(next, saved);
   return next;
 }
 

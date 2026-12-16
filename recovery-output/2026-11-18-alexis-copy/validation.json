@@ -1,0 +1,293 @@
+{
+  "number": "PROP-1795027796349",
+  "sourceHash": "af7cf4ef45c00deda8bb0e1be90c077f",
+  "modelRevision": "c3217b2b-a3d7-49f4-8e6e-332294865c18",
+  "versions": [
+    {
+      "versionId": "version-m57wjpr",
+      "name": "Version 2with  heater chiller",
+      "originalTotal": 76029,
+      "copiedTotal": 72929,
+      "subtotal": 53173.099774999995,
+      "tier": "bronze",
+      "finish": {
+        "id": "pebble-tec-l1",
+        "name": "Pebble Tec - Level 1",
+        "costPerSqft": 6.3,
+        "spaFinishCost": 1150,
+        "colors": "Caribbean Blue, Sandy Beach, Tahoe Beach, White Pearl"
+      },
+      "equipmentLines": [
+        {
+          "category": "Equipment",
+          "description": "PMF03 Standard Automation Package",
+          "unitPrice": 4131.610000000001,
+          "quantity": 1,
+          "total": 4131.610000000001
+        },
+        {
+          "category": "Equipment",
+          "description": "Check Valve",
+          "unitPrice": 0,
+          "quantity": 1,
+          "total": 0
+        },
+        {
+          "category": "Equipment",
+          "description": "Hayward 1.65 HP",
+          "unitPrice": 0,
+          "quantity": 1,
+          "total": 0
+        },
+        {
+          "category": "Equipment",
+          "description": "Hayward C3030 (325 SQFT)",
+          "unitPrice": 0,
+          "quantity": 1,
+          "total": 0
+        },
+        {
+          "category": "Equipment",
+          "description": "AQRS Omni - 25K with Salt and Heat",
+          "unitPrice": 0,
+          "quantity": 1,
+          "total": 0
+        },
+        {
+          "category": "Equipment",
+          "description": "25K Salt System",
+          "unitPrice": 0,
+          "quantity": 1,
+          "total": 0
+        },
+        {
+          "category": "Equipment",
+          "description": "Pool Light - Hydura Colored LED Light",
+          "unitPrice": 0,
+          "quantity": 1,
+          "total": 0
+        },
+        {
+          "category": "Equipment",
+          "description": "2' Sheer Descent (upgrade)",
+          "unitPrice": 568,
+          "quantity": 1,
+          "total": 568,
+          "notes": "Cascading Water Feature",
+          "details": {
+            "sourceCategory": "Water Features",
+            "waterFeatureId": "sheer-2"
+          }
+        },
+        {
+          "category": "Equipment",
+          "description": "Equipment Tax",
+          "unitPrice": 0.0825,
+          "quantity": 4699.610000000001,
+          "total": 387.72
+        }
+      ],
+      "customFeatures": [
+        {
+          "category": "Custom Features",
+          "description": "24 x 24 pavers",
+          "unitPrice": 900,
+          "quantity": 1,
+          "total": 900,
+          "notes": ""
+        },
+        {
+          "category": "Custom Features",
+          "description": "3 24 x 24 pavers",
+          "unitPrice": 320,
+          "quantity": 1,
+          "total": 320,
+          "notes": ""
+        },
+        {
+          "category": "Custom Features",
+          "description": "backside facing for water feature wall",
+          "unitPrice": 614,
+          "quantity": 1,
+          "total": 614,
+          "notes": ""
+        },
+        {
+          "category": "Custom Features",
+          "description": "chiller",
+          "unitPrice": 3002.17,
+          "quantity": 1,
+          "total": 3002.17,
+          "notes": ""
+        },
+        {
+          "category": "Custom Features",
+          "description": "Custom Feature #5",
+          "unitPrice": 2830,
+          "quantity": 1,
+          "total": 2830,
+          "notes": "additional elect"
+        }
+      ],
+      "allInputSectionsVerified": [
+        "customerInfo",
+        "poolSpecs",
+        "excavation",
+        "plumbing",
+        "electrical",
+        "drainage",
+        "masonry",
+        "waterFeatures",
+        "interiorFinish",
+        "customFeatures",
+        "tileCopingDecking",
+        "contractOverrides",
+        "manualAdjustments",
+        "retailAdjustments",
+        "historicalPricingAdjustment",
+        "pricingTierId",
+        "pricingTierName",
+        "warrantySections"
+      ]
+    },
+    {
+      "versionId": "original",
+      "name": "Original Version",
+      "originalTotal": 69539,
+      "copiedTotal": 66449,
+      "subtotal": 48687.179775,
+      "tier": "bronze",
+      "finish": {
+        "id": "pebble-tec-l1",
+        "name": "Pebble Tec - Level 1",
+        "costPerSqft": 6.3,
+        "spaFinishCost": 1150,
+        "colors": "Caribbean Blue, Sandy Beach, Tahoe Beach, White Pearl"
+      },
+      "equipmentLines": [
+        {
+          "category": "Equipment",
+          "description": "PMF03 Standard Automation Package",
+          "unitPrice": 4131.610000000001,
+          "quantity": 1,
+          "total": 4131.610000000001
+        },
+        {
+          "category": "Equipment",
+          "description": "Check Valve",
+          "unitPrice": 0,
+          "quantity": 1,
+          "total": 0
+        },
+        {
+          "category": "Equipment",
+          "description": "Hayward 1.65 HP",
+          "unitPrice": 0,
+          "quantity": 1,
+          "total": 0
+        },
+        {
+          "category": "Equipment",
+          "description": "Hayward C3030 (325 SQFT)",
+          "unitPrice": 0,
+          "quantity": 1,
+          "total": 0
+        },
+        {
+          "category": "Equipment",
+          "description": "AQRS Omni - 25K with Salt and Heat",
+          "unitPrice": 0,
+          "quantity": 1,
+          "total": 0
+        },
+        {
+          "category": "Equipment",
+          "description": "25K Salt System",
+          "unitPrice": 0,
+          "quantity": 1,
+          "total": 0
+        },
+        {
+          "category": "Equipment",
+          "description": "Pool Light - Hydura Colored LED Light",
+          "unitPrice": 0,
+          "quantity": 1,
+          "total": 0
+        },
+        {
+          "category": "Equipment",
+          "description": "2' Sheer Descent (upgrade)",
+          "unitPrice": 568,
+          "quantity": 1,
+          "total": 568,
+          "notes": "Cascading Water Feature",
+          "details": {
+            "sourceCategory": "Water Features",
+            "waterFeatureId": "sheer-2"
+          }
+        },
+        {
+          "category": "Equipment",
+          "description": "Equipment Tax",
+          "unitPrice": 0.0825,
+          "quantity": 4699.610000000001,
+          "total": 387.72
+        }
+      ],
+      "customFeatures": [
+        {
+          "category": "Custom Features",
+          "description": "24 x 24 pavers",
+          "unitPrice": 900,
+          "quantity": 1,
+          "total": 900,
+          "notes": ""
+        },
+        {
+          "category": "Custom Features",
+          "description": "14 24 x 24 pavers",
+          "unitPrice": 560,
+          "quantity": 1,
+          "total": 560,
+          "notes": ""
+        },
+        {
+          "category": "Custom Features",
+          "description": "backside facing for water feature wall",
+          "unitPrice": 614,
+          "quantity": 1,
+          "total": 614,
+          "notes": ""
+        },
+        {
+          "category": "Custom Features",
+          "description": "electriic",
+          "unitPrice": 1000,
+          "quantity": 1,
+          "total": 1000,
+          "notes": ""
+        }
+      ],
+      "allInputSectionsVerified": [
+        "customerInfo",
+        "poolSpecs",
+        "excavation",
+        "plumbing",
+        "electrical",
+        "drainage",
+        "masonry",
+        "waterFeatures",
+        "interiorFinish",
+        "customFeatures",
+        "tileCopingDecking",
+        "contractOverrides",
+        "manualAdjustments",
+        "retailAdjustments",
+        "historicalPricingAdjustment",
+        "pricingTierId",
+        "pricingTierName",
+        "warrantySections"
+      ]
+    }
+  ]
+}

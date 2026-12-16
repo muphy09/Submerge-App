@@ -1,3 +1,12 @@
+## [3.5.3] - 12/16/26
+### JobTread Export
+- COGS Breakdown can now be exported to JobTread
+    - Export is a CSV file that will need to be uploaded to JobTread
+- CSV fields match JobTread expected fields by default, but can be modified each time
+    - *Modifying a CSV export field will save that modification for future exports*
+### Bugfixes
+- Fixed an issue that would prevent saving edits if a pricing model was updated during a save
+-----
 ## [3.5.2] - 11/11/26
 ### Interior Finish Add-Ons
 - Changed cost columns to bill per sq ft of the billable interior finish area

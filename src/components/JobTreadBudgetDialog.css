@@ -1,0 +1,124 @@
+.jobtread-budget-dialog[open] {
+  display: flex;
+  flex-direction: column;
+  width: min(1200px, calc(100vw - 40px));
+  max-height: calc(100dvh - 40px);
+  padding: 0;
+  overflow: auto;
+  color: #17263a;
+  background: #fff;
+  border: 1px solid #dce4ed;
+  border-radius: 14px;
+  box-shadow: 0 24px 65px #0004;
+}
+
+.jobtread-budget-dialog::backdrop { background: #10203899; }
+
+.jobtread-budget-header,
+.jobtread-budget-footer {
+  padding: 16px 22px;
+}
+
+.jobtread-budget-header,
+.jobtread-budget-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.jobtread-budget-header h2 { margin: 0 0 4px; }
+.jobtread-budget-dialog p { margin: 0; }
+.jobtread-budget-header p,
+.jobtread-budget-footer p { color: #495970; }
+
+.jobtread-budget-dialog .jobtread-budget-instructions {
+  padding: 10px 22px;
+  background: #edf4fb;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.jobtread-budget-table {
+  overflow: auto;
+  min-height: min(160px, 25dvh);
+}
+
+.jobtread-budget-table table {
+  width: 100%;
+  min-width: 960px;
+  table-layout: fixed;
+  border-spacing: 0;
+  font-size: 14px;
+}
+
+.jobtread-budget-table thead {
+  position: sticky;
+  top: 0;
+  background: #f5f8fb;
+}
+
+.jobtread-budget-table th,
+.jobtread-budget-table td {
+  padding: 8px;
+  border-bottom: 1px solid #e5eaf0;
+  text-align: left;
+}
+
+.jobtread-budget-table th:first-child {
+  padding-left: 22px;
+  overflow-wrap: anywhere;
+}
+
+.jobtread-budget-table thead th:nth-child(2),
+.jobtread-budget-table thead th:nth-child(3) { width: 8%; }
+.jobtread-budget-table thead th:nth-child(4) { width: 7%; }
+.jobtread-budget-table thead th:nth-child(5) { width: 9%; }
+.jobtread-budget-table thead th:nth-child(6),
+.jobtread-budget-table thead th:nth-child(8) { width: 13%; }
+.jobtread-budget-table thead th:nth-child(7) { width: 18%; }
+
+.jobtread-budget-table th small {
+  display: block;
+  color: #495970;
+  font-weight: 400;
+}
+
+.jobtread-budget-table th .jobtread-budget-unresolved {
+  color: #8b4612;
+  margin-top: 3px;
+}
+
+.jobtread-budget-dialog input,
+.jobtread-budget-dialog select {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 6px;
+  font: inherit;
+  color: inherit;
+  background: #fff;
+  border: 1px solid #a6b5c4;
+  border-radius: 5px;
+}
+
+.jobtread-budget-table .jobtread-budget-number { text-align: right; }
+
+.jobtread-budget-footer {
+  border-top: 1px solid #dce4ed;
+  font-size: 14px;
+}
+
+.jobtread-budget-footer dl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  margin: 0 0 12px;
+}
+
+.jobtread-budget-footer dd {
+  margin: 4px 0 0;
+  font-weight: 600;
+}
+
+.jobtread-budget-actions { margin-top: 10px; }
+.jobtread-budget-actions button { flex-shrink: 0; }

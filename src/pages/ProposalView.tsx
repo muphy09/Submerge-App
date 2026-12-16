@@ -18,6 +18,8 @@ import type { ContractViewHandle } from '../components/ContractView';
 import { OverflowTooltipText, TooltipAnchor } from '../components/AppTooltip';
 import CloudConnectionNotice, { type CloudConnectionIssue } from '../components/CloudConnectionNotice';
 import { CogsReportDocument } from '../components/CogsReport';
+import JobTreadBudgetDialog from '../components/JobTreadBudgetDialog';
+import { buildJobTreadBudget } from '../utils/jobTreadBudget';
 import MaterialsOrderForm from '../components/MaterialsOrderForm';
 import OffContractItemsView from '../components/OffContractItemsView';
 import { useToast } from '../components/Toast';
@@ -110,7 +112,7 @@ import { dismissOffContractReview, getOffContractReviewKey, isOffContractReviewD
 import { getEffectivePrimarySanitationSystemName, getSelectedEquipmentPackage } from '../utils/equipmentPackages';
 import { normalizeCustomFeatures } from '../utils/customFeatures';
 import { normalizeWarrantySectionsSetting } from '../utils/warranty';
-import { resolveProposalPapDiscounts } from '../utils/papDiscounts';
+import { getBreakdownBeforePapNormalization, resolveProposalPapDiscounts } from '../utils/papDiscounts';
 import { buildBreakdownPdfBytes, downloadBreakdownPdf } from '../utils/breakdownPdf';
 import { buildMaterialsOrderForm } from '../utils/materialsOrderForm';
 import { EXCAVATION_DAYS_CONTRACT_FIELD, getAdditionalDiggingDays, syncAdditionalDiggingFromContract } from '../utils/additionalDigging';
@@ -892,6 +894,7 @@ function ProposalView({ cloudIssue }: ProposalViewProps) {
   const [collaborationRequests, setCollaborationRequests] = useState<CollaborationRequest[]>([]);
   const [versions, setVersionState] = useState<Proposal[]>([]);
   const [comparisonVersions, setComparisonVersions] = useState<Proposal[]>([]);
+  const jobTreadSavedBreakdowns = useRef(new WeakMap<Proposal, Proposal['costBreakdown']>());
   const [compareOpen, setCompareOpen] = useState(false);
   const setVersions = (next: Proposal[]) => {
     setVersionState(next);
@@ -904,6 +907,10 @@ function ProposalView({ cloudIssue }: ProposalViewProps) {
   const [customerBreakdownVersionId, setCustomerBreakdownVersionId] = useState<string | null>(null);
   const [customerBreakdownMode, setCustomerBreakdownMode] = useState<CustomerBreakdownMode>('combined');
   const [cogsBreakdownVersionId, setCogsBreakdownVersionId] = useState<string | null>(null);
+  const [jobTreadReview, setJobTreadReview] = useState<{
+    source: Proposal;
+    budget: ReturnType<typeof buildJobTreadBudget>;
+  } | null>(null);
   const [materialsOrderVersionId, setMaterialsOrderVersionId] = useState<string | null>(null);
   const [showCogsBreakdown, setShowCogsBreakdown] = useState(false);
   const [offContractVersionId, setOffContractVersionId] = useState<string | null>(null);
@@ -1377,7 +1384,13 @@ function ProposalView({ cloudIssue }: ProposalViewProps) {
       if (requestId !== loadRequestRef.current) return;
 
       setVersions(allVersions);
-      setComparisonVersions([sourceProposal, ...(sourceProposal.versions || [])].map(v => ({ ...v, versions: [] })));
+      const snapshots = [sourceProposal, ...(sourceProposal.versions || [])].map(v => ({ ...v, versions: [] }));
+      const loadedVersions = new Map(listAllVersions(data).map(version => [versionKey(version), version.costBreakdown]));
+      for (const snapshot of snapshots) {
+        const breakdown = loadedVersions.get(versionKey(snapshot));
+        if (breakdown) jobTreadSavedBreakdowns.current.set(snapshot, getBreakdownBeforePapNormalization(breakdown));
+      }
+      setComparisonVersions(snapshots);
       setActiveVersionId(activeId);
       setSelectedVersionId(initialSelectedVersionId);
       setVersionSyncMeta(initialVersionSyncMeta);
@@ -4140,6 +4153,23 @@ function ProposalView({ cloudIssue }: ProposalViewProps) {
   const cogsModalView = cogsBreakdownVersionId
     ? versionMap.get(cogsBreakdownVersionId) || primaryView
     : null;
+  const cogsVersion = navigationVersions.find(entry => versionKey(entry) === cogsBreakdownVersionId);
+  const cogsSavedVersion = comparisonVersions.find(entry => versionKey(entry) === cogsBreakdownVersionId);
+  const jobTreadVersionEligible = cogsVersion && !isArchivedVersion(cogsVersion) && cogsBreakdownVersionId !== null &&
+    (approvedVersionIds.includes(cogsBreakdownVersionId) || signedChainVersionIds.has(cogsBreakdownVersionId));
+  const openJobTreadReview = () => {
+    setBreakdownExportOpen(false);
+    if (!canViewCogsBreakdown || !cogsSavedVersion || !jobTreadVersionEligible) {
+      showToast({ type: 'error', message: 'Select an approved, signed, or completed revision to export a JobTread budget.' });
+      return;
+    }
+    try {
+      const costBreakdown = jobTreadSavedBreakdowns.current.get(cogsSavedVersion) ?? cogsSavedVersion.costBreakdown;
+      setJobTreadReview({ source: cogsSavedVersion, budget: buildJobTreadBudget({ ...cogsSavedVersion, costBreakdown }) });
+    } catch (error) {
+      showToast({ type: 'error', message: error instanceof Error ? error.message : 'Could not prepare the JobTread budget.' });
+    }
+  };
   const materialsOrderView = materialsOrderVersionId
     ? versionMap.get(materialsOrderVersionId) || primaryView
     : null;
@@ -6093,6 +6123,14 @@ function ProposalView({ cloudIssue }: ProposalViewProps) {
                     >
                       PDF
                     </button>
+                    <button
+                      type="button"
+                      className="export-option"
+                      role="option"
+                      onClick={openJobTreadReview}
+                    >
+                      JobTread CSV
+                    </button>
                   </div>
                 )}
               </div>
@@ -6108,6 +6146,15 @@ function ProposalView({ cloudIssue }: ProposalViewProps) {
               overheadRate={Math.max(0, cogsModalView.overheadMultiplier - 1)}
               mode="viewer"
             />
+            {jobTreadReview && jobTreadVersionEligible && jobTreadReview.source === cogsSavedVersion && (
+              <JobTreadBudgetDialog
+                budget={jobTreadReview.budget}
+                proposalNumber={jobTreadReview.source.proposalNumber}
+                versionId={versionKey(jobTreadReview.source)}
+                versionName={getDisplayVersionLabel(jobTreadReview.source)}
+                onClose={() => setJobTreadReview(null)}
+              />
+            )}
           </div>
         </div>
       )}

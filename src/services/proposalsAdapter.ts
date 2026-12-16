@@ -1,4 +1,5 @@
 import { Proposal } from '../types/proposal-new';
+import { getProposalCloudConflictReason, withProposalCloudBaseline, writeProposalAtCloudBaseline } from '../utils/proposalCloudSave';
 import { getSupabaseClient, hasSupabaseConnection, isSupabaseEnabled } from './supabaseClient';
 import {
   DEFAULT_FRANCHISE_ID,
@@ -48,6 +49,7 @@ type SaveProposalOptions = {
 };
 type Tombstone = { proposalNumber: string; removedAt: string };
 type StoredProposalRow = {
+  updated_at?: string | null;
   proposal_json?: Proposal;
   franchise_id?: string | null;
   designer_auth_user_id?: string | null;
@@ -508,6 +510,7 @@ function ensureProposalReadMetadata(
     ...proposal,
     franchiseId,
     status,
+    ...(stored?.updated_at ? { cloudSaveBaseline: stored.updated_at } : {}),
     ...(designerAuthUserId ? { designerAuthUserId } : {}),
     ...(designerName ? { designerName } : {}),
     ...(designerRole ? { designerRole } : {}),
@@ -662,7 +665,7 @@ async function fetchSupabaseProposals(franchiseId: string, session: UserSession 
   if (!supabase) return [];
   const initialResult = await supabase
     .from(PROPOSALS_TABLE)
-    .select('proposal_json, franchise_id, designer_auth_user_id, designer_name, designer_role, designer_code, status, owner_auth_user_id, content_revision, collaboration_enabled')
+    .select('updated_at, proposal_json, franchise_id, designer_auth_user_id, designer_name, designer_role, designer_code, status, owner_auth_user_id, content_revision, collaboration_enabled')
     .eq('franchise_id', franchiseId || DEFAULT_FRANCHISE_ID)
     .order('updated_at', { ascending: false });
   let data = initialResult.data as StoredProposalRow[] | null;
@@ -670,7 +673,7 @@ async function fetchSupabaseProposals(franchiseId: string, session: UserSession 
   if (error && proposalOwnershipColumnUnavailable(error)) {
     const legacyResult = await supabase
       .from(PROPOSALS_TABLE)
-      .select('proposal_json, franchise_id, designer_name, designer_role, designer_code, status')
+      .select('updated_at, proposal_json, franchise_id, designer_name, designer_role, designer_code, status')
       .eq('franchise_id', franchiseId || DEFAULT_FRANCHISE_ID)
       .order('updated_at', { ascending: false });
     data = legacyResult.data as StoredProposalRow[] | null;
@@ -690,7 +693,7 @@ async function fetchSupabaseProposal(proposalNumber: string, session: UserSessio
   if (!supabase) return null;
   const initialResult = await supabase
     .from(PROPOSALS_TABLE)
-    .select('proposal_json, franchise_id, designer_auth_user_id, designer_name, designer_role, designer_code, status, owner_auth_user_id, content_revision, collaboration_enabled')
+    .select('updated_at, proposal_json, franchise_id, designer_auth_user_id, designer_name, designer_role, designer_code, status, owner_auth_user_id, content_revision, collaboration_enabled')
     .eq('proposal_number', proposalNumber)
     .maybeSingle();
   let data = initialResult.data as StoredProposalRow | null;
@@ -698,7 +701,7 @@ async function fetchSupabaseProposal(proposalNumber: string, session: UserSessio
   if (error && proposalOwnershipColumnUnavailable(error)) {
     const legacyResult = await supabase
       .from(PROPOSALS_TABLE)
-      .select('proposal_json, franchise_id, designer_name, designer_role, designer_code, status')
+      .select('updated_at, proposal_json, franchise_id, designer_name, designer_role, designer_code, status')
       .eq('proposal_number', proposalNumber)
       .maybeSingle();
     data = legacyResult.data as StoredProposalRow | null;
@@ -759,6 +762,11 @@ async function upsertToSupabase(
     return saveCollaborativeOwnerProposal(normalized);
   }
   const existingProposal = freshlyStoredProposal || knownExistingProposal || null;
+  const cloudConflict = getProposalCloudConflictReason(normalized, freshlyStoredProposal);
+  if (cloudConflict) {
+    archiveLosingProposalSnapshot(normalized, 'cloud_newer', freshlyStoredProposal || undefined);
+    throw createUnsafeProposalOverwriteError(cloudConflict);
+  }
   if (
     freshlyStoredProposal?.designerAuthUserId &&
     normalizeIdentity(freshlyStoredProposal.designerAuthUserId) !== normalizeIdentity(normalized.designerAuthUserId)
@@ -807,6 +815,7 @@ async function upsertToSupabase(
   }
 
   let error: any;
+  let savedCloudBaseline: string | undefined;
   if (updatingAnotherDesigner) {
     // An upsert always passes through the owner-only INSERT policy, even when
     // the row already exists. A reviewer must use the RLS-gated UPDATE path.
@@ -826,26 +835,29 @@ async function upsertToSupabase(
     updateQuery = freshlyStoredProposal!.designerAuthUserId
       ? updateQuery.eq('designer_auth_user_id', freshlyStoredProposal!.designerAuthUserId)
       : updateQuery.is('designer_auth_user_id', null);
-    const updateResult = await updateQuery.select('proposal_number');
+    updateQuery = updateQuery.eq('updated_at', freshlyStoredProposal!.cloudSaveBaseline!);
+    const updateResult = await updateQuery.select('updated_at');
     error = updateResult.error;
     if (!error && updateResult.data?.length !== 1) {
-      throw proposalPermissionError('This proposal could not be updated with the current permissions.');
+      throw createUnsafeProposalOverwriteError('This proposal changed since it was opened. Reopen the latest proposal before saving.');
     }
+    savedCloudBaseline = updateResult.data?.[0]?.updated_at;
   } else {
-    const upsertResult = await supabase
-      .from(PROPOSALS_TABLE)
-      .upsert(proposalRow, { onConflict: 'proposal_number', ignoreDuplicates: false });
+    const upsertResult = await writeProposalAtCloudBaseline(supabase, proposalRow, freshlyStoredProposal?.cloudSaveBaseline || null);
     error = upsertResult.error;
+    savedCloudBaseline = upsertResult.data?.[0]?.updated_at;
   }
   if (error && !updatingAnotherDesigner && proposalOwnershipColumnUnavailable(error)) {
     const { designer_auth_user_id: _designerAuthUserId, ...legacyProposalRow } = proposalRow;
-    const legacyResult = await supabase
-      .from(PROPOSALS_TABLE)
-      .upsert(legacyProposalRow, { onConflict: 'proposal_number', ignoreDuplicates: false });
+    const legacyResult = await writeProposalAtCloudBaseline(supabase, legacyProposalRow, freshlyStoredProposal?.cloudSaveBaseline || null);
     error = legacyResult.error;
+    savedCloudBaseline = legacyResult.data?.[0]?.updated_at;
   }
 
   if (error) {
+    if (isUnsafeProposalOverwriteError(error)) {
+      archiveLosingProposalSnapshot(normalized, 'cloud_newer', freshlyStoredProposal || undefined);
+    }
     console.error('Supabase proposal upsert failed', {
       message: error.message,
       details: (error as any).details,
@@ -861,7 +873,7 @@ async function upsertToSupabase(
   }
 
   return withSyncStatus(
-    { ...normalized, lastModified: normalized.lastModified || now },
+    withProposalCloudBaseline({ ...normalized, lastModified: normalized.lastModified || now }, savedCloudBaseline || proposalRow.last_modified),
     'synced',
     ONLINE_SYNC_MESSAGE
   );
@@ -894,7 +906,7 @@ async function syncLocalCollectionToSupabase(
       continue;
     }
     if (!shouldSyncLocal(local, existing)) continue;
-    const unsafeOverwriteReason = getUnsafeProposalOverwriteReason(local, existing);
+    const unsafeOverwriteReason = getProposalCloudConflictReason(local, existing || null) || getUnsafeProposalOverwriteReason(local, existing);
     if (existing && unsafeOverwriteReason) {
       console.warn('Blocked unsafe local proposal overwrite', local.proposalNumber, unsafeOverwriteReason);
       archiveLosingProposalSnapshot(local, 'cloud_newer', existing);
@@ -974,7 +986,7 @@ export async function syncPendingProposals() {
           await persistLocalProposal(withSyncStatus(remote, 'synced', ONLINE_SYNC_MESSAGE));
           continue;
         }
-        const unsafeOverwriteReason = getUnsafeProposalOverwriteReason(proposal, remote);
+        const unsafeOverwriteReason = getProposalCloudConflictReason(proposal, remote) || getUnsafeProposalOverwriteReason(proposal, remote);
         if (remote && unsafeOverwriteReason) {
           console.warn('Blocked unsafe pending proposal overwrite', proposal.proposalNumber, unsafeOverwriteReason);
           archiveLosingProposalSnapshot(proposal, 'cloud_newer', remote);
@@ -1301,7 +1313,7 @@ export async function getProposal(proposalNumber: string): Promise<Proposal | nu
   if (!canReadProposal(best, session)) return null;
 
   if (supabaseOnline && local && canAttemptProposalWrite(local, session) && shouldSyncLocal(local, cloud)) {
-    const unsafeOverwriteReason = getUnsafeProposalOverwriteReason(local, cloud);
+    const unsafeOverwriteReason = getProposalCloudConflictReason(local, cloud) || getUnsafeProposalOverwriteReason(local, cloud);
     if (cloud && unsafeOverwriteReason) {
       console.warn('Blocked unsafe newer local proposal overwrite', proposalNumber, unsafeOverwriteReason);
       archiveLosingProposalSnapshot(local, 'cloud_newer', cloud);
@@ -1315,6 +1327,11 @@ export async function getProposal(proposalNumber: string): Promise<Proposal | nu
       return synced;
     } catch (error) {
       console.warn('Unable to sync newer local proposal to Supabase', proposalNumber, error);
+      if (cloud && isUnsafeProposalOverwriteError(error)) {
+        archiveLosingProposalSnapshot(local, 'cloud_newer', cloud);
+        await persistLocalProposal(withSyncStatus(cloud, 'synced', ONLINE_SYNC_MESSAGE));
+        return withSyncStatus(cloud, 'synced', ONLINE_SYNC_MESSAGE);
+      }
       if (isProposalPermissionDenied(error)) {
         const blocked = withSyncStatus(local, 'error', BLOCKED_SYNC_MESSAGE);
         await persistLocalProposal(blocked);

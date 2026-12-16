@@ -816,6 +816,11 @@ export class DrainageCalculations {
         unitPrice: prices.baseCost,
         quantity: 1,
         total,
+        details: {
+          drainageBaseCost: prices.baseCost,
+          drainageOverageQuantity: over,
+          drainageOverageUnitCost: prices.perFtOver,
+        },
       });
     };
 
@@ -2083,6 +2088,7 @@ export class MasonryCalculations {
         unitPrice: 0,
         quantity: lnft,
         total: 0,
+        details: { unit: 'LF' },
       });
     });
 

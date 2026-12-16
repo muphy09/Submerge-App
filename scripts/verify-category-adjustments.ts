@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { proposalCacheEnvironment } from '../src/services/proposalContext';
 import { MasterPricingEngine } from '../src/services/masterPricingEngine';
 import { getPricingDataSnapshot, loadPricingSnapshotForFranchise, loadPricingSnapshotForExistingProposal, withTemporaryPricingSnapshot } from '../src/services/pricingDataStore';
 import { getDefaultProposal } from '../src/utils/proposalDefaults';
@@ -119,10 +120,15 @@ const model = (revisionId: string, adjustments: CategoryAdjustment[]) => ({ fran
 const beforeModel: any = model('before', []);
 delete beforeModel.pricing.categoryAdjustments;
 const afterModel = model('after', [adjustment({ id: 'credit', amount: -125, basis: 'retail' }), adjustment({ id: 'charge', title: 'Retail charge', amount: 125, basis: 'retail' })]);
-cache.set('submerge.pricingModelSnapshot.revision-test.model.before', JSON.stringify(beforeModel));
-cache.set('submerge.pricingModelSnapshot.revision-test.model.after', JSON.stringify(afterModel));
+cache.set(`submerge.pricingModelSnapshot.${proposalCacheEnvironment()}.revision-test.model.before`, JSON.stringify(beforeModel));
+cache.set(`submerge.pricingModelSnapshot.${proposalCacheEnvironment()}.revision-test.model.after`, JSON.stringify(afterModel));
 (globalThis as any).window.electron.loadPricingModel = async () => afterModel;
 const revisionProposal = { ...getDefaultProposal(), franchiseId: 'revision-test', pricingModelId: 'model', pricingModelRevisionId: 'before' };
+revisionProposal.cloudSaveBaseline = '2026-11-18T15:00:00Z';
+revisionProposal.customFeatures = { features: [{ name: 'Retained pavers', materialCost: 900, laborCost: 0, totalCost: 900, source: 'manual' }], totalCost: 900 };
+// A model rename and price acceptance must not recreate a removed manual item.
+afterModel.pricingModelName = 'Renamed Model';
+cache.set(`submerge.pricingModelSnapshot.${proposalCacheEnvironment()}.revision-test.model.after`, JSON.stringify(afterModel));
 Object.assign(revisionProposal.poolSpecs!, { maxLength: 30, maxWidth: 15, surfaceArea: 450, perimeter: 90, shallowDepth: 3.5, endDepth: 6 });
 Object.assign(revisionProposal, withTemporaryPricingSnapshot(beforeModel.pricing, () => MasterPricingEngine.calculateCompleteProposal(revisionProposal)));
 const revisionBefore = JSON.stringify(revisionProposal);
@@ -137,6 +143,9 @@ assert.equal(declined.totalCost, revisionProposal.totalCost);
 assert.deepEqual(declined.pricing, revisionProposal.pricing);
 const upgraded = await upgradeProposalPricingRevision(revisionProposal, comparison);
 assert.equal(upgraded.pricingModelRevisionId, 'after');
+assert.deepEqual(upgraded.customFeatures, revisionProposal.customFeatures);
+assert.equal(upgraded.cloudSaveBaseline, revisionProposal.cloudSaveBaseline);
+assert.equal(upgraded.pricingModelId, 'model');
 assert.equal(upgraded.costBreakdown!.tileLabor.filter(isCategoryAdjustmentItem).length, 2);
 assert.equal(revisionProposal.pricingModelRevisionId, 'before');
 await assert.rejects(upgradeProposalPricingRevision({ ...revisionProposal, status: 'signed' }, comparison), /Signed proposals cannot change pricing revisions/);
@@ -193,7 +202,7 @@ for (const [run, expectedRows] of [[101, 1], [100, 0], [150, 1], [0, 0], [101, 1
 // A current model with new charges must not leak into an unpinned older proposal.
 const originalCacheKey = 'pricing-model-initial-revision:revision-test:model';
 const chargedModel = model('charges', [adjustment({ amount: 800 })]);
-cache.set('submerge.pricingModelSnapshot.revision-test.model.charges', JSON.stringify(chargedModel));
+cache.set(`submerge.pricingModelSnapshot.${proposalCacheEnvironment()}.revision-test.model.charges`, JSON.stringify(chargedModel));
 (globalThis as any).window.electron.loadPricingModel = async () => chargedModel;
 cache.set(originalCacheKey, 'before');
 for (const tier of ['normal', 'bronze']) {

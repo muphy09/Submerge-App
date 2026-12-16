@@ -1,0 +1,2208 @@
+{
+  "status": "draft",
+  "masonry": {
+    "totalCost": 0,
+    "columnCost": 0,
+    "rbbFacingCost": 0,
+    "raisedSpaFacingCost": 0
+  },
+  "pricing": {
+    "totalCostsBeforeOverhead": 53173.099774999995,
+    "overheadMultiplier": 1.01,
+    "totalCOGS": 53704.83077274999,
+    "offContractTotal": 2500,
+    "offContractSeparated": true,
+    "targetMargin": 0.7,
+    "baseRetailPrice": 76730,
+    "g3UpgradeCost": 0,
+    "discountAmount": 0,
+    "retailPrice": 72929,
+    "digCommissionRate": 0.0275,
+    "digCommission": 2005.5475,
+    "adminFeeRate": 0.029,
+    "adminFee": 2114.9410000000003,
+    "closeoutCommissionRate": 0.0275,
+    "closeoutCommission": 2005.5475,
+    "grossProfit": 13098.133227250006,
+    "grossProfitMargin": 17.96011631484047,
+    "manualAdjustmentsTotal": -3801,
+    "retailAdjustmentsTotal": -3800,
+    "historicalPricingAdjustment": 0
+  },
+  "taxRate": 0.0825,
+  "drainage": {
+    "cost": 0,
+    "customOptions": [],
+    "boxDrainTotalLF": 0,
+    "deckDrainTotalLF": 0,
+    "downspoutTotalLF": 0,
+    "frenchDrainTotalLF": 0
+  },
+  "plumbing": {
+    "cost": 0,
+    "runs": {
+      "gasRun": 0,
+      "spaRun": 0,
+      "cleanerRun": 0,
+      "skimmerRun": 106,
+      "autoFillRun": 0,
+      "mainDrainRun": 86,
+      "infloorValveToEQ": 0,
+      "waterFeature1Run": 96,
+      "waterFeature2Run": 0,
+      "waterFeature3Run": 0,
+      "waterFeature4Run": 0,
+      "additionalSkimmers": 0,
+      "infloorValveToPool": 0,
+      "autoFillElectricRun": 0
+    },
+    "customOptions": []
+  },
+  "subtotal": 53173.099774999995,
+  "versions": [
+    {
+      "status": "draft",
+      "masonry": {
+        "totalCost": 0,
+        "columnCost": 0,
+        "rbbFacingCost": 0,
+        "raisedSpaFacingCost": 0
+      },
+      "pricing": {
+        "totalCostsBeforeOverhead": 48687.179775,
+        "overheadMultiplier": 1.01,
+        "totalCOGS": 49174.051572749995,
+        "offContractTotal": 1500,
+        "offContractSeparated": true,
+        "targetMargin": 0.7,
+        "baseRetailPrice": 70250,
+        "g3UpgradeCost": 0,
+        "discountAmount": 0,
+        "retailPrice": 66449,
+        "digCommissionRate": 0.0275,
+        "digCommission": 1827.3475,
+        "adminFeeRate": 0.029,
+        "adminFee": 1927.0210000000002,
+        "closeoutCommissionRate": 0.0275,
+        "closeoutCommission": 1827.3475,
+        "grossProfit": 11693.232427250005,
+        "grossProfitMargin": 17.59730383790577,
+        "manualAdjustmentsTotal": -3801,
+        "retailAdjustmentsTotal": -3800,
+        "historicalPricingAdjustment": 0
+      },
+      "taxRate": 0.0825,
+      "drainage": {
+        "cost": 0,
+        "customOptions": [],
+        "boxDrainTotalLF": 0,
+        "deckDrainTotalLF": 0,
+        "downspoutTotalLF": 0,
+        "frenchDrainTotalLF": 0
+      },
+      "plumbing": {
+        "cost": 0,
+        "runs": {
+          "gasRun": 0,
+          "spaRun": 0,
+          "cleanerRun": 0,
+          "skimmerRun": 106,
+          "autoFillRun": 0,
+          "mainDrainRun": 86,
+          "infloorValveToEQ": 0,
+          "waterFeature1Run": 96,
+          "waterFeature2Run": 0,
+          "waterFeature3Run": 0,
+          "waterFeature4Run": 0,
+          "additionalSkimmers": 0,
+          "infloorValveToPool": 0,
+          "autoFillElectricRun": 0
+        },
+        "customOptions": []
+      },
+      "subtotal": 48687.179775,
+      "versions": [],
+      "workflow": {
+        "status": "draft",
+        "reviewVersionId": null,
+        "submittedVersionId": null,
+        "approvedVersionId": null,
+        "approvedVersionIds": [],
+        "approvalNotRequired": false,
+        "submittedAt": null,
+        "submittedBy": null,
+        "manualReviewRequested": false,
+        "manualReviewMessage": null,
+        "needsApproval": false,
+        "approvalReasons": [],
+        "approved": false,
+        "approvedAt": null,
+        "approvedBy": null,
+        "signedVersionId": null,
+        "signedAddendumVersionIds": [],
+        "signedAt": null,
+        "signedBy": null,
+        "completedAt": null,
+        "completedBy": null,
+        "history": []
+      },
+      "equipment": {
+        "pump": {
+          "name": "Hayward 1.65 HP",
+          "addCost1": 290,
+          "addCost2": 90,
+          "basePrice": 1240.11,
+          "overheadMultiplier": 0
+        },
+        "addOns": [],
+        "filter": {
+          "name": "Hayward C3030 (325 SQFT)",
+          "sqft": 200,
+          "price": 1103.57,
+          "addCost1": 0,
+          "addCost2": 0,
+          "basePrice": 1136.97
+        },
+        "heater": {
+          "btu": 0,
+          "name": "No Heater",
+          "price": 0,
+          "addCost1": 0,
+          "addCost2": 0,
+          "basePrice": 0,
+          "isVersaFlo": false,
+          "autoAddedForSpa": false
+        },
+        "cleaner": {
+          "name": "No Cleaner",
+          "price": 0,
+          "addCost1": 0,
+          "addCost2": 0,
+          "basePrice": 0,
+          "defaultCleaner": false
+        },
+        "spaLights": [],
+        "totalCost": 0,
+        "automation": {
+          "name": "AQRS Omni - 25K with Salt and Heat",
+          "price": 0,
+          "zones": 0
+        },
+        "poolLights": [
+          {
+            "name": "Hydura Colored LED Light",
+            "type": "pool",
+            "addCost1": 0,
+            "addCost2": 0,
+            "basePrice": 494.46,
+            "defaultLightChoice": true
+          }
+        ],
+        "saltSystem": {
+          "name": "25K Salt System",
+          "price": 0,
+          "includedSaltCellPlaceholder": false
+        },
+        "hasAutoFill": false,
+        "hasHandrail": false,
+        "hasSpaLight": false,
+        "pumpQuantity": 1,
+        "customOptions": [],
+        "hasBeenEdited": true,
+        "auxiliaryPumps": [],
+        "filterQuantity": 1,
+        "hasBlanketReel": false,
+        "heaterQuantity": 0,
+        "numberOfLights": 0,
+        "additionalPumps": [],
+        "cleanerQuantity": 0,
+        "hasSolarBlanket": false,
+        "includeSpaLights": false,
+        "additionalFilters": [],
+        "additionalHeaters": [],
+        "includePoolLights": true,
+        "automationQuantity": 1,
+        "packageSelectionId": "pmf03-standard-automation",
+        "saltSystemQuantity": 1,
+        "hasStartupChemicals": false,
+        "heaterChillerQuantity": 0,
+        "autoFillSystemQuantity": 0,
+        "packageSelectionTouched": true,
+        "sanitationAccessoryQuantity": 0,
+        "waterFeatureAutoPumpDismissed": false,
+        "applyCustomPackageDefaultPoolLights": false
+      },
+      "poolSpecs": {
+        "spaType": "none",
+        "endDepth": 4.5,
+        "maxWidth": 10,
+        "poolType": "gunite",
+        "spaShape": "round",
+        "spaWidth": 0,
+        "maxLength": 20,
+        "perimeter": 57,
+        "poolShape": "geometric",
+        "spaLength": 0,
+        "deckingArea": 175,
+        "isRaisedSpa": false,
+        "surfaceArea": 198,
+        "hasSiltFence": true,
+        "hasSpillover": false,
+        "shallowDepth": 3.5,
+        "spaPerimeter": 0,
+        "travelDistance": 0,
+        "waterfallCount": 0,
+        "hasTanningShelf": false,
+        "raisedSpaFacing": "none",
+        "hasAutomaticCover": false,
+        "approximateGallons": 6020,
+        "totalStepsAndBench": 35.11,
+        "needsFiberglassCrane": false,
+        "poolToStreetDistance": 0,
+        "fiberglassCraneOption": "no-crane",
+        "needsFiberglassSpaCrane": false,
+        "fiberglassSpaSpecsAutoFilled": false,
+        "fiberglassPoolSpecsAutoFilled": false,
+        "fiberglassSpecAutofillEnabled": true,
+        "automaticCoverManufacturerCost": 0,
+        "fiberglassLedgeSpecsAutoFilled": false
+      },
+      "taxAmount": 0,
+      "totalCost": 66449,
+      "versionId": "original",
+      "electrical": {
+        "cost": 0,
+        "runs": {
+          "lightRun": 78,
+          "electricalRun": 106,
+          "heatPumpElectricalRun": 0
+        },
+        "customOptions": []
+      },
+      "excavation": {
+        "cost": 0,
+        "columns": {
+          "count": 0,
+          "depth": 0,
+          "width": 0,
+          "facing": "none",
+          "height": 0
+        },
+        "rbbLevels": [
+          {
+            "facing": "panel-ledge",
+            "height": 24,
+            "length": 4.6,
+            "backsideFacing": "none",
+            "hasBacksideFacing": false
+          },
+          {
+            "facing": "panel-ledge",
+            "height": 18,
+            "length": 3.6,
+            "backsideFacing": "none",
+            "hasBacksideFacing": false
+          }
+        ],
+        "hasDirtHaul": true,
+        "totalRBBSqft": 0,
+        "customOptions": [],
+        "retainingWalls": [],
+        "additionalBench": 0,
+        "dirtHaulQuantity": 1,
+        "hasDoubleCurtain": false,
+        "hasGravelInstall": true,
+        "hasTightAccessJob": false,
+        "retainingWallType": "None",
+        "doubleCurtainLength": 0,
+        "retainingWallLength": 0,
+        "hasAdditionalDigging": false,
+        "additionalDiggingDays": 1,
+        "exposedPoolWallLevels": [],
+        "gravelInstallQuantity": 0,
+        "hasAdditionalSitePrep": false,
+        "additionalSitePrepHours": 0,
+        "needsSoilSampleEngineer": false
+      },
+      "syncStatus": "synced",
+      "createdDate": "2026-11-18T18:49:56.348Z",
+      "franchiseId": "b4c27ce1-1485-4211-8336-3e2d2ef18a14",
+      "syncMessage": "Synced with cloud",
+      "versionName": "Original Version",
+      "customerInfo": {
+        "city": "Charlotte",
+        "state": "NC",
+        "customerName": "Alexis Pawling"
+      },
+      "designerCode": "5555",
+      "designerName": "Dedra Erwin",
+      "designerRole": "designer",
+      "lastModified": "2026-11-18T18:49:56.348Z",
+      "papDiscounts": {
+        "excavation": 0,
+        "plumbing": 0,
+        "steel": 0,
+        "electrical": 0,
+        "shotcrete": 0,
+        "tileCopingLabor": 0,
+        "tileCopingMaterial": 0,
+        "equipment": 0,
+        "interiorFinish": 0,
+        "startup": 0,
+        "fiberglassShell": 0
+      },
+      "costBreakdown": {
+        "plansAndEngineering": [
+          {
+            "category": "Plans & Engineering",
+            "description": "Pool Only",
+            "unitPrice": 410,
+            "quantity": 1,
+            "total": 410
+          },
+          {
+            "category": "Plans & Engineering",
+            "description": "Water Features",
+            "unitPrice": 10,
+            "quantity": 1,
+            "total": 10
+          }
+        ],
+        "layout": [
+          {
+            "category": "Layout",
+            "description": "Pool Only",
+            "unitPrice": 50,
+            "quantity": 1,
+            "total": 50
+          },
+          {
+            "category": "Layout",
+            "description": "Silt Fencing",
+            "unitPrice": 500,
+            "quantity": 1,
+            "total": 500
+          }
+        ],
+        "permit": [
+          {
+            "category": "Permit",
+            "description": "Pool Only",
+            "unitPrice": 850,
+            "quantity": 1,
+            "total": 850
+          },
+          {
+            "category": "Permit",
+            "description": "Permit Runner",
+            "unitPrice": 75,
+            "quantity": 1,
+            "total": 75
+          }
+        ],
+        "excavation": [
+          {
+            "category": "Excavation",
+            "description": "Base Excavation (Up to 400 SQFT)",
+            "unitPrice": 2700,
+            "quantity": 1,
+            "total": 2700
+          },
+          {
+            "category": "Excavation",
+            "description": "24\" RBB",
+            "unitPrice": 8.5,
+            "quantity": 4.6,
+            "total": 39.099999999999994
+          },
+          {
+            "category": "Excavation",
+            "description": "18\" RBB",
+            "unitPrice": 7.5,
+            "quantity": 3.6,
+            "total": 27
+          },
+          {
+            "category": "Excavation",
+            "description": "Backfill",
+            "unitPrice": 600,
+            "quantity": 1,
+            "total": 600
+          },
+          {
+            "category": "Excavation",
+            "description": "Dirt Haul",
+            "unitPrice": 18,
+            "quantity": 49.81,
+            "total": 897
+          },
+          {
+            "category": "Excavation",
+            "description": "Pool Bonding",
+            "unitPrice": 2,
+            "quantity": 57,
+            "total": 125.4
+          },
+          {
+            "category": "Excavation",
+            "description": "Misc",
+            "unitPrice": 75,
+            "quantity": 1,
+            "total": 75
+          }
+        ],
+        "plumbing": [
+          {
+            "category": "Plumbing",
+            "description": "Short Stub",
+            "unitPrice": 550,
+            "quantity": 1,
+            "total": 550
+          },
+          {
+            "category": "Plumbing",
+            "description": "Pool Overrun",
+            "unitPrice": 25,
+            "quantity": 73,
+            "total": 1825
+          },
+          {
+            "category": "Plumbing",
+            "description": "2.0\" Plumbing",
+            "unitPrice": 6,
+            "quantity": 204,
+            "total": 1224
+          },
+          {
+            "category": "Plumbing",
+            "description": "2.5\" Plumbing",
+            "unitPrice": 5.5,
+            "quantity": 86,
+            "total": 473
+          },
+          {
+            "category": "Plumbing",
+            "description": "Water Feature 1",
+            "unitPrice": 6,
+            "quantity": 66,
+            "total": 596
+          },
+          {
+            "category": "Plumbing",
+            "description": "Additional Water Feature Run",
+            "unitPrice": 6,
+            "quantity": 96,
+            "total": 576
+          },
+          {
+            "category": "Plumbing",
+            "description": "Conduit",
+            "unitPrice": 3.25,
+            "quantity": 204,
+            "total": 663
+          },
+          {
+            "category": "Plumbing",
+            "description": "Manifold",
+            "unitPrice": 175,
+            "quantity": 1,
+            "total": 175
+          },
+          {
+            "category": "Plumbing",
+            "description": "Heater Set",
+            "unitPrice": 300,
+            "quantity": 1,
+            "total": 300
+          },
+          {
+            "category": "Plumbing",
+            "description": "Strip Forms",
+            "unitPrice": 700,
+            "quantity": 1,
+            "total": 700
+          },
+          {
+            "category": "Plumbing",
+            "description": "Strip Forms (RBB)",
+            "unitPrice": 2.5,
+            "quantity": 8.2,
+            "total": 20.5
+          },
+          {
+            "category": "Plumbing",
+            "description": "Valve Actuator",
+            "unitPrice": 209.34,
+            "quantity": 1,
+            "total": 209.34,
+            "details": {
+              "subcategory": "Misc. Plumbing"
+            }
+          }
+        ],
+        "gas": [],
+        "steel": [
+          {
+            "category": "Steel",
+            "description": "Pool Base",
+            "unitPrice": 25,
+            "quantity": 57,
+            "total": 1425
+          },
+          {
+            "category": "Steel",
+            "description": "4-Bar Beam",
+            "unitPrice": 100,
+            "quantity": 1,
+            "total": 100
+          },
+          {
+            "category": "Steel",
+            "description": "Pool Bonding",
+            "unitPrice": 500,
+            "quantity": 1,
+            "total": 500
+          },
+          {
+            "category": "Steel",
+            "description": "Steps & Bench",
+            "unitPrice": 8,
+            "quantity": 35.11,
+            "total": 280.88
+          },
+          {
+            "category": "Steel",
+            "description": "24\" RBB Steel",
+            "unitPrice": 6,
+            "quantity": 4.6,
+            "total": 27.599999999999998
+          },
+          {
+            "category": "Steel",
+            "description": "18\" RBB Steel",
+            "unitPrice": 5,
+            "quantity": 3.6,
+            "total": 18
+          },
+          {
+            "category": "Steel",
+            "description": "Muck Out",
+            "unitPrice": 100,
+            "quantity": 2,
+            "total": 200
+          }
+        ],
+        "electrical": [
+          {
+            "category": "Electrical",
+            "description": "Base Electrical (includes first 65 ft)",
+            "unitPrice": 1650,
+            "quantity": 1,
+            "total": 1650
+          },
+          {
+            "category": "Electrical",
+            "description": "Homerun",
+            "unitPrice": 18,
+            "quantity": 41,
+            "total": 738
+          },
+          {
+            "category": "Electrical",
+            "description": "Automation",
+            "unitPrice": 250,
+            "quantity": 1,
+            "total": 250
+          },
+          {
+            "category": "Electrical",
+            "description": "Bonding",
+            "unitPrice": 300,
+            "quantity": 1,
+            "total": 300
+          },
+          {
+            "category": "Electrical",
+            "description": "Outlet",
+            "unitPrice": 85,
+            "quantity": 1,
+            "total": 85
+          }
+        ],
+        "shotcreteLabor": [
+          {
+            "category": "Shotcrete Labor",
+            "description": "Minimum Labor",
+            "unitPrice": 90,
+            "quantity": 32,
+            "total": 2880
+          }
+        ],
+        "shotcreteMaterial": [
+          {
+            "category": "Shotcrete Material",
+            "description": "Pool Material",
+            "unitPrice": 228,
+            "quantity": 16,
+            "total": 3648
+          },
+          {
+            "category": "Shotcrete Material",
+            "description": "Clean Out",
+            "unitPrice": 125,
+            "quantity": 1,
+            "total": 125
+          },
+          {
+            "category": "Shotcrete Material",
+            "description": "Env / Fuel",
+            "unitPrice": 25,
+            "quantity": 16,
+            "total": 400
+          },
+          {
+            "category": "Shotcrete Material",
+            "description": "Miscellaneous",
+            "unitPrice": 125,
+            "quantity": 1,
+            "total": 125
+          },
+          {
+            "category": "Shotcrete Material",
+            "description": "Material Tax",
+            "unitPrice": 0.0825,
+            "quantity": 4298,
+            "total": 354.58500000000004
+          }
+        ],
+        "tileLabor": [
+          {
+            "category": "Tile Labor",
+            "description": "Level 2 Tile Labor",
+            "unitPrice": 10,
+            "quantity": 57,
+            "total": 570
+          },
+          {
+            "category": "Tile",
+            "description": "Waterproofing",
+            "quantity": 1,
+            "unitPrice": 800,
+            "total": 800,
+            "details": {
+              "subcategory": "Category Adjustments",
+              "categoryAdjustmentId": "b3d8b22f-aa54-4e96-8176-6327cd6473e4",
+              "adjustmentBasis": "cogs",
+              "adjustmentAmount": 800
+            }
+          }
+        ],
+        "tileMaterial": [
+          {
+            "category": "Tile Material",
+            "description": "Level 2 Tile",
+            "unitPrice": 27,
+            "quantity": 57,
+            "total": 1539
+          },
+          {
+            "category": "Tile Material",
+            "description": "Tile Materials Tax",
+            "unitPrice": 0.0825,
+            "quantity": 1539,
+            "total": 126.9675
+          }
+        ],
+        "copingDeckingLabor": [
+          {
+            "category": "Coping Labor",
+            "description": "12x24",
+            "unitPrice": 0,
+            "quantity": 1,
+            "total": 0
+          }
+        ],
+        "copingDeckingMaterial": [
+          {
+            "category": "Coping Material",
+            "description": "12x24",
+            "unitPrice": 0,
+            "quantity": 1,
+            "total": 0
+          }
+        ],
+        "stoneRockworkLabor": [
+          {
+            "category": "Masonry Labor",
+            "description": "24\" RBB Panel Ledge Facing",
+            "unitPrice": 12.5,
+            "quantity": 9.2,
+            "total": 114.99999999999999
+          },
+          {
+            "category": "Masonry Labor",
+            "description": "18\" RBB Panel Ledge Facing",
+            "unitPrice": 12.5,
+            "quantity": 5.4,
+            "total": 67.5
+          }
+        ],
+        "stoneRockworkMaterial": [
+          {
+            "category": "Masonry Material",
+            "description": "24\" RBB Panel Ledge Facing",
+            "unitPrice": 13,
+            "quantity": 10.58,
+            "total": 137.54
+          },
+          {
+            "category": "Masonry Material",
+            "description": "18\" RBB Panel Ledge Facing",
+            "unitPrice": 13,
+            "quantity": 6.21,
+            "total": 80.73
+          },
+          {
+            "category": "Stone & Rockwork Material",
+            "description": "Stone & Rockwork Material Tax (Masonry)",
+            "unitPrice": 0.0825,
+            "quantity": 218.26999999999998,
+            "total": 18.007275
+          }
+        ],
+        "drainage": [],
+        "equipmentOrdered": [
+          {
+            "category": "Equipment",
+            "description": "PMF03 Standard Automation Package",
+            "unitPrice": 4131.610000000001,
+            "quantity": 1,
+            "total": 4131.610000000001
+          },
+          {
+            "category": "Equipment",
+            "description": "Check Valve",
+            "unitPrice": 0,
+            "quantity": 1,
+            "total": 0
+          },
+          {
+            "category": "Equipment",
+            "description": "Hayward 1.65 HP",
+            "unitPrice": 0,
+            "quantity": 1,
+            "total": 0
+          },
+          {
+            "category": "Equipment",
+            "description": "Hayward C3030 (325 SQFT)",
+            "unitPrice": 0,
+            "quantity": 1,
+            "total": 0
+          },
+          {
+            "category": "Equipment",
+            "description": "AQRS Omni - 25K with Salt and Heat",
+            "unitPrice": 0,
+            "quantity": 1,
+            "total": 0
+          },
+          {
+            "category": "Equipment",
+            "description": "25K Salt System",
+            "unitPrice": 0,
+            "quantity": 1,
+            "total": 0
+          },
+          {
+            "category": "Equipment",
+            "description": "Pool Light - Hydura Colored LED Light",
+            "unitPrice": 0,
+            "quantity": 1,
+            "total": 0
+          },
+          {
+            "category": "Equipment",
+            "description": "2' Sheer Descent (upgrade)",
+            "unitPrice": 568,
+            "quantity": 1,
+            "total": 568,
+            "notes": "Cascading Water Feature",
+            "details": {
+              "sourceCategory": "Water Features",
+              "waterFeatureId": "sheer-2"
+            }
+          },
+          {
+            "category": "Equipment",
+            "description": "Equipment Tax",
+            "unitPrice": 0.0825,
+            "quantity": 4699.610000000001,
+            "total": 387.72
+          }
+        ],
+        "equipmentSet": [
+          {
+            "category": "Equipment Set",
+            "description": "Base Equipment Set",
+            "unitPrice": 750,
+            "quantity": 1,
+            "total": 750
+          }
+        ],
+        "waterFeatures": [],
+        "cleanup": [
+          {
+            "category": "Cleanup",
+            "description": "Base Pool Cleanup",
+            "unitPrice": 700,
+            "quantity": 1,
+            "total": 700
+          },
+          {
+            "category": "Cleanup",
+            "description": "RBB Cleanup",
+            "unitPrice": 2.5,
+            "quantity": 14.6,
+            "total": 36.5
+          },
+          {
+            "category": "Cleanup",
+            "description": "Rough Grading",
+            "unitPrice": 700,
+            "quantity": 1,
+            "total": 700
+          }
+        ],
+        "interiorFinish": [
+          {
+            "category": "Interior Finish",
+            "description": "Pebble Tec - Level 1 Finish",
+            "unitPrice": 6.3,
+            "quantity": 850,
+            "total": 5355
+          },
+          {
+            "category": "Interior Finish",
+            "description": "Pool Prep",
+            "unitPrice": 750,
+            "quantity": 1,
+            "total": 750
+          },
+          {
+            "category": "Interior Finish",
+            "description": "Miscellaneous",
+            "unitPrice": 100,
+            "quantity": 1,
+            "total": 100
+          },
+          {
+            "category": "Interior Finish",
+            "description": "Step & Bench Detail",
+            "unitPrice": 20,
+            "quantity": 15.11,
+            "total": 302.2
+          },
+          {
+            "category": "Interior Finish",
+            "description": "Fittings (Drains/Vac/Returns/Hydro)",
+            "unitPrice": 110,
+            "quantity": 1,
+            "total": 110
+          }
+        ],
+        "waterTruck": [
+          {
+            "category": "Water Truck",
+            "description": "Water Truck",
+            "unitPrice": 490,
+            "quantity": 1,
+            "total": 490,
+            "details": {
+              "totalGallons": 6020,
+              "truckTotalGallons": 7000
+            }
+          }
+        ],
+        "fiberglassShell": [],
+        "fiberglassInstall": [],
+        "startupOrientation": [
+          {
+            "category": "Start-Up / Orientation",
+            "description": "Start-Up & 30 Days",
+            "unitPrice": 700,
+            "quantity": 1,
+            "total": 700
+          },
+          {
+            "category": "Start-Up / Orientation",
+            "description": "Add Automation",
+            "unitPrice": 300,
+            "quantity": 1,
+            "total": 300
+          }
+        ],
+        "customFeatures": [
+          {
+            "category": "Custom Features",
+            "description": "24 x 24 pavers",
+            "unitPrice": 900,
+            "quantity": 1,
+            "total": 900,
+            "notes": ""
+          },
+          {
+            "category": "Custom Features",
+            "description": "14 24 x 24 pavers",
+            "unitPrice": 560,
+            "quantity": 1,
+            "total": 560,
+            "notes": ""
+          },
+          {
+            "category": "Custom Features",
+            "description": "backside facing for water feature wall",
+            "unitPrice": 614,
+            "quantity": 1,
+            "total": 614,
+            "notes": ""
+          },
+          {
+            "category": "Custom Features",
+            "description": "electriic",
+            "unitPrice": 1000,
+            "quantity": 1,
+            "total": 1000,
+            "notes": ""
+          }
+        ],
+        "totals": {
+          "plansAndEngineering": 420,
+          "layout": 550,
+          "permit": 925,
+          "excavation": 4463.5,
+          "plumbing": 7311.84,
+          "gas": 0,
+          "steel": 2551.48,
+          "electrical": 3023,
+          "shotcreteLabor": 2880,
+          "shotcreteMaterial": 4652.585,
+          "tileLabor": 1370,
+          "tileMaterial": 1665.9675,
+          "copingDeckingLabor": 0,
+          "copingDeckingMaterial": 0,
+          "stoneRockworkLabor": 182.5,
+          "stoneRockworkMaterial": 236.27727499999997,
+          "drainage": 0,
+          "equipmentOrdered": 5087.330000000001,
+          "equipmentSet": 750,
+          "waterFeatures": 0,
+          "cleanup": 1436.5,
+          "interiorFinish": 6617.2,
+          "waterTruck": 490,
+          "fiberglassShell": 0,
+          "fiberglassInstall": 0,
+          "startupOrientation": 1000,
+          "customFeatures": 3074,
+          "grandTotal": 48687.179775
+        }
+      },
+      "pricingTierId": "bronze",
+      "versionLocked": false,
+      "waterFeatures": {
+        "totalCost": 568,
+        "selections": [
+          {
+            "quantity": 1,
+            "featureId": "sheer-2",
+            "includeValveActuator": true
+          }
+        ],
+        "customOptions": []
+      },
+      "customFeatures": {
+        "features": [
+          {
+            "name": "24 x 24 pavers",
+            "source": "manual",
+            "laborCost": 0,
+            "totalCost": 900,
+            "description": "",
+            "materialCost": 900,
+            "isOffContract": false
+          },
+          {
+            "name": "2nd day dig",
+            "source": "manual",
+            "laborCost": 0,
+            "totalCost": 1500,
+            "description": "",
+            "materialCost": 0,
+            "isOffContract": true
+          },
+          {
+            "name": "14 24 x 24 pavers",
+            "source": "manual",
+            "laborCost": 0,
+            "totalCost": 560,
+            "description": "",
+            "materialCost": 560,
+            "isOffContract": false
+          },
+          {
+            "name": "backside facing for water feature wall",
+            "source": "manual",
+            "laborCost": 0,
+            "totalCost": 614,
+            "description": "",
+            "materialCost": 614,
+            "isOffContract": false
+          },
+          {
+            "name": "electriic",
+            "source": "manual",
+            "laborCost": 0,
+            "totalCost": 1000,
+            "description": "",
+            "materialCost": 1000,
+            "isOffContract": false
+          }
+        ],
+        "totalCost": 4574
+      },
+      "interiorFinish": {
+        "cost": 0,
+        "color": "Assign Later",
+        "addOns": [],
+        "hasSpa": false,
+        "finishType": "pebble-tec-l1",
+        "surfaceArea": 0,
+        "customOptions": [],
+        "hasWaterproofing": false
+      },
+      "pricingModelId": "8a05b9c2-1737-4921-97a9-9f5c786f118d",
+      "proposalNumber": "PROP-1795027796349",
+      "activeVersionId": "original",
+      "contentRevision": 0,
+      "ownerAuthUserId": "c355b58d-842d-4971-aafe-9a2a44529d47",
+      "pricingTierName": "Bronze",
+      "versionLockedAt": null,
+      "pricingModelName": "November 2026",
+      "warrantySections": null,
+      "contractOverrides": {},
+      "isOriginalVersion": true,
+      "manualAdjustments": {
+        "negative1": 1,
+        "negative2": 0,
+        "positive1": 0,
+        "positive2": 0
+      },
+      "retailAdjustments": [
+        {
+          "name": "",
+          "amount": -3800
+        },
+        {
+          "name": "",
+          "amount": 0
+        }
+      ],
+      "tileCopingDecking": {
+        "cost": 0,
+        "tileLevel": 2,
+        "copingSize": "12x24",
+        "copingType": "t-2",
+        "deckingArea": 0,
+        "deckingType": "t",
+        "bullnoseLnft": 0,
+        "copingLength": 0,
+        "spillwayLnft": 0,
+        "tileOptionId": "level2",
+        "customOptions": [],
+        "hasRoughGrading": true,
+        "rockworkTileSqft": 0,
+        "doubleBullnoseLnft": 0,
+        "hasTrimTileOnSteps": false,
+        "concreteStepsLength": 0,
+        "additionalTileLength": 0,
+        "isDeckingOffContract": false,
+        "additionalDeckingArea": 0,
+        "additionalDeckingType": "",
+        "isDeckingWasteRemoved": false,
+        "deckingOffContractCost": 0,
+        "rockworkPanelLedgeSqft": 0,
+        "rockworkStackedStoneSqft": 0,
+        "additionalDeckingSelections": [],
+        "isAdditionalDeckingOffContract": false,
+        "rockworkPanelLedgeMaterialSqft": 0,
+        "isAdditionalDeckingWasteRemoved": false
+      },
+      "designerAuthUserId": "c355b58d-842d-4971-aafe-9a2a44529d47",
+      "versionSubmittedAt": null,
+      "versionSubmittedBy": null,
+      "collaborationEnabled": false,
+      "pricingEngineVersion": "2026-08-17-selected-model-v1",
+      "pricingModelIsDefault": true,
+      "pricingRevisionReview": null,
+      "pricingModelRevisionId": "c3217b2b-a3d7-49f4-8e6e-332294865c18",
+      "pricingModelFranchiseId": "b4c27ce1-1485-4211-8336-3e2d2ef18a14",
+      "contractTemplateRevision": "2026-04-21-blowers-and-2026-contracts-v1",
+      "pricingModelRevisionNumber": 6,
+      "historicalPricingAdjustment": 0
+    }
+  ],
+  "workflow": {
+    "status": "draft",
+    "reviewVersionId": null,
+    "submittedVersionId": null,
+    "approvedVersionId": null,
+    "approvedVersionIds": [],
+    "approvalNotRequired": false,
+    "submittedAt": null,
+    "submittedBy": null,
+    "manualReviewRequested": false,
+    "manualReviewMessage": null,
+    "needsApproval": false,
+    "approvalReasons": [],
+    "approved": false,
+    "approvedAt": null,
+    "approvedBy": null,
+    "signedVersionId": null,
+    "signedAddendumVersionIds": [],
+    "signedAt": null,
+    "signedBy": null,
+    "completedAt": null,
+    "completedBy": null,
+    "history": []
+  },
+  "equipment": {
+    "pump": {
+      "name": "Hayward 1.65 HP",
+      "addCost1": 290,
+      "addCost2": 90,
+      "basePrice": 1240.11,
+      "overheadMultiplier": 0
+    },
+    "addOns": [],
+    "filter": {
+      "name": "Hayward C3030 (325 SQFT)",
+      "sqft": 200,
+      "price": 1103.57,
+      "addCost1": 0,
+      "addCost2": 0,
+      "basePrice": 1136.97
+    },
+    "heater": {
+      "btu": 0,
+      "name": "No Heater",
+      "price": 0,
+      "addCost1": 0,
+      "addCost2": 0,
+      "basePrice": 0,
+      "autoAddedForSpa": false,
+      "isVersaFlo": false
+    },
+    "cleaner": {
+      "name": "No Cleaner",
+      "price": 0,
+      "addCost1": 0,
+      "addCost2": 0,
+      "basePrice": 0,
+      "defaultCleaner": false
+    },
+    "spaLights": [],
+    "totalCost": 0,
+    "automation": {
+      "name": "AQRS Omni - 25K with Salt and Heat",
+      "price": 0,
+      "zones": 0
+    },
+    "poolLights": [
+      {
+        "name": "Hydura Colored LED Light",
+        "type": "pool",
+        "addCost1": 0,
+        "addCost2": 0,
+        "basePrice": 494.46,
+        "defaultLightChoice": true
+      }
+    ],
+    "saltSystem": {
+      "name": "25K Salt System",
+      "price": 0,
+      "includedSaltCellPlaceholder": false
+    },
+    "hasAutoFill": false,
+    "hasHandrail": false,
+    "hasSpaLight": false,
+    "pumpQuantity": 1,
+    "customOptions": [],
+    "hasBeenEdited": true,
+    "auxiliaryPumps": [],
+    "filterQuantity": 1,
+    "hasBlanketReel": false,
+    "heaterQuantity": 0,
+    "numberOfLights": 0,
+    "additionalPumps": [],
+    "cleanerQuantity": 0,
+    "hasSolarBlanket": false,
+    "includeSpaLights": false,
+    "additionalFilters": [],
+    "additionalHeaters": [],
+    "includePoolLights": true,
+    "automationQuantity": 1,
+    "packageSelectionId": "pmf03-standard-automation",
+    "saltSystemQuantity": 1,
+    "hasStartupChemicals": false,
+    "heaterChillerQuantity": 0,
+    "autoFillSystemQuantity": 0,
+    "packageSelectionTouched": true,
+    "sanitationAccessoryQuantity": 0,
+    "waterFeatureAutoPumpDismissed": false,
+    "applyCustomPackageDefaultPoolLights": false
+  },
+  "poolSpecs": {
+    "spaType": "none",
+    "endDepth": 3.5,
+    "maxWidth": 10,
+    "poolType": "gunite",
+    "spaShape": "round",
+    "spaWidth": 0,
+    "maxLength": 20,
+    "perimeter": 57,
+    "poolShape": "geometric",
+    "spaLength": 0,
+    "deckingArea": 175,
+    "isRaisedSpa": false,
+    "surfaceArea": 198,
+    "hasSiltFence": true,
+    "hasSpillover": false,
+    "shallowDepth": 3.5,
+    "spaPerimeter": 0,
+    "travelDistance": 0,
+    "waterfallCount": 0,
+    "hasTanningShelf": false,
+    "raisedSpaFacing": "none",
+    "hasAutomaticCover": false,
+    "approximateGallons": 5270,
+    "totalStepsAndBench": 35.11,
+    "needsFiberglassCrane": false,
+    "poolToStreetDistance": 0,
+    "fiberglassCraneOption": "no-crane",
+    "needsFiberglassSpaCrane": false,
+    "fiberglassSpaSpecsAutoFilled": false,
+    "fiberglassPoolSpecsAutoFilled": false,
+    "fiberglassSpecAutofillEnabled": true,
+    "automaticCoverManufacturerCost": 0,
+    "fiberglassLedgeSpecsAutoFilled": false
+  },
+  "taxAmount": 0,
+  "totalCost": 72929,
+  "versionId": "version-m57wjpr",
+  "electrical": {
+    "cost": 0,
+    "runs": {
+      "lightRun": 78,
+      "electricalRun": 105,
+      "heatPumpElectricalRun": 0
+    },
+    "customOptions": []
+  },
+  "excavation": {
+    "cost": 0,
+    "columns": {
+      "count": 0,
+      "depth": 0,
+      "width": 0,
+      "facing": "none",
+      "height": 0
+    },
+    "rbbLevels": [
+      {
+        "facing": "panel-ledge",
+        "height": 24,
+        "length": 4.6,
+        "backsideFacing": "none",
+        "hasBacksideFacing": false
+      },
+      {
+        "facing": "panel-ledge",
+        "height": 18,
+        "length": 3.6,
+        "backsideFacing": "none",
+        "hasBacksideFacing": false
+      }
+    ],
+    "hasDirtHaul": true,
+    "totalRBBSqft": 0,
+    "customOptions": [],
+    "retainingWalls": [],
+    "additionalBench": 0,
+    "dirtHaulQuantity": 1,
+    "hasDoubleCurtain": false,
+    "hasGravelInstall": true,
+    "hasTightAccessJob": false,
+    "retainingWallType": "None",
+    "doubleCurtainLength": 0,
+    "retainingWallLength": 0,
+    "hasAdditionalDigging": false,
+    "additionalDiggingDays": 1,
+    "exposedPoolWallLevels": [],
+    "gravelInstallQuantity": 0,
+    "hasAdditionalSitePrep": false,
+    "additionalSitePrepHours": 0,
+    "needsSoilSampleEngineer": false
+  },
+  "syncStatus": "synced",
+  "createdDate": "2026-11-18T18:49:56.348Z",
+  "franchiseId": "b4c27ce1-1485-4211-8336-3e2d2ef18a14",
+  "syncMessage": "Synced with cloud",
+  "versionName": "Version 2with  heater chiller",
+  "customerInfo": {
+    "city": "Charlotte",
+    "state": "NC",
+    "customerName": "Alexis Pawling"
+  },
+  "designerCode": "5555",
+  "designerName": "Dedra Erwin",
+  "designerRole": "designer",
+  "lastModified": "2026-11-18T18:49:56.348Z",
+  "papDiscounts": {
+    "excavation": 0,
+    "plumbing": 0,
+    "steel": 0,
+    "electrical": 0,
+    "shotcrete": 0,
+    "tileCopingLabor": 0,
+    "tileCopingMaterial": 0,
+    "equipment": 0,
+    "interiorFinish": 0,
+    "startup": 0,
+    "fiberglassShell": 0
+  },
+  "costBreakdown": {
+    "plansAndEngineering": [
+      {
+        "category": "Plans & Engineering",
+        "description": "Pool Only",
+        "unitPrice": 410,
+        "quantity": 1,
+        "total": 410
+      },
+      {
+        "category": "Plans & Engineering",
+        "description": "Water Features",
+        "unitPrice": 10,
+        "quantity": 1,
+        "total": 10
+      }
+    ],
+    "layout": [
+      {
+        "category": "Layout",
+        "description": "Pool Only",
+        "unitPrice": 50,
+        "quantity": 1,
+        "total": 50
+      },
+      {
+        "category": "Layout",
+        "description": "Silt Fencing",
+        "unitPrice": 500,
+        "quantity": 1,
+        "total": 500
+      }
+    ],
+    "permit": [
+      {
+        "category": "Permit",
+        "description": "Pool Only",
+        "unitPrice": 850,
+        "quantity": 1,
+        "total": 850
+      },
+      {
+        "category": "Permit",
+        "description": "Permit Runner",
+        "unitPrice": 75,
+        "quantity": 1,
+        "total": 75
+      }
+    ],
+    "excavation": [
+      {
+        "category": "Excavation",
+        "description": "Base Excavation (Up to 400 SQFT)",
+        "unitPrice": 2700,
+        "quantity": 1,
+        "total": 2700
+      },
+      {
+        "category": "Excavation",
+        "description": "24\" RBB",
+        "unitPrice": 8.5,
+        "quantity": 4.6,
+        "total": 39.099999999999994
+      },
+      {
+        "category": "Excavation",
+        "description": "18\" RBB",
+        "unitPrice": 7.5,
+        "quantity": 3.6,
+        "total": 27
+      },
+      {
+        "category": "Excavation",
+        "description": "Backfill",
+        "unitPrice": 600,
+        "quantity": 1,
+        "total": 600
+      },
+      {
+        "category": "Excavation",
+        "description": "Dirt Haul",
+        "unitPrice": 18,
+        "quantity": 45.07,
+        "total": 812
+      },
+      {
+        "category": "Excavation",
+        "description": "Pool Bonding",
+        "unitPrice": 2,
+        "quantity": 57,
+        "total": 125.4
+      },
+      {
+        "category": "Excavation",
+        "description": "Misc",
+        "unitPrice": 75,
+        "quantity": 1,
+        "total": 75
+      }
+    ],
+    "plumbing": [
+      {
+        "category": "Plumbing",
+        "description": "Short Stub",
+        "unitPrice": 550,
+        "quantity": 1,
+        "total": 550
+      },
+      {
+        "category": "Plumbing",
+        "description": "Pool Overrun",
+        "unitPrice": 25,
+        "quantity": 73,
+        "total": 1825
+      },
+      {
+        "category": "Plumbing",
+        "description": "2.0\" Plumbing",
+        "unitPrice": 6,
+        "quantity": 204,
+        "total": 1224
+      },
+      {
+        "category": "Plumbing",
+        "description": "2.5\" Plumbing",
+        "unitPrice": 5.5,
+        "quantity": 86,
+        "total": 473
+      },
+      {
+        "category": "Plumbing",
+        "description": "Water Feature 1",
+        "unitPrice": 6,
+        "quantity": 66,
+        "total": 596
+      },
+      {
+        "category": "Plumbing",
+        "description": "Additional Water Feature Run",
+        "unitPrice": 6,
+        "quantity": 96,
+        "total": 576
+      },
+      {
+        "category": "Plumbing",
+        "description": "Conduit",
+        "unitPrice": 3.25,
+        "quantity": 203,
+        "total": 659.75
+      },
+      {
+        "category": "Plumbing",
+        "description": "Manifold",
+        "unitPrice": 175,
+        "quantity": 1,
+        "total": 175
+      },
+      {
+        "category": "Plumbing",
+        "description": "Heater Set",
+        "unitPrice": 300,
+        "quantity": 1,
+        "total": 300
+      },
+      {
+        "category": "Plumbing",
+        "description": "Strip Forms",
+        "unitPrice": 700,
+        "quantity": 1,
+        "total": 700
+      },
+      {
+        "category": "Plumbing",
+        "description": "Strip Forms (RBB)",
+        "unitPrice": 2.5,
+        "quantity": 8.2,
+        "total": 20.5
+      },
+      {
+        "category": "Plumbing",
+        "description": "Valve Actuator",
+        "unitPrice": 209.34,
+        "quantity": 1,
+        "total": 209.34,
+        "details": {
+          "subcategory": "Misc. Plumbing"
+        }
+      }
+    ],
+    "gas": [],
+    "steel": [
+      {
+        "category": "Steel",
+        "description": "Pool Base",
+        "unitPrice": 25,
+        "quantity": 57,
+        "total": 1425
+      },
+      {
+        "category": "Steel",
+        "description": "4-Bar Beam",
+        "unitPrice": 100,
+        "quantity": 1,
+        "total": 100
+      },
+      {
+        "category": "Steel",
+        "description": "Pool Bonding",
+        "unitPrice": 500,
+        "quantity": 1,
+        "total": 500
+      },
+      {
+        "category": "Steel",
+        "description": "Steps & Bench",
+        "unitPrice": 8,
+        "quantity": 35.11,
+        "total": 280.88
+      },
+      {
+        "category": "Steel",
+        "description": "24\" RBB Steel",
+        "unitPrice": 6,
+        "quantity": 4.6,
+        "total": 27.599999999999998
+      },
+      {
+        "category": "Steel",
+        "description": "18\" RBB Steel",
+        "unitPrice": 5,
+        "quantity": 3.6,
+        "total": 18
+      },
+      {
+        "category": "Steel",
+        "description": "Muck Out",
+        "unitPrice": 100,
+        "quantity": 2,
+        "total": 200
+      }
+    ],
+    "electrical": [
+      {
+        "category": "Electrical",
+        "description": "Base Electrical (includes first 65 ft)",
+        "unitPrice": 1650,
+        "quantity": 1,
+        "total": 1650
+      },
+      {
+        "category": "Electrical",
+        "description": "Homerun",
+        "unitPrice": 18,
+        "quantity": 40,
+        "total": 720
+      },
+      {
+        "category": "Electrical",
+        "description": "Automation",
+        "unitPrice": 250,
+        "quantity": 1,
+        "total": 250
+      },
+      {
+        "category": "Electrical",
+        "description": "Bonding",
+        "unitPrice": 300,
+        "quantity": 1,
+        "total": 300
+      },
+      {
+        "category": "Electrical",
+        "description": "Outlet",
+        "unitPrice": 85,
+        "quantity": 1,
+        "total": 85
+      }
+    ],
+    "shotcreteLabor": [
+      {
+        "category": "Shotcrete Labor",
+        "description": "Minimum Labor",
+        "unitPrice": 90,
+        "quantity": 32,
+        "total": 2880
+      }
+    ],
+    "shotcreteMaterial": [
+      {
+        "category": "Shotcrete Material",
+        "description": "Pool Material",
+        "unitPrice": 228,
+        "quantity": 16,
+        "total": 3648
+      },
+      {
+        "category": "Shotcrete Material",
+        "description": "Clean Out",
+        "unitPrice": 125,
+        "quantity": 1,
+        "total": 125
+      },
+      {
+        "category": "Shotcrete Material",
+        "description": "Env / Fuel",
+        "unitPrice": 25,
+        "quantity": 16,
+        "total": 400
+      },
+      {
+        "category": "Shotcrete Material",
+        "description": "Miscellaneous",
+        "unitPrice": 125,
+        "quantity": 1,
+        "total": 125
+      },
+      {
+        "category": "Shotcrete Material",
+        "description": "Material Tax",
+        "unitPrice": 0.0825,
+        "quantity": 4298,
+        "total": 354.58500000000004
+      }
+    ],
+    "tileLabor": [
+      {
+        "category": "Tile Labor",
+        "description": "Level 2 Tile Labor",
+        "unitPrice": 10,
+        "quantity": 57,
+        "total": 570
+      },
+      {
+        "category": "Tile",
+        "description": "Waterproofing",
+        "quantity": 1,
+        "unitPrice": 800,
+        "total": 800,
+        "details": {
+          "subcategory": "Category Adjustments",
+          "categoryAdjustmentId": "b3d8b22f-aa54-4e96-8176-6327cd6473e4",
+          "adjustmentBasis": "cogs",
+          "adjustmentAmount": 800
+        }
+      }
+    ],
+    "tileMaterial": [
+      {
+        "category": "Tile Material",
+        "description": "Level 2 Tile",
+        "unitPrice": 27,
+        "quantity": 57,
+        "total": 1539
+      },
+      {
+        "category": "Tile Material",
+        "description": "Tile Materials Tax",
+        "unitPrice": 0.0825,
+        "quantity": 1539,
+        "total": 126.9675
+      }
+    ],
+    "copingDeckingLabor": [
+      {
+        "category": "Coping Labor",
+        "description": "12x24",
+        "unitPrice": 0,
+        "quantity": 1,
+        "total": 0
+      }
+    ],
+    "copingDeckingMaterial": [
+      {
+        "category": "Coping Material",
+        "description": "12x24",
+        "unitPrice": 0,
+        "quantity": 1,
+        "total": 0
+      }
+    ],
+    "stoneRockworkLabor": [
+      {
+        "category": "Masonry Labor",
+        "description": "24\" RBB Panel Ledge Facing",
+        "unitPrice": 12.5,
+        "quantity": 9.2,
+        "total": 114.99999999999999
+      },
+      {
+        "category": "Masonry Labor",
+        "description": "18\" RBB Panel Ledge Facing",
+        "unitPrice": 12.5,
+        "quantity": 5.4,
+        "total": 67.5
+      }
+    ],
+    "stoneRockworkMaterial": [
+      {
+        "category": "Masonry Material",
+        "description": "24\" RBB Panel Ledge Facing",
+        "unitPrice": 13,
+        "quantity": 10.58,
+        "total": 137.54
+      },
+      {
+        "category": "Masonry Material",
+        "description": "18\" RBB Panel Ledge Facing",
+        "unitPrice": 13,
+        "quantity": 6.21,
+        "total": 80.73
+      },
+      {
+        "category": "Stone & Rockwork Material",
+        "description": "Stone & Rockwork Material Tax (Masonry)",
+        "unitPrice": 0.0825,
+        "quantity": 218.26999999999998,
+        "total": 18.007275
+      }
+    ],
+    "drainage": [],
+    "equipmentOrdered": [
+      {
+        "category": "Equipment",
+        "description": "PMF03 Standard Automation Package",
+        "unitPrice": 4131.610000000001,
+        "quantity": 1,
+        "total": 4131.610000000001
+      },
+      {
+        "category": "Equipment",
+        "description": "Check Valve",
+        "unitPrice": 0,
+        "quantity": 1,
+        "total": 0
+      },
+      {
+        "category": "Equipment",
+        "description": "Hayward 1.65 HP",
+        "unitPrice": 0,
+        "quantity": 1,
+        "total": 0
+      },
+      {
+        "category": "Equipment",
+        "description": "Hayward C3030 (325 SQFT)",
+        "unitPrice": 0,
+        "quantity": 1,
+        "total": 0
+      },
+      {
+        "category": "Equipment",
+        "description": "AQRS Omni - 25K with Salt and Heat",
+        "unitPrice": 0,
+        "quantity": 1,
+        "total": 0
+      },
+      {
+        "category": "Equipment",
+        "description": "25K Salt System",
+        "unitPrice": 0,
+        "quantity": 1,
+        "total": 0
+      },
+      {
+        "category": "Equipment",
+        "description": "Pool Light - Hydura Colored LED Light",
+        "unitPrice": 0,
+        "quantity": 1,
+        "total": 0
+      },
+      {
+        "category": "Equipment",
+        "description": "2' Sheer Descent (upgrade)",
+        "unitPrice": 568,
+        "quantity": 1,
+        "total": 568,
+        "notes": "Cascading Water Feature",
+        "details": {
+          "sourceCategory": "Water Features",
+          "waterFeatureId": "sheer-2"
+        }
+      },
+      {
+        "category": "Equipment",
+        "description": "Equipment Tax",
+        "unitPrice": 0.0825,
+        "quantity": 4699.610000000001,
+        "total": 387.72
+      }
+    ],
+    "equipmentSet": [
+      {
+        "category": "Equipment Set",
+        "description": "Base Equipment Set",
+        "unitPrice": 750,
+        "quantity": 1,
+        "total": 750
+      }
+    ],
+    "waterFeatures": [],
+    "cleanup": [
+      {
+        "category": "Cleanup",
+        "description": "Base Pool Cleanup",
+        "unitPrice": 700,
+        "quantity": 1,
+        "total": 700
+      },
+      {
+        "category": "Cleanup",
+        "description": "RBB Cleanup",
+        "unitPrice": 2.5,
+        "quantity": 14.6,
+        "total": 36.5
+      },
+      {
+        "category": "Cleanup",
+        "description": "Rough Grading",
+        "unitPrice": 700,
+        "quantity": 1,
+        "total": 700
+      }
+    ],
+    "interiorFinish": [
+      {
+        "category": "Interior Finish",
+        "description": "Pebble Tec - Level 1 Finish",
+        "unitPrice": 6.3,
+        "quantity": 850,
+        "total": 5355
+      },
+      {
+        "category": "Interior Finish",
+        "description": "Pool Prep",
+        "unitPrice": 750,
+        "quantity": 1,
+        "total": 750
+      },
+      {
+        "category": "Interior Finish",
+        "description": "Miscellaneous",
+        "unitPrice": 100,
+        "quantity": 1,
+        "total": 100
+      },
+      {
+        "category": "Interior Finish",
+        "description": "Step & Bench Detail",
+        "unitPrice": 20,
+        "quantity": 15.11,
+        "total": 302.2
+      },
+      {
+        "category": "Interior Finish",
+        "description": "Fittings (Drains/Vac/Returns/Hydro)",
+        "unitPrice": 110,
+        "quantity": 1,
+        "total": 110
+      }
+    ],
+    "waterTruck": [
+      {
+        "category": "Water Truck",
+        "description": "Water Truck",
+        "unitPrice": 490,
+        "quantity": 1,
+        "total": 490,
+        "details": {
+          "totalGallons": 5270,
+          "truckTotalGallons": 7000
+        }
+      }
+    ],
+    "fiberglassShell": [],
+    "fiberglassInstall": [],
+    "startupOrientation": [
+      {
+        "category": "Start-Up / Orientation",
+        "description": "Start-Up & 30 Days",
+        "unitPrice": 700,
+        "quantity": 1,
+        "total": 700
+      },
+      {
+        "category": "Start-Up / Orientation",
+        "description": "Add Automation",
+        "unitPrice": 300,
+        "quantity": 1,
+        "total": 300
+      }
+    ],
+    "customFeatures": [
+      {
+        "category": "Custom Features",
+        "description": "24 x 24 pavers",
+        "unitPrice": 900,
+        "quantity": 1,
+        "total": 900,
+        "notes": ""
+      },
+      {
+        "category": "Custom Features",
+        "description": "3 24 x 24 pavers",
+        "unitPrice": 320,
+        "quantity": 1,
+        "total": 320,
+        "notes": ""
+      },
+      {
+        "category": "Custom Features",
+        "description": "backside facing for water feature wall",
+        "unitPrice": 614,
+        "quantity": 1,
+        "total": 614,
+        "notes": ""
+      },
+      {
+        "category": "Custom Features",
+        "description": "chiller",
+        "unitPrice": 3002.17,
+        "quantity": 1,
+        "total": 3002.17,
+        "notes": ""
+      },
+      {
+        "category": "Custom Features",
+        "description": "Custom Feature #5",
+        "unitPrice": 2830,
+        "quantity": 1,
+        "total": 2830,
+        "notes": "additional elect"
+      }
+    ],
+    "totals": {
+      "plansAndEngineering": 420,
+      "layout": 550,
+      "permit": 925,
+      "excavation": 4378.5,
+      "plumbing": 7308.59,
+      "gas": 0,
+      "steel": 2551.48,
+      "electrical": 3005,
+      "shotcreteLabor": 2880,
+      "shotcreteMaterial": 4652.585,
+      "tileLabor": 1370,
+      "tileMaterial": 1665.9675,
+      "copingDeckingLabor": 0,
+      "copingDeckingMaterial": 0,
+      "stoneRockworkLabor": 182.5,
+      "stoneRockworkMaterial": 236.27727499999997,
+      "drainage": 0,
+      "equipmentOrdered": 5087.330000000001,
+      "equipmentSet": 750,
+      "waterFeatures": 0,
+      "cleanup": 1436.5,
+      "interiorFinish": 6617.2,
+      "waterTruck": 490,
+      "fiberglassShell": 0,
+      "fiberglassInstall": 0,
+      "startupOrientation": 1000,
+      "customFeatures": 7666.17,
+      "grandTotal": 53173.099774999995
+    }
+  },
+  "pricingTierId": "bronze",
+  "versionLocked": false,
+  "waterFeatures": {
+    "totalCost": 568,
+    "selections": [
+      {
+        "quantity": 1,
+        "featureId": "sheer-2",
+        "includeValveActuator": true
+      }
+    ],
+    "customOptions": []
+  },
+  "customFeatures": {
+    "features": [
+      {
+        "name": "24 x 24 pavers",
+        "source": "manual",
+        "laborCost": 0,
+        "totalCost": 900,
+        "description": "",
+        "materialCost": 900,
+        "isOffContract": false
+      },
+      {
+        "name": "2nd day dig",
+        "source": "manual",
+        "laborCost": 0,
+        "totalCost": 1500,
+        "description": "",
+        "materialCost": 0,
+        "isOffContract": true
+      },
+      {
+        "name": "electric",
+        "source": "manual",
+        "laborCost": 0,
+        "totalCost": 1000,
+        "description": "",
+        "materialCost": 1000,
+        "isOffContract": true
+      },
+      {
+        "name": "3 24 x 24 pavers",
+        "source": "manual",
+        "laborCost": 195,
+        "totalCost": 320,
+        "description": "",
+        "materialCost": 125,
+        "isOffContract": false
+      },
+      {
+        "name": "backside facing for water feature wall",
+        "source": "manual",
+        "laborCost": 0,
+        "totalCost": 614,
+        "description": "",
+        "materialCost": 614,
+        "isOffContract": false
+      },
+      {
+        "name": "chiller",
+        "source": "manual",
+        "laborCost": 0,
+        "totalCost": 3002.17,
+        "description": "",
+        "materialCost": 3002.17,
+        "isOffContract": false
+      },
+      {
+        "name": "",
+        "source": "manual",
+        "laborCost": 0,
+        "totalCost": 2830,
+        "description": "additional elect",
+        "materialCost": 2830,
+        "isOffContract": false
+      }
+    ],
+    "totalCost": 10166.17
+  },
+  "interiorFinish": {
+    "cost": 0,
+    "color": "Assign Later",
+    "addOns": [],
+    "hasSpa": false,
+    "finishType": "pebble-tec-l1",
+    "surfaceArea": 0,
+    "customOptions": [],
+    "hasWaterproofing": false
+  },
+  "pricingModelId": "8a05b9c2-1737-4921-97a9-9f5c786f118d",
+  "proposalNumber": "PROP-1795027796349",
+  "activeVersionId": "version-m57wjpr",
+  "contentRevision": 0,
+  "ownerAuthUserId": "c355b58d-842d-4971-aafe-9a2a44529d47",
+  "pricingTierName": "Bronze",
+  "versionLockedAt": null,
+  "pricingModelName": "November 2026",
+  "warrantySections": null,
+  "contractOverrides": {},
+  "isOriginalVersion": false,
+  "manualAdjustments": {
+    "negative1": 1,
+    "negative2": 0,
+    "positive1": 0,
+    "positive2": 0
+  },
+  "retailAdjustments": [
+    {
+      "name": "",
+      "amount": -3800
+    },
+    {
+      "name": "",
+      "amount": 0
+    }
+  ],
+  "tileCopingDecking": {
+    "cost": 0,
+    "tileLevel": 2,
+    "copingSize": "12x24",
+    "copingType": "t-2",
+    "deckingArea": 0,
+    "deckingType": "t",
+    "bullnoseLnft": 0,
+    "copingLength": 0,
+    "spillwayLnft": 0,
+    "tileOptionId": "level2",
+    "customOptions": [],
+    "hasRoughGrading": true,
+    "rockworkTileSqft": 0,
+    "doubleBullnoseLnft": 0,
+    "hasTrimTileOnSteps": false,
+    "concreteStepsLength": 0,
+    "additionalTileLength": 0,
+    "isDeckingOffContract": false,
+    "additionalDeckingArea": 0,
+    "additionalDeckingType": "",
+    "isDeckingWasteRemoved": false,
+    "deckingOffContractCost": 0,
+    "rockworkPanelLedgeSqft": 0,
+    "rockworkStackedStoneSqft": 0,
+    "additionalDeckingSelections": [],
+    "isAdditionalDeckingOffContract": false,
+    "rockworkPanelLedgeMaterialSqft": 0,
+    "isAdditionalDeckingWasteRemoved": false
+  },
+  "designerAuthUserId": "c355b58d-842d-4971-aafe-9a2a44529d47",
+  "versionSubmittedAt": null,
+  "versionSubmittedBy": null,
+  "versionCreationMode": "copy",
+  "collaborationEnabled": false,
+  "pricingEngineVersion": "2026-08-17-selected-model-v1",
+  "pricingModelIsDefault": true,
+  "pricingRevisionReview": null,
+  "pricingModelRevisionId": "c3217b2b-a3d7-49f4-8e6e-332294865c18",
+  "pricingModelFranchiseId": "b4c27ce1-1485-4211-8336-3e2d2ef18a14",
+  "contractTemplateRevision": "2026-04-21-blowers-and-2026-contracts-v1",
+  "pricingModelRevisionNumber": 6,
+  "historicalPricingAdjustment": 0
+}

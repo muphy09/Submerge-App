@@ -1,0 +1,11 @@
+Production recovery completed 2026-11-17.
+Proposal: PROP-1784034688213, Jay, Kevin, John Piotrowski, franchise 5555.
+Restored active version: New Equipment Location (version-f09xgqd), saved total $195,160, ten versions total.
+Recovered from 2026-11-17 09:54:10 UTC backup. Business content and all nine archived versions match recovered JSON exactly; only root lastModified, owner and revision-protection metadata were overlaid.
+Database collaboration_enabled=true, content_revision=1 enables existing checked-save protocol. No shares or recipients created. No schema or app changes required.
+Restored proposal JSON MD5: 2978e8322bbcbec3c34de2a711193f32.
+Other production proposals checksum before and after: 9fe71c66453c1d07f4b74eb923df0ab7.
+Verified using John's authenticated database permissions inside rolled-back transactions: read all recovered versions; old direct save rejected UPGRADE_REQUIRED; revision-zero RPC rejected COLLAB_CONFLICT; current revision-one owner edit accepted and advanced to revision two, then rolled back. Final stored revision remains one and restored MD5 unchanged.
+Client compatibility verification: all ten actual recovered versions pass collaboration safety eligibility and preserve root identity and revision metadata when switched through applyActiveVersion and alignCollaborativeProposalRoot.
+John must close any old open editor, restart while connected and reopen the cloud proposal before editing. Old local snapshots cannot directly overwrite the protected row. Editing through the checked save path requires a cloud connection.
+Temporary project vajuwzxpvmplyqgesbkl was permanently deleted after user confirmation. Verified absent from Supabase list_projects; production and staging remain ACTIVE_HEALTHY. Production target hash rechecked after deletion and remains 2978e8322bbcbec3c34de2a711193f32 with revision one, ten versions and protection enabled.

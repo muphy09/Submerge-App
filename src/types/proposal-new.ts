@@ -906,6 +906,8 @@ export interface Proposal {
   ownerAuthUserId?: string;
   currentOwnerName?: string;
   contentRevision?: number;
+  /** Last verified cloud row timestamp; unchanged by local edits or pricing upgrades. */
+  cloudSaveBaseline?: string;
   collaborationEnabled?: boolean;
   sharedPermission?: 'view' | 'contribute';
   designerName?: string;

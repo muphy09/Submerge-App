@@ -135,6 +135,7 @@ const buildCustomFeatureItems = (
           quantity: baseQuantity,
           total: baseTotal,
           notes: feature.description,
+          ...(pricingMode === 'sqft' ? { details: { unit: 'SF' } } : {}),
         });
       }
 

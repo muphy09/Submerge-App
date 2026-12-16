@@ -621,7 +621,7 @@ test('summary workflow starts closed and expands its version details', async ({}
     await expect(window.getByText('Not submitted')).toBeVisible();
     await window.screenshot({ path: testInfo.outputPath('proposal-summary-refresh.png'), fullPage: true });
     await window.setViewportSize({ width: 1600, height: 900 });
-    const versionHeading = window.locator('.proposal-nav-card-header h2');
+    const versionHeading = window.getByRole('heading', { name: 'Versions & Addendums', exact: true });
     expect(await versionHeading.evaluate((element) =>
       element.getBoundingClientRect().height <= Number.parseFloat(getComputedStyle(element).lineHeight) * 1.5)).toBe(true);
     await window.screenshot({ path: testInfo.outputPath('proposal-summary-refresh-1600.png') });

@@ -1,0 +1,24 @@
+{
+  "proposal": "PROP-1794917074283",
+  "version": "version-m57wjpr",
+  "pricingRevision": "1e30f54c-3552-4b66-8601-a93e083ab992",
+  "baselineHash": "976c03f369730683ce0ae5593c7723f8",
+  "baselineUpdatedAt": "2026-11-19T17:35:42.340794+00:00",
+  "recoveredFeatureCount": 7,
+  "snapshotRetail": 76029,
+  "currentRetail": 68759,
+  "mergedRetail": 79829,
+  "offContract": 2500,
+  "cogs": 55874.46391399999,
+  "grossMargin": 21.607310734194346,
+  "preservedLaterEdits": [
+    "contractOverrides",
+    "contractTemplateRevisionId",
+    "contractRevisionReview",
+    "retailAdjustments",
+    "workflow",
+    "versions"
+  ],
+  "verification": "All non-custom cost lines match snapshot exactly; restored saved custom-feature lines; recomputed financial totals; all other live fields preserved",
+  "calculationNote": "Preserves existing saved gravel charge that a full current-engine recalculation would remove"
+}

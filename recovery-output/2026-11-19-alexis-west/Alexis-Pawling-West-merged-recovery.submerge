@@ -1,0 +1,3037 @@
+{
+  "status": "draft",
+  "masonry": {
+    "totalCost": 0,
+    "columnCost": 0,
+    "rbbFacingCost": 0,
+    "raisedSpaFacingCost": 0
+  },
+  "pricing": {
+    "adminFee": 2315.041,
+    "totalCOGS": 55874.46391399999,
+    "grossProfit": 17248.900086000005,
+    "retailPrice": 79829,
+    "adminFeeRate": 0.029,
+    "targetMargin": 0.7,
+    "digCommission": 2195.2975,
+    "g3UpgradeCost": 0,
+    "discountAmount": 0,
+    "baseRetailPrice": 79830,
+    "offContractTotal": 2500,
+    "digCommissionRate": 0.0275,
+    "grossProfitMargin": 21.607310734194346,
+    "closeoutCommission": 2195.2975,
+    "overheadMultiplier": 1.01,
+    "offContractSeparated": true,
+    "closeoutCommissionRate": 0.0275,
+    "manualAdjustmentsTotal": -1,
+    "retailAdjustmentsTotal": 0,
+    "totalCostsBeforeOverhead": 55321.251399999994,
+    "historicalPricingAdjustment": 0
+  },
+  "taxRate": 0.0825,
+  "drainage": {
+    "cost": 0,
+    "customOptions": [],
+    "boxDrainTotalLF": 0,
+    "deckDrainTotalLF": 0,
+    "downspoutTotalLF": 0,
+    "frenchDrainTotalLF": 0
+  },
+  "plumbing": {
+    "cost": 0,
+    "runs": {
+      "gasRun": 0,
+      "spaRun": 0,
+      "cleanerRun": 0,
+      "skimmerRun": 106,
+      "autoFillRun": 0,
+      "mainDrainRun": 86,
+      "infloorValveToEQ": 0,
+      "waterFeature1Run": 96,
+      "waterFeature2Run": 0,
+      "waterFeature3Run": 0,
+      "waterFeature4Run": 0,
+      "additionalSkimmers": 0,
+      "infloorValveToPool": 0,
+      "autoFillElectricRun": 0
+    },
+    "customOptions": []
+  },
+  "subtotal": 55321.251399999994,
+  "versions": [
+    {
+      "status": "draft",
+      "masonry": {
+        "totalCost": 0,
+        "columnCost": 0,
+        "rbbFacingCost": 0,
+        "raisedSpaFacingCost": 0
+      },
+      "pricing": {
+        "adminFee": 2016.631,
+        "totalCOGS": 51334.443214,
+        "grossProfit": 12363.280786000001,
+        "retailPrice": 69539,
+        "adminFeeRate": 0.029,
+        "targetMargin": 0.7,
+        "digCommission": 1912.3225,
+        "g3UpgradeCost": 0,
+        "discountAmount": 0,
+        "baseRetailPrice": 73340,
+        "offContractTotal": 1500,
+        "digCommissionRate": 0.0275,
+        "grossProfitMargin": 17.778916559053197,
+        "closeoutCommission": 1912.3225,
+        "overheadMultiplier": 1.01,
+        "offContractSeparated": true,
+        "closeoutCommissionRate": 0.0275,
+        "manualAdjustmentsTotal": -3801,
+        "retailAdjustmentsTotal": -3800,
+        "totalCostsBeforeOverhead": 50826.1814,
+        "historicalPricingAdjustment": 0
+      },
+      "taxRate": 0.0825,
+      "drainage": {
+        "cost": 0,
+        "customOptions": [],
+        "boxDrainTotalLF": 0,
+        "deckDrainTotalLF": 0,
+        "downspoutTotalLF": 0,
+        "frenchDrainTotalLF": 0
+      },
+      "plumbing": {
+        "cost": 0,
+        "runs": {
+          "gasRun": 0,
+          "spaRun": 0,
+          "cleanerRun": 0,
+          "skimmerRun": 106,
+          "autoFillRun": 0,
+          "mainDrainRun": 86,
+          "infloorValveToEQ": 0,
+          "waterFeature1Run": 96,
+          "waterFeature2Run": 0,
+          "waterFeature3Run": 0,
+          "waterFeature4Run": 0,
+          "additionalSkimmers": 0,
+          "infloorValveToPool": 0,
+          "autoFillElectricRun": 0
+        },
+        "customOptions": []
+      },
+      "subtotal": 50826.1814,
+      "versions": [],
+      "workflow": {
+        "status": "draft",
+        "history": [
+          {
+            "id": "workflow-bdaj27o9",
+            "type": "submitted",
+            "actor": {
+              "name": "Dedra Erwin (West)",
+              "role": "designer",
+              "email": "dedraerwin@ppas.com",
+              "userId": "951d0382-526d-493f-9df1-b1e9d8160ef9"
+            },
+            "metadata": {
+              "reasons": [],
+              "reviewKind": "initial_submission",
+              "approvalNotRequired": true
+            },
+            "toStatus": "approved",
+            "createdAt": "2026-11-17T12:44:16.902Z",
+            "versionId": "original",
+            "fromStatus": "draft",
+            "readByUserIds": [
+              "951d0382-526d-493f-9df1-b1e9d8160ef9"
+            ]
+          },
+          {
+            "id": "workflow-f84pzaw8",
+            "type": "approved",
+            "actor": {
+              "name": "Dedra Erwin (West)",
+              "role": "designer",
+              "email": "dedraerwin@ppas.com",
+              "userId": "951d0382-526d-493f-9df1-b1e9d8160ef9"
+            },
+            "metadata": {
+              "reviewKind": "initial_submission",
+              "approvalNotRequired": true
+            },
+            "toStatus": "approved",
+            "createdAt": "2026-11-17T12:44:16.902Z",
+            "versionId": "original",
+            "fromStatus": "submitted",
+            "readByUserIds": [
+              "951d0382-526d-493f-9df1-b1e9d8160ef9"
+            ]
+          },
+          {
+            "id": "workflow-wr3dw93m",
+            "type": "submitted",
+            "actor": {
+              "name": "Dedra Erwin (West)",
+              "role": "designer",
+              "email": "dedraerwin@ppas.com",
+              "userId": "951d0382-526d-493f-9df1-b1e9d8160ef9"
+            },
+            "metadata": {
+              "reasons": [],
+              "reviewKind": "initial_submission",
+              "approvalNotRequired": true
+            },
+            "toStatus": "approved",
+            "createdAt": "2026-11-17T12:54:01.677Z",
+            "versionId": "original",
+            "fromStatus": "draft",
+            "readByUserIds": [
+              "951d0382-526d-493f-9df1-b1e9d8160ef9"
+            ]
+          },
+          {
+            "id": "workflow-vefztbxm",
+            "type": "approved",
+            "actor": {
+              "name": "Dedra Erwin (West)",
+              "role": "designer",
+              "email": "dedraerwin@ppas.com",
+              "userId": "951d0382-526d-493f-9df1-b1e9d8160ef9"
+            },
+            "metadata": {
+              "reviewKind": "initial_submission",
+              "approvalNotRequired": true
+            },
+            "toStatus": "approved",
+            "createdAt": "2026-11-17T12:54:01.677Z",
+            "versionId": "original",
+            "fromStatus": "submitted",
+            "readByUserIds": [
+              "951d0382-526d-493f-9df1-b1e9d8160ef9"
+            ]
+          },
+          {
+            "id": "workflow-dp4wlwqz",
+            "type": "submitted",
+            "actor": {
+              "name": "Dedra Erwin (West)",
+              "role": "designer",
+              "email": "dedraerwin@ppas.com",
+              "userId": "951d0382-526d-493f-9df1-b1e9d8160ef9"
+            },
+            "metadata": {
+              "reasons": [],
+              "reviewKind": "initial_submission",
+              "approvalNotRequired": true
+            },
+            "toStatus": "approved",
+            "createdAt": "2026-11-18T16:15:44.878Z",
+            "versionId": "version-m57wjpr",
+            "fromStatus": "draft",
+            "readByUserIds": [
+              "951d0382-526d-493f-9df1-b1e9d8160ef9"
+            ]
+          },
+          {
+            "id": "workflow-y7cj67md",
+            "type": "approved",
+            "actor": {
+              "name": "Dedra Erwin (West)",
+              "role": "designer",
+              "email": "dedraerwin@ppas.com",
+              "userId": "951d0382-526d-493f-9df1-b1e9d8160ef9"
+            },
+            "metadata": {
+              "reviewKind": "initial_submission",
+              "approvalNotRequired": true
+            },
+            "toStatus": "approved",
+            "createdAt": "2026-11-18T16:15:44.878Z",
+            "versionId": "version-m57wjpr",
+            "fromStatus": "submitted",
+            "readByUserIds": [
+              "951d0382-526d-493f-9df1-b1e9d8160ef9"
+            ]
+          },
+          {
+            "id": "workflow-7jralqu0",
+            "type": "submitted",
+            "actor": {
+              "name": "Dedra Erwin (West)",
+              "role": "designer",
+              "email": "dedraerwin@ppas.com",
+              "userId": "951d0382-526d-493f-9df1-b1e9d8160ef9"
+            },
+            "metadata": {
+              "reasons": [
+                {
+                  "code": "margin_below_threshold",
+                  "label": "Gross margin is below the designer threshold",
+                  "detail": "17.82% vs 18.00% required"
+                }
+              ],
+              "reviewKind": "initial_submission",
+              "approvalNotRequired": false
+            },
+            "toStatus": "needs_approval",
+            "createdAt": "2026-11-18T18:18:30.951Z",
+            "versionId": "version-m57wjpr",
+            "fromStatus": "draft",
+            "readByUserIds": [
+              "951d0382-526d-493f-9df1-b1e9d8160ef9"
+            ]
+          },
+          {
+            "id": "workflow-0946yo9l",
+            "type": "submitted",
+            "actor": {
+              "name": "Dedra Erwin (West)",
+              "role": "designer",
+              "email": "dedraerwin@ppas.com",
+              "userId": "951d0382-526d-493f-9df1-b1e9d8160ef9"
+            },
+            "metadata": {
+              "reasons": [
+                {
+                  "code": "margin_below_threshold",
+                  "label": "Gross margin is below the designer threshold",
+                  "detail": "17.82% vs 18.00% required"
+                }
+              ],
+              "reviewKind": "initial_submission",
+              "approvalNotRequired": false
+            },
+            "toStatus": "needs_approval",
+            "createdAt": "2026-11-18T18:30:37.461Z",
+            "versionId": "version-m57wjpr",
+            "fromStatus": "draft",
+            "readByUserIds": [
+              "951d0382-526d-493f-9df1-b1e9d8160ef9"
+            ]
+          },
+          {
+            "id": "workflow-djklxy1f",
+            "type": "submitted",
+            "actor": {
+              "name": "Dedra Erwin (West)",
+              "role": "designer",
+              "email": "dedraerwin@ppas.com",
+              "userId": "951d0382-526d-493f-9df1-b1e9d8160ef9"
+            },
+            "metadata": {
+              "reasons": [],
+              "reviewKind": "initial_submission",
+              "approvalNotRequired": true
+            },
+            "toStatus": "approved",
+            "createdAt": "2026-11-18T18:35:47.973Z",
+            "versionId": "version-m57wjpr",
+            "fromStatus": "draft",
+            "readByUserIds": [
+              "951d0382-526d-493f-9df1-b1e9d8160ef9"
+            ]
+          },
+          {
+            "id": "workflow-czsbqydb",
+            "type": "approved",
+            "actor": {
+              "name": "Dedra Erwin (West)",
+              "role": "designer",
+              "email": "dedraerwin@ppas.com",
+              "userId": "951d0382-526d-493f-9df1-b1e9d8160ef9"
+            },
+            "metadata": {
+              "reviewKind": "initial_submission",
+              "approvalNotRequired": true
+            },
+            "toStatus": "approved",
+            "createdAt": "2026-11-18T18:35:47.973Z",
+            "versionId": "version-m57wjpr",
+            "fromStatus": "submitted",
+            "readByUserIds": [
+              "951d0382-526d-493f-9df1-b1e9d8160ef9"
+            ]
+          },
+          {
+            "id": "workflow-hji751f9",
+            "type": "submitted",
+            "actor": {
+              "name": "Dedra Erwin (West)",
+              "role": "designer",
+              "email": "dedraerwin@ppas.com",
+              "userId": "951d0382-526d-493f-9df1-b1e9d8160ef9"
+            },
+            "metadata": {
+              "reasons": [],
+              "reviewKind": "initial_submission",
+              "approvalNotRequired": true
+            },
+            "toStatus": "approved",
+            "createdAt": "2026-11-18T18:35:54.894Z",
+            "versionId": "original",
+            "fromStatus": "approved",
+            "readByUserIds": [
+              "951d0382-526d-493f-9df1-b1e9d8160ef9"
+            ]
+          },
+          {
+            "id": "workflow-fbveqy2b",
+            "type": "approved",
+            "actor": {
+              "name": "Dedra Erwin (West)",
+              "role": "designer",
+              "email": "dedraerwin@ppas.com",
+              "userId": "951d0382-526d-493f-9df1-b1e9d8160ef9"
+            },
+            "metadata": {
+              "reviewKind": "initial_submission",
+              "approvalNotRequired": true
+            },
+            "toStatus": "approved",
+            "createdAt": "2026-11-18T18:35:54.894Z",
+            "versionId": "original",
+            "fromStatus": "submitted",
+            "readByUserIds": [
+              "951d0382-526d-493f-9df1-b1e9d8160ef9"
+            ]
+          },
+          {
+            "id": "workflow-2s5kuob9",
+            "type": "submitted",
+            "actor": {
+              "name": "Dedra Erwin (West)",
+              "role": "designer",
+              "email": "dedraerwin@ppas.com",
+              "userId": "951d0382-526d-493f-9df1-b1e9d8160ef9"
+            },
+            "metadata": {
+              "reasons": [
+                {
+                  "code": "margin_below_threshold",
+                  "label": "Gross margin is below the designer threshold",
+                  "detail": "17.78% vs 18.00% required"
+                }
+              ],
+              "reviewKind": "initial_submission",
+              "approvalNotRequired": false
+            },
+            "toStatus": "needs_approval",
+            "createdAt": "2026-11-18T18:37:12.551Z",
+            "versionId": "original",
+            "fromStatus": "draft",
+            "readByUserIds": [
+              "951d0382-526d-493f-9df1-b1e9d8160ef9"
+            ]
+          }
+        ],
+        "approved": false,
+        "signedAt": null,
+        "signedBy": null,
+        "approvedAt": null,
+        "approvedBy": null,
+        "completedAt": null,
+        "completedBy": null,
+        "submittedAt": "2026-11-18T18:37:12.551Z",
+        "submittedBy": {
+          "name": "Dedra Erwin (West)",
+          "role": "designer",
+          "email": "dedraerwin@ppas.com",
+          "userId": "951d0382-526d-493f-9df1-b1e9d8160ef9"
+        },
+        "needsApproval": false,
+        "approvalReasons": [],
+        "reviewVersionId": null,
+        "signedVersionId": null,
+        "approvedVersionId": null,
+        "approvedVersionIds": [],
+        "submittedVersionId": null,
+        "approvalNotRequired": false,
+        "manualReviewMessage": null,
+        "manualReviewRequested": false,
+        "signedAddendumVersionIds": []
+      },
+      "equipment": {
+        "pump": {
+          "name": "Hayward 1.65 HP",
+          "addCost1": 290,
+          "addCost2": 90,
+          "basePrice": 1240.11,
+          "overheadMultiplier": 0
+        },
+        "addOns": [],
+        "filter": {
+          "name": "Hayward C3030 (325 SQFT)",
+          "sqft": 200,
+          "price": 1103.57,
+          "addCost1": 0,
+          "addCost2": 0,
+          "basePrice": 1109.24
+        },
+        "heater": {
+          "btu": 0,
+          "name": "No Heater",
+          "price": 0,
+          "addCost1": 0,
+          "addCost2": 0,
+          "basePrice": 0,
+          "isVersaFlo": false,
+          "autoAddedForSpa": false
+        },
+        "cleaner": {
+          "name": "No Cleaner",
+          "price": 0,
+          "addCost1": 0,
+          "addCost2": 0,
+          "basePrice": 0,
+          "defaultCleaner": false
+        },
+        "spaLights": [],
+        "totalCost": 0,
+        "automation": {
+          "name": "AQRS Omni - 25K with Salt and Heat",
+          "price": 0,
+          "zones": 0
+        },
+        "poolLights": [
+          {
+            "name": "Hydura Colored LED Light",
+            "type": "pool",
+            "price": 0,
+            "addCost1": 0,
+            "addCost2": 0,
+            "basePrice": 0
+          }
+        ],
+        "saltSystem": {
+          "name": "25K Salt System",
+          "price": 0,
+          "includedSaltCellPlaceholder": false
+        },
+        "hasAutoFill": false,
+        "hasHandrail": false,
+        "hasSpaLight": false,
+        "pumpQuantity": 1,
+        "customOptions": [],
+        "hasBeenEdited": true,
+        "auxiliaryPumps": [],
+        "filterQuantity": 1,
+        "hasBlanketReel": false,
+        "heaterQuantity": 0,
+        "numberOfLights": 0,
+        "additionalPumps": [],
+        "cleanerQuantity": 0,
+        "hasSolarBlanket": false,
+        "includeSpaLights": false,
+        "additionalFilters": [],
+        "additionalHeaters": [],
+        "includePoolLights": true,
+        "automationQuantity": 1,
+        "packageSelectionId": "pmf03-standard-automation",
+        "saltSystemQuantity": 1,
+        "hasStartupChemicals": false,
+        "heaterChillerQuantity": 0,
+        "autoFillSystemQuantity": 0,
+        "packageSelectionTouched": true,
+        "sanitationAccessoryQuantity": 0,
+        "waterFeatureAutoPumpDismissed": false,
+        "applyCustomPackageDefaultPoolLights": false
+      },
+      "poolSpecs": {
+        "spaType": "none",
+        "endDepth": 4.5,
+        "maxWidth": 10,
+        "poolType": "gunite",
+        "spaShape": "round",
+        "spaWidth": 0,
+        "maxLength": 20,
+        "perimeter": 57,
+        "poolShape": "geometric",
+        "spaLength": 0,
+        "deckingArea": 175,
+        "isRaisedSpa": false,
+        "surfaceArea": 198,
+        "hasSiltFence": true,
+        "hasSpillover": false,
+        "shallowDepth": 3.5,
+        "spaPerimeter": 0,
+        "travelDistance": 0,
+        "waterfallCount": 0,
+        "hasTanningShelf": false,
+        "raisedSpaFacing": "none",
+        "hasAutomaticCover": false,
+        "approximateGallons": 6020,
+        "totalStepsAndBench": 35.11,
+        "needsFiberglassCrane": false,
+        "poolToStreetDistance": 0,
+        "fiberglassCraneOption": "no-crane",
+        "needsFiberglassSpaCrane": false,
+        "fiberglassSpaSpecsAutoFilled": false,
+        "fiberglassPoolSpecsAutoFilled": false,
+        "fiberglassSpecAutofillEnabled": true,
+        "automaticCoverManufacturerCost": 0,
+        "fiberglassLedgeSpecsAutoFilled": false
+      },
+      "taxAmount": 0,
+      "totalCost": 69539,
+      "versionId": "original",
+      "electrical": {
+        "cost": 0,
+        "runs": {
+          "lightRun": 78,
+          "electricalRun": 106,
+          "heatPumpElectricalRun": 0
+        },
+        "customOptions": []
+      },
+      "excavation": {
+        "cost": 0,
+        "columns": {
+          "count": 0,
+          "depth": 0,
+          "width": 0,
+          "facing": "none",
+          "height": 0
+        },
+        "rbbLevels": [
+          {
+            "facing": "panel-ledge",
+            "height": 24,
+            "length": 4.6,
+            "backsideFacing": "none",
+            "hasBacksideFacing": false
+          },
+          {
+            "facing": "panel-ledge",
+            "height": 18,
+            "length": 3.6,
+            "backsideFacing": "none",
+            "hasBacksideFacing": false
+          }
+        ],
+        "hasDirtHaul": true,
+        "totalRBBSqft": 0,
+        "customOptions": [],
+        "retainingWalls": [],
+        "additionalBench": 0,
+        "dirtHaulQuantity": 1,
+        "hasDoubleCurtain": false,
+        "hasGravelInstall": true,
+        "hasTightAccessJob": false,
+        "retainingWallType": "None",
+        "doubleCurtainLength": 0,
+        "retainingWallLength": 0,
+        "hasAdditionalDigging": false,
+        "additionalDiggingDays": 1,
+        "exposedPoolWallLevels": [],
+        "gravelInstallQuantity": 0,
+        "hasAdditionalSitePrep": false,
+        "additionalSitePrepHours": 0,
+        "needsSoilSampleEngineer": false
+      },
+      "syncStatus": "synced",
+      "createdDate": "2026-11-17T12:04:34.283Z",
+      "franchiseId": "aa414a3a-f9b2-4c96-b3c0-8ea496105354",
+      "syncMessage": "Synced with cloud",
+      "versionName": "Original Version",
+      "customerInfo": {
+        "city": "Charlotte",
+        "state": "NC",
+        "customerName": "Alexis Pawling"
+      },
+      "designerCode": "9724",
+      "designerName": "Dedra Erwin (West)",
+      "designerRole": "designer",
+      "lastModified": "2026-11-19T17:34:59.888Z",
+      "papDiscounts": {
+        "steel": 0.05,
+        "startup": 0.1,
+        "plumbing": 0,
+        "equipment": 0,
+        "shotcrete": 0,
+        "electrical": 0.05,
+        "excavation": 0.1,
+        "interiorFinish": 0,
+        "fiberglassShell": 0.25,
+        "tileCopingLabor": 0,
+        "tileCopingMaterial": 0
+      },
+      "costBreakdown": {
+        "gas": [],
+        "steel": [
+          {
+            "total": 1368,
+            "category": "Steel",
+            "quantity": 57,
+            "unitPrice": 24,
+            "description": "Pool Base"
+          },
+          {
+            "total": 100,
+            "category": "Steel",
+            "quantity": 1,
+            "unitPrice": 100,
+            "description": "4-Bar Beam"
+          },
+          {
+            "total": 350,
+            "category": "Steel",
+            "quantity": 1,
+            "unitPrice": 350,
+            "description": "Pool Bonding"
+          },
+          {
+            "total": 280.88,
+            "category": "Steel",
+            "quantity": 35.11,
+            "unitPrice": 8,
+            "description": "Steps & Bench"
+          },
+          {
+            "total": 27.599999999999998,
+            "category": "Steel",
+            "quantity": 4.6,
+            "unitPrice": 6,
+            "description": "24\" RBB Steel"
+          },
+          {
+            "total": 18,
+            "category": "Steel",
+            "quantity": 3.6,
+            "unitPrice": 5,
+            "description": "18\" RBB Steel"
+          },
+          {
+            "total": 200,
+            "category": "Steel",
+            "quantity": 2,
+            "unitPrice": 100,
+            "description": "Muck Out"
+          },
+          {
+            "total": -117.224,
+            "category": "Steel",
+            "quantity": 1,
+            "unitPrice": -117.224,
+            "description": "PAP Discount"
+          }
+        ],
+        "layout": [
+          {
+            "total": 50,
+            "category": "Layout",
+            "quantity": 1,
+            "unitPrice": 50,
+            "description": "Pool Only"
+          },
+          {
+            "total": 500,
+            "category": "Layout",
+            "quantity": 1,
+            "unitPrice": 500,
+            "description": "Silt Fencing"
+          }
+        ],
+        "permit": [
+          {
+            "total": 900,
+            "category": "Permit",
+            "quantity": 1,
+            "unitPrice": 900,
+            "description": "Pool Only"
+          },
+          {
+            "total": 75,
+            "category": "Permit",
+            "quantity": 1,
+            "unitPrice": 75,
+            "description": "Permit Runner"
+          }
+        ],
+        "totals": {
+          "gas": 0,
+          "steel": 2227.256,
+          "layout": 550,
+          "permit": 975,
+          "cleanup": 1686.5,
+          "drainage": 0,
+          "plumbing": 7287.23,
+          "tileLabor": 570,
+          "electrical": 2653.35,
+          "excavation": 4057.2,
+          "grandTotal": 50826.1814,
+          "waterTruck": 490,
+          "equipmentSet": 750,
+          "tileMaterial": 401.06625,
+          "waterFeatures": 0,
+          "customFeatures": 3074,
+          "interiorFinish": 6490.2,
+          "shotcreteLabor": 3200,
+          "fiberglassShell": 0,
+          "equipmentOrdered": 4907.02,
+          "fiberglassInstall": 0,
+          "shotcreteMaterial": 4687.225,
+          "copingDeckingLabor": 2961,
+          "startupOrientation": 900,
+          "stoneRockworkLabor": 182.5,
+          "plansAndEngineering": 0,
+          "copingDeckingMaterial": 2540.356875,
+          "stoneRockworkMaterial": 236.27727499999997
+        },
+        "cleanup": [
+          {
+            "total": 950,
+            "category": "Cleanup",
+            "quantity": 1,
+            "unitPrice": 950,
+            "description": "Base Pool Cleanup"
+          },
+          {
+            "total": 36.5,
+            "category": "Cleanup",
+            "quantity": 14.6,
+            "unitPrice": 2.5,
+            "description": "RBB Cleanup"
+          },
+          {
+            "total": 700,
+            "category": "Cleanup",
+            "quantity": 1,
+            "unitPrice": 700,
+            "description": "Rough Grading"
+          }
+        ],
+        "drainage": [],
+        "plumbing": [
+          {
+            "total": 500,
+            "category": "Plumbing",
+            "quantity": 1,
+            "unitPrice": 500,
+            "description": "Short Stub"
+          },
+          {
+            "total": 1825,
+            "category": "Plumbing",
+            "quantity": 73,
+            "unitPrice": 25,
+            "description": "Pool Overrun"
+          },
+          {
+            "total": 1224,
+            "category": "Plumbing",
+            "quantity": 204,
+            "unitPrice": 6,
+            "description": "2.0\" Plumbing"
+          },
+          {
+            "total": 473,
+            "category": "Plumbing",
+            "quantity": 86,
+            "unitPrice": 5.5,
+            "description": "2.5\" Plumbing"
+          },
+          {
+            "total": 596,
+            "category": "Plumbing",
+            "quantity": 66,
+            "unitPrice": 6,
+            "description": "Water Feature 1"
+          },
+          {
+            "total": 576,
+            "category": "Plumbing",
+            "quantity": 96,
+            "unitPrice": 6,
+            "description": "Additional Water Feature Run"
+          },
+          {
+            "total": 714,
+            "category": "Plumbing",
+            "quantity": 204,
+            "unitPrice": 3.5,
+            "description": "Conduit"
+          },
+          {
+            "total": 175,
+            "category": "Plumbing",
+            "quantity": 1,
+            "unitPrice": 175,
+            "description": "Manifold"
+          },
+          {
+            "total": 300,
+            "category": "Plumbing",
+            "quantity": 1,
+            "unitPrice": 300,
+            "description": "Heater Set"
+          },
+          {
+            "total": 700,
+            "category": "Plumbing",
+            "quantity": 1,
+            "unitPrice": 700,
+            "description": "Strip Forms"
+          },
+          {
+            "total": 204.23,
+            "details": {
+              "subcategory": "Misc. Plumbing"
+            },
+            "category": "Plumbing",
+            "quantity": 1,
+            "unitPrice": 204.23,
+            "description": "Valve Actuator"
+          }
+        ],
+        "tileLabor": [
+          {
+            "total": 570,
+            "category": "Tile Labor",
+            "quantity": 57,
+            "unitPrice": 10,
+            "description": "NPT Level 1 Tile Labor"
+          }
+        ],
+        "electrical": [
+          {
+            "total": 2050,
+            "category": "Electrical",
+            "quantity": 1,
+            "unitPrice": 2050,
+            "description": "Base Electrical (includes first 65 ft)"
+          },
+          {
+            "total": 108,
+            "category": "Electrical",
+            "quantity": 6,
+            "unitPrice": 18,
+            "description": "Homerun"
+          },
+          {
+            "total": 250,
+            "category": "Electrical",
+            "quantity": 1,
+            "unitPrice": 250,
+            "description": "Automation"
+          },
+          {
+            "total": 300,
+            "category": "Electrical",
+            "quantity": 1,
+            "unitPrice": 300,
+            "description": "Bonding"
+          },
+          {
+            "total": 85,
+            "category": "Electrical",
+            "quantity": 1,
+            "unitPrice": 85,
+            "description": "Outlet"
+          },
+          {
+            "total": -139.65,
+            "category": "Electrical",
+            "quantity": 1,
+            "unitPrice": -139.65,
+            "description": "PAP Discount"
+          }
+        ],
+        "excavation": [
+          {
+            "total": 2200,
+            "category": "Excavation",
+            "quantity": 1,
+            "unitPrice": 2200,
+            "description": "Base Excavation (Up to 400 SQFT)"
+          },
+          {
+            "total": 39.099999999999994,
+            "category": "Excavation",
+            "quantity": 4.6,
+            "unitPrice": 8.5,
+            "description": "24\" RBB"
+          },
+          {
+            "total": 27,
+            "category": "Excavation",
+            "quantity": 3.6,
+            "unitPrice": 7.5,
+            "description": "18\" RBB"
+          },
+          {
+            "total": 600,
+            "category": "Excavation",
+            "quantity": 1,
+            "unitPrice": 600,
+            "description": "Backfill"
+          },
+          {
+            "total": 544.5,
+            "category": "Excavation",
+            "quantity": 198,
+            "unitPrice": 2.75,
+            "description": "Gravel Install"
+          },
+          {
+            "total": 897,
+            "category": "Excavation",
+            "quantity": 49.81,
+            "unitPrice": 18,
+            "description": "Dirt Haul"
+          },
+          {
+            "total": 125.4,
+            "category": "Excavation",
+            "quantity": 57,
+            "unitPrice": 2,
+            "description": "Pool Bonding"
+          },
+          {
+            "total": 75,
+            "category": "Excavation",
+            "quantity": 1,
+            "unitPrice": 75,
+            "description": "Misc"
+          },
+          {
+            "total": -450.8,
+            "category": "Excavation",
+            "quantity": 1,
+            "unitPrice": -450.8,
+            "description": "PAP Discount"
+          }
+        ],
+        "waterTruck": [
+          {
+            "total": 490,
+            "details": {
+              "totalGallons": 6020,
+              "truckTotalGallons": 7000
+            },
+            "category": "Water Truck",
+            "quantity": 1,
+            "unitPrice": 490,
+            "description": "Water Truck"
+          }
+        ],
+        "equipmentSet": [
+          {
+            "total": 750,
+            "category": "Equipment Set",
+            "quantity": 1,
+            "unitPrice": 750,
+            "description": "Base Equipment Set"
+          }
+        ],
+        "tileMaterial": [
+          {
+            "total": 370.5,
+            "category": "Tile Material",
+            "quantity": 57,
+            "unitPrice": 6.5,
+            "description": "NPT Level 1 Tile"
+          },
+          {
+            "total": 30.56625,
+            "category": "Tile Material",
+            "quantity": 370.5,
+            "unitPrice": 0.0825,
+            "description": "Tile Materials Tax"
+          }
+        ],
+        "waterFeatures": [],
+        "customFeatures": [
+          {
+            "notes": "",
+            "total": 900,
+            "category": "Custom Features",
+            "quantity": 1,
+            "unitPrice": 900,
+            "description": "24 x 24 pavers"
+          },
+          {
+            "notes": "",
+            "total": 560,
+            "category": "Custom Features",
+            "quantity": 1,
+            "unitPrice": 560,
+            "description": "14 24 x 24 pavers"
+          },
+          {
+            "notes": "",
+            "total": 614,
+            "category": "Custom Features",
+            "quantity": 1,
+            "unitPrice": 614,
+            "description": "backside facing for water feature wall"
+          },
+          {
+            "notes": "",
+            "total": 1000,
+            "category": "Custom Features",
+            "quantity": 1,
+            "unitPrice": 1000,
+            "description": "electriic"
+          }
+        ],
+        "interiorFinish": [
+          {
+            "total": 5228,
+            "category": "Interior Finish",
+            "quantity": 850,
+            "unitPrice": 6.15,
+            "description": "StoneScape Level 1 Finish"
+          },
+          {
+            "total": 750,
+            "category": "Interior Finish",
+            "quantity": 1,
+            "unitPrice": 750,
+            "description": "Pool Prep"
+          },
+          {
+            "total": 100,
+            "category": "Interior Finish",
+            "quantity": 1,
+            "unitPrice": 100,
+            "description": "Miscellaneous"
+          },
+          {
+            "total": 302.2,
+            "category": "Interior Finish",
+            "quantity": 15.11,
+            "unitPrice": 20,
+            "description": "Step & Bench Detail"
+          },
+          {
+            "total": 110,
+            "category": "Interior Finish",
+            "quantity": 1,
+            "unitPrice": 110,
+            "description": "Fittings (Drains/Vac/Returns/Hydro)"
+          }
+        ],
+        "shotcreteLabor": [
+          {
+            "total": 3200,
+            "category": "Shotcrete Labor",
+            "quantity": 32,
+            "unitPrice": 100,
+            "description": "Minimum Labor"
+          }
+        ],
+        "fiberglassShell": [],
+        "equipmentOrdered": [
+          {
+            "total": 3965.04,
+            "category": "Equipment",
+            "quantity": 1,
+            "unitPrice": 3965.04,
+            "description": "PMF03 Standard Automation Package"
+          },
+          {
+            "total": 0,
+            "category": "Equipment",
+            "quantity": 1,
+            "unitPrice": 0,
+            "description": "Check Valve"
+          },
+          {
+            "total": 0,
+            "category": "Equipment",
+            "quantity": 1,
+            "unitPrice": 0,
+            "description": "Hayward 1.65 HP"
+          },
+          {
+            "total": 0,
+            "category": "Equipment",
+            "quantity": 1,
+            "unitPrice": 0,
+            "description": "Hayward C3030 (325 SQFT)"
+          },
+          {
+            "total": 0,
+            "category": "Equipment",
+            "quantity": 1,
+            "unitPrice": 0,
+            "description": "AQRS Omni - 25K with Salt and Heat"
+          },
+          {
+            "total": 0,
+            "category": "Equipment",
+            "quantity": 1,
+            "unitPrice": 0,
+            "description": "25K Salt System"
+          },
+          {
+            "total": 0,
+            "category": "Equipment",
+            "quantity": 1,
+            "unitPrice": 0,
+            "description": "Pool Light - Hydura Colored LED Light"
+          },
+          {
+            "notes": "Cascading Water Feature",
+            "total": 568,
+            "details": {
+              "sourceCategory": "Water Features",
+              "waterFeatureId": "sheer-2"
+            },
+            "category": "Equipment",
+            "quantity": 1,
+            "unitPrice": 568,
+            "description": "2' Sheer Descent (upgrade)"
+          },
+          {
+            "total": 373.98,
+            "category": "Equipment",
+            "quantity": 4533.04,
+            "unitPrice": 0.0825,
+            "description": "Equipment Tax"
+          }
+        ],
+        "fiberglassInstall": [],
+        "shotcreteMaterial": [
+          {
+            "total": 3680,
+            "category": "Shotcrete Material",
+            "quantity": 16,
+            "unitPrice": 230,
+            "description": "Pool Material"
+          },
+          {
+            "total": 125,
+            "category": "Shotcrete Material",
+            "quantity": 1,
+            "unitPrice": 125,
+            "description": "Clean Out"
+          },
+          {
+            "total": 400,
+            "category": "Shotcrete Material",
+            "quantity": 16,
+            "unitPrice": 25,
+            "description": "Env / Fuel"
+          },
+          {
+            "total": 125,
+            "category": "Shotcrete Material",
+            "quantity": 1,
+            "unitPrice": 125,
+            "description": "Miscellaneous"
+          },
+          {
+            "total": 357.225,
+            "category": "Shotcrete Material",
+            "quantity": 4330,
+            "unitPrice": 0.0825,
+            "description": "Material Tax"
+          }
+        ],
+        "copingDeckingLabor": [
+          {
+            "total": 756,
+            "category": "Coping Labor",
+            "quantity": 63,
+            "unitPrice": 12,
+            "description": "Travertine Level 2, 12x12 &12x24 Bullnose-Silver, River Silver, Alaskan Silver, Atlantic Gray, Silver Vogue, Dianna Royal , Champagne Beige, Tundra Gray Coping"
+          },
+          {
+            "total": 2205,
+            "details": {
+              "deckingSource": "primary",
+              "offContractGroup": "Decking",
+              "deckingSelectionKey": "primary",
+              "offContractEligible": true,
+              "offContractSelectionLabel": "Travertine Level 2, French Pattern, Atlantic Gray, River Silver Silver Vogue,"
+            },
+            "category": "Decking Labor",
+            "quantity": 183.75,
+            "unitPrice": 12,
+            "description": "Travertine Level 2, French Pattern, Atlantic Gray, River Silver Silver Vogue, Decking Labor"
+          },
+          {
+            "total": 0,
+            "category": "Coping Labor",
+            "quantity": 1,
+            "unitPrice": 0,
+            "description": "12x24"
+          }
+        ],
+        "startupOrientation": [
+          {
+            "total": 700,
+            "category": "Start-Up / Orientation",
+            "quantity": 1,
+            "unitPrice": 700,
+            "description": "Start-Up & 30 Days"
+          },
+          {
+            "total": 300,
+            "category": "Start-Up / Orientation",
+            "quantity": 1,
+            "unitPrice": 300,
+            "description": "Add Automation"
+          },
+          {
+            "total": -100,
+            "category": "Start-Up / Orientation",
+            "quantity": 1,
+            "unitPrice": -100,
+            "description": "PAP Discount"
+          }
+        ],
+        "stoneRockworkLabor": [
+          {
+            "total": 114.99999999999999,
+            "category": "Masonry Labor",
+            "quantity": 9.2,
+            "unitPrice": 12.5,
+            "description": "24\" RBB Panel Ledge Facing"
+          },
+          {
+            "total": 67.5,
+            "category": "Masonry Labor",
+            "quantity": 5.4,
+            "unitPrice": 12.5,
+            "description": "18\" RBB Panel Ledge Facing"
+          }
+        ],
+        "plansAndEngineering": [
+          {
+            "total": 0,
+            "category": "Plans & Engineering",
+            "quantity": 1,
+            "unitPrice": 0,
+            "description": "Pool Only"
+          },
+          {
+            "total": 0,
+            "category": "Plans & Engineering",
+            "quantity": 1,
+            "unitPrice": 0,
+            "description": "Water Features"
+          }
+        ],
+        "copingDeckingMaterial": [
+          {
+            "total": 693,
+            "category": "Coping Material",
+            "quantity": 63,
+            "unitPrice": 11,
+            "description": "Travertine Level 2, 12x12 &12x24 Bullnose-Silver, River Silver, Alaskan Silver, Atlantic Gray, Silver Vogue, Dianna Royal , Champagne Beige, Tundra Gray Coping Material"
+          },
+          {
+            "total": 1653.75,
+            "details": {
+              "deckingSource": "primary",
+              "offContractGroup": "Decking",
+              "deckingSelectionKey": "primary",
+              "offContractEligible": true,
+              "offContractSelectionLabel": "Travertine Level 2, French Pattern, Atlantic Gray, River Silver Silver Vogue,"
+            },
+            "category": "Decking Material",
+            "quantity": 183.75,
+            "unitPrice": 9,
+            "description": "Travertine Level 2, French Pattern, Atlantic Gray, River Silver Silver Vogue, Decking Material"
+          },
+          {
+            "total": 0,
+            "category": "Coping Material",
+            "quantity": 1,
+            "unitPrice": 0,
+            "description": "12x24"
+          },
+          {
+            "total": 57.1725,
+            "category": "Coping Material",
+            "quantity": 693,
+            "unitPrice": 0.0825,
+            "description": "Coping Material Tax"
+          },
+          {
+            "total": 136.43437500000002,
+            "details": {
+              "deckingSource": "primary",
+              "offContractGroup": "Decking",
+              "deckingSelectionKey": "primary",
+              "offContractEligible": true,
+              "offContractSelectionLabel": "Travertine Level 2, French Pattern, Atlantic Gray, River Silver Silver Vogue,"
+            },
+            "category": "Decking Material",
+            "quantity": 1653.75,
+            "unitPrice": 0.0825,
+            "description": "Decking Material Tax"
+          }
+        ],
+        "stoneRockworkMaterial": [
+          {
+            "total": 137.54,
+            "category": "Masonry Material",
+            "quantity": 10.58,
+            "unitPrice": 13,
+            "description": "24\" RBB Panel Ledge Facing"
+          },
+          {
+            "total": 80.73,
+            "category": "Masonry Material",
+            "quantity": 6.21,
+            "unitPrice": 13,
+            "description": "18\" RBB Panel Ledge Facing"
+          },
+          {
+            "total": 18.007275,
+            "category": "Stone & Rockwork Material",
+            "quantity": 218.26999999999998,
+            "unitPrice": 0.0825,
+            "description": "Stone & Rockwork Material Tax (Masonry)"
+          }
+        ]
+      },
+      "pricingTierId": "bronze",
+      "versionLocked": false,
+      "waterFeatures": {
+        "totalCost": 568,
+        "selections": [
+          {
+            "quantity": 1,
+            "featureId": "sheer-2",
+            "includeValveActuator": true
+          }
+        ],
+        "customOptions": []
+      },
+      "customFeatures": {
+        "features": [
+          {
+            "name": "24 x 24 pavers",
+            "source": "manual",
+            "laborCost": 0,
+            "totalCost": 900,
+            "description": "",
+            "materialCost": 900,
+            "isOffContract": false
+          },
+          {
+            "name": "2nd day dig",
+            "source": "manual",
+            "laborCost": 0,
+            "totalCost": 1500,
+            "description": "",
+            "materialCost": 0,
+            "isOffContract": true
+          },
+          {
+            "name": "14 24 x 24 pavers",
+            "source": "manual",
+            "laborCost": 0,
+            "totalCost": 560,
+            "description": "",
+            "materialCost": 560,
+            "isOffContract": false
+          },
+          {
+            "name": "backside facing for water feature wall",
+            "source": "manual",
+            "laborCost": 0,
+            "totalCost": 614,
+            "description": "",
+            "materialCost": 614,
+            "isOffContract": false
+          },
+          {
+            "name": "electriic",
+            "source": "manual",
+            "laborCost": 0,
+            "totalCost": 1000,
+            "description": "",
+            "materialCost": 1000,
+            "isOffContract": false
+          }
+        ],
+        "totalCost": 4574
+      },
+      "interiorFinish": {
+        "cost": 0,
+        "color": "Assign Later",
+        "addOns": [],
+        "hasSpa": false,
+        "finishType": "pebble-tec-l1",
+        "surfaceArea": 0,
+        "customOptions": [],
+        "hasWaterproofing": false
+      },
+      "pricingModelId": "9436fbf1-d4c5-4007-995b-07c46bf871f2",
+      "proposalNumber": "PROP-1794917074283",
+      "activeVersionId": "original",
+      "contentRevision": 0,
+      "ownerAuthUserId": "951d0382-526d-493f-9df1-b1e9d8160ef9",
+      "pricingTierName": "Bronze",
+      "versionLockedAt": null,
+      "pricingModelName": "August 2026",
+      "warrantySections": null,
+      "contractOverrides": {},
+      "isOriginalVersion": true,
+      "manualAdjustments": {
+        "negative1": 1,
+        "negative2": 0,
+        "positive1": 0,
+        "positive2": 0
+      },
+      "retailAdjustments": [
+        {
+          "name": "",
+          "amount": -3800
+        },
+        {
+          "name": "",
+          "amount": 0
+        }
+      ],
+      "tileCopingDecking": {
+        "cost": 0,
+        "tileLevel": 2,
+        "copingSize": "12x24",
+        "copingType": "t-2",
+        "deckingArea": 0,
+        "deckingType": "t",
+        "bullnoseLnft": 0,
+        "copingLength": 0,
+        "spillwayLnft": 0,
+        "tileOptionId": "level2",
+        "customOptions": [],
+        "hasRoughGrading": true,
+        "rockworkTileSqft": 0,
+        "doubleBullnoseLnft": 0,
+        "hasTrimTileOnSteps": false,
+        "concreteStepsLength": 0,
+        "additionalTileLength": 0,
+        "isDeckingOffContract": false,
+        "additionalDeckingArea": 0,
+        "additionalDeckingType": "",
+        "isDeckingWasteRemoved": false,
+        "deckingOffContractCost": 0,
+        "rockworkPanelLedgeSqft": 0,
+        "rockworkStackedStoneSqft": 0,
+        "additionalDeckingSelections": [],
+        "isAdditionalDeckingOffContract": false,
+        "rockworkPanelLedgeMaterialSqft": 0,
+        "isAdditionalDeckingWasteRemoved": false
+      },
+      "designerAuthUserId": "951d0382-526d-493f-9df1-b1e9d8160ef9",
+      "versionSubmittedAt": null,
+      "versionSubmittedBy": null,
+      "collaborationEnabled": false,
+      "pricingEngineVersion": "2026-08-17-selected-model-v1",
+      "pricingModelIsDefault": true,
+      "pricingRevisionReview": {
+        "decision": "upgraded",
+        "decidedAt": "2026-11-18T15:43:16.358Z",
+        "decidedBy": {
+          "name": "Dedra Erwin (West)",
+          "role": "designer",
+          "email": "dedraerwin@ppas.com",
+          "userId": "951d0382-526d-493f-9df1-b1e9d8160ef9"
+        },
+        "detectedAt": "2026-11-18T15:43:16.358Z",
+        "pricingModelId": "9436fbf1-d4c5-4007-995b-07c46bf871f2",
+        "latestRevisionId": "1e30f54c-3552-4b66-8601-a93e083ab992",
+        "underlyingStatus": "draft",
+        "baselineRevisionId": "1e30f54c-3552-4b66-8601-a93e083ab992",
+        "latestRevisionNumber": 10,
+        "baselineRevisionNumber": 10
+      },
+      "pricingModelRevisionId": "1e30f54c-3552-4b66-8601-a93e083ab992",
+      "pricingModelFranchiseId": "aa414a3a-f9b2-4c96-b3c0-8ea496105354",
+      "contractTemplateRevision": "2026-04-21-blowers-and-2026-contracts-v1",
+      "pricingModelRevisionNumber": 10,
+      "historicalPricingAdjustment": 0
+    }
+  ],
+  "workflow": {
+    "status": "draft",
+    "history": [
+      {
+        "id": "workflow-bdaj27o9",
+        "type": "submitted",
+        "actor": {
+          "name": "Dedra Erwin (West)",
+          "role": "designer",
+          "email": "dedraerwin@ppas.com",
+          "userId": "951d0382-526d-493f-9df1-b1e9d8160ef9"
+        },
+        "metadata": {
+          "reasons": [],
+          "reviewKind": "initial_submission",
+          "approvalNotRequired": true
+        },
+        "toStatus": "approved",
+        "createdAt": "2026-11-17T12:44:16.902Z",
+        "versionId": "original",
+        "fromStatus": "draft",
+        "readByUserIds": [
+          "951d0382-526d-493f-9df1-b1e9d8160ef9"
+        ]
+      },
+      {
+        "id": "workflow-f84pzaw8",
+        "type": "approved",
+        "actor": {
+          "name": "Dedra Erwin (West)",
+          "role": "designer",
+          "email": "dedraerwin@ppas.com",
+          "userId": "951d0382-526d-493f-9df1-b1e9d8160ef9"
+        },
+        "metadata": {
+          "reviewKind": "initial_submission",
+          "approvalNotRequired": true
+        },
+        "toStatus": "approved",
+        "createdAt": "2026-11-17T12:44:16.902Z",
+        "versionId": "original",
+        "fromStatus": "submitted",
+        "readByUserIds": [
+          "951d0382-526d-493f-9df1-b1e9d8160ef9"
+        ]
+      },
+      {
+        "id": "workflow-wr3dw93m",
+        "type": "submitted",
+        "actor": {
+          "name": "Dedra Erwin (West)",
+          "role": "designer",
+          "email": "dedraerwin@ppas.com",
+          "userId": "951d0382-526d-493f-9df1-b1e9d8160ef9"
+        },
+        "metadata": {
+          "reasons": [],
+          "reviewKind": "initial_submission",
+          "approvalNotRequired": true
+        },
+        "toStatus": "approved",
+        "createdAt": "2026-11-17T12:54:01.677Z",
+        "versionId": "original",
+        "fromStatus": "draft",
+        "readByUserIds": [
+          "951d0382-526d-493f-9df1-b1e9d8160ef9"
+        ]
+      },
+      {
+        "id": "workflow-vefztbxm",
+        "type": "approved",
+        "actor": {
+          "name": "Dedra Erwin (West)",
+          "role": "designer",
+          "email": "dedraerwin@ppas.com",
+          "userId": "951d0382-526d-493f-9df1-b1e9d8160ef9"
+        },
+        "metadata": {
+          "reviewKind": "initial_submission",
+          "approvalNotRequired": true
+        },
+        "toStatus": "approved",
+        "createdAt": "2026-11-17T12:54:01.677Z",
+        "versionId": "original",
+        "fromStatus": "submitted",
+        "readByUserIds": [
+          "951d0382-526d-493f-9df1-b1e9d8160ef9"
+        ]
+      },
+      {
+        "id": "workflow-dp4wlwqz",
+        "type": "submitted",
+        "actor": {
+          "name": "Dedra Erwin (West)",
+          "role": "designer",
+          "email": "dedraerwin@ppas.com",
+          "userId": "951d0382-526d-493f-9df1-b1e9d8160ef9"
+        },
+        "metadata": {
+          "reasons": [],
+          "reviewKind": "initial_submission",
+          "approvalNotRequired": true
+        },
+        "toStatus": "approved",
+        "createdAt": "2026-11-18T16:15:44.878Z",
+        "versionId": "version-m57wjpr",
+        "fromStatus": "draft",
+        "readByUserIds": [
+          "951d0382-526d-493f-9df1-b1e9d8160ef9"
+        ]
+      },
+      {
+        "id": "workflow-y7cj67md",
+        "type": "approved",
+        "actor": {
+          "name": "Dedra Erwin (West)",
+          "role": "designer",
+          "email": "dedraerwin@ppas.com",
+          "userId": "951d0382-526d-493f-9df1-b1e9d8160ef9"
+        },
+        "metadata": {
+          "reviewKind": "initial_submission",
+          "approvalNotRequired": true
+        },
+        "toStatus": "approved",
+        "createdAt": "2026-11-18T16:15:44.878Z",
+        "versionId": "version-m57wjpr",
+        "fromStatus": "submitted",
+        "readByUserIds": [
+          "951d0382-526d-493f-9df1-b1e9d8160ef9"
+        ]
+      },
+      {
+        "id": "workflow-7jralqu0",
+        "type": "submitted",
+        "actor": {
+          "name": "Dedra Erwin (West)",
+          "role": "designer",
+          "email": "dedraerwin@ppas.com",
+          "userId": "951d0382-526d-493f-9df1-b1e9d8160ef9"
+        },
+        "metadata": {
+          "reasons": [
+            {
+              "code": "margin_below_threshold",
+              "label": "Gross margin is below the designer threshold",
+              "detail": "17.82% vs 18.00% required"
+            }
+          ],
+          "reviewKind": "initial_submission",
+          "approvalNotRequired": false
+        },
+        "toStatus": "needs_approval",
+        "createdAt": "2026-11-18T18:18:30.951Z",
+        "versionId": "version-m57wjpr",
+        "fromStatus": "draft",
+        "readByUserIds": [
+          "951d0382-526d-493f-9df1-b1e9d8160ef9"
+        ]
+      },
+      {
+        "id": "workflow-0946yo9l",
+        "type": "submitted",
+        "actor": {
+          "name": "Dedra Erwin (West)",
+          "role": "designer",
+          "email": "dedraerwin@ppas.com",
+          "userId": "951d0382-526d-493f-9df1-b1e9d8160ef9"
+        },
+        "metadata": {
+          "reasons": [
+            {
+              "code": "margin_below_threshold",
+              "label": "Gross margin is below the designer threshold",
+              "detail": "17.82% vs 18.00% required"
+            }
+          ],
+          "reviewKind": "initial_submission",
+          "approvalNotRequired": false
+        },
+        "toStatus": "needs_approval",
+        "createdAt": "2026-11-18T18:30:37.461Z",
+        "versionId": "version-m57wjpr",
+        "fromStatus": "draft",
+        "readByUserIds": [
+          "951d0382-526d-493f-9df1-b1e9d8160ef9"
+        ]
+      },
+      {
+        "id": "workflow-djklxy1f",
+        "type": "submitted",
+        "actor": {
+          "name": "Dedra Erwin (West)",
+          "role": "designer",
+          "email": "dedraerwin@ppas.com",
+          "userId": "951d0382-526d-493f-9df1-b1e9d8160ef9"
+        },
+        "metadata": {
+          "reasons": [],
+          "reviewKind": "initial_submission",
+          "approvalNotRequired": true
+        },
+        "toStatus": "approved",
+        "createdAt": "2026-11-18T18:35:47.973Z",
+        "versionId": "version-m57wjpr",
+        "fromStatus": "draft",
+        "readByUserIds": [
+          "951d0382-526d-493f-9df1-b1e9d8160ef9"
+        ]
+      },
+      {
+        "id": "workflow-czsbqydb",
+        "type": "approved",
+        "actor": {
+          "name": "Dedra Erwin (West)",
+          "role": "designer",
+          "email": "dedraerwin@ppas.com",
+          "userId": "951d0382-526d-493f-9df1-b1e9d8160ef9"
+        },
+        "metadata": {
+          "reviewKind": "initial_submission",
+          "approvalNotRequired": true
+        },
+        "toStatus": "approved",
+        "createdAt": "2026-11-18T18:35:47.973Z",
+        "versionId": "version-m57wjpr",
+        "fromStatus": "submitted",
+        "readByUserIds": [
+          "951d0382-526d-493f-9df1-b1e9d8160ef9"
+        ]
+      },
+      {
+        "id": "workflow-hji751f9",
+        "type": "submitted",
+        "actor": {
+          "name": "Dedra Erwin (West)",
+          "role": "designer",
+          "email": "dedraerwin@ppas.com",
+          "userId": "951d0382-526d-493f-9df1-b1e9d8160ef9"
+        },
+        "metadata": {
+          "reasons": [],
+          "reviewKind": "initial_submission",
+          "approvalNotRequired": true
+        },
+        "toStatus": "approved",
+        "createdAt": "2026-11-18T18:35:54.894Z",
+        "versionId": "original",
+        "fromStatus": "approved",
+        "readByUserIds": [
+          "951d0382-526d-493f-9df1-b1e9d8160ef9"
+        ]
+      },
+      {
+        "id": "workflow-fbveqy2b",
+        "type": "approved",
+        "actor": {
+          "name": "Dedra Erwin (West)",
+          "role": "designer",
+          "email": "dedraerwin@ppas.com",
+          "userId": "951d0382-526d-493f-9df1-b1e9d8160ef9"
+        },
+        "metadata": {
+          "reviewKind": "initial_submission",
+          "approvalNotRequired": true
+        },
+        "toStatus": "approved",
+        "createdAt": "2026-11-18T18:35:54.894Z",
+        "versionId": "original",
+        "fromStatus": "submitted",
+        "readByUserIds": [
+          "951d0382-526d-493f-9df1-b1e9d8160ef9"
+        ]
+      },
+      {
+        "id": "workflow-2s5kuob9",
+        "type": "submitted",
+        "actor": {
+          "name": "Dedra Erwin (West)",
+          "role": "designer",
+          "email": "dedraerwin@ppas.com",
+          "userId": "951d0382-526d-493f-9df1-b1e9d8160ef9"
+        },
+        "metadata": {
+          "reasons": [
+            {
+              "code": "margin_below_threshold",
+              "label": "Gross margin is below the designer threshold",
+              "detail": "17.78% vs 18.00% required"
+            }
+          ],
+          "reviewKind": "initial_submission",
+          "approvalNotRequired": false
+        },
+        "toStatus": "needs_approval",
+        "createdAt": "2026-11-18T18:37:12.551Z",
+        "versionId": "original",
+        "fromStatus": "draft",
+        "readByUserIds": [
+          "951d0382-526d-493f-9df1-b1e9d8160ef9"
+        ]
+      }
+    ],
+    "approved": false,
+    "signedAt": null,
+    "signedBy": null,
+    "approvedAt": null,
+    "approvedBy": null,
+    "completedAt": null,
+    "completedBy": null,
+    "submittedAt": "2026-11-18T18:37:12.551Z",
+    "submittedBy": {
+      "name": "Dedra Erwin (West)",
+      "role": "designer",
+      "email": "dedraerwin@ppas.com",
+      "userId": "951d0382-526d-493f-9df1-b1e9d8160ef9"
+    },
+    "needsApproval": false,
+    "approvalReasons": [],
+    "reviewVersionId": null,
+    "signedVersionId": null,
+    "approvedVersionId": null,
+    "approvedVersionIds": [],
+    "submittedVersionId": null,
+    "approvalNotRequired": false,
+    "manualReviewMessage": null,
+    "manualReviewRequested": false,
+    "signedAddendumVersionIds": []
+  },
+  "equipment": {
+    "pump": {
+      "name": "Hayward 1.65 HP",
+      "addCost1": 290,
+      "addCost2": 90,
+      "basePrice": 1240.11,
+      "overheadMultiplier": 0
+    },
+    "addOns": [],
+    "filter": {
+      "name": "Hayward C3030 (325 SQFT)",
+      "sqft": 200,
+      "price": 1103.57,
+      "addCost1": 0,
+      "addCost2": 0,
+      "basePrice": 1109.24
+    },
+    "heater": {
+      "btu": 0,
+      "name": "No Heater",
+      "price": 0,
+      "addCost1": 0,
+      "addCost2": 0,
+      "basePrice": 0,
+      "autoAddedForSpa": false
+    },
+    "cleaner": {
+      "name": "No Cleaner",
+      "price": 0,
+      "addCost1": 0,
+      "addCost2": 0,
+      "basePrice": 0,
+      "defaultCleaner": false
+    },
+    "spaLights": [],
+    "totalCost": 0,
+    "automation": {
+      "name": "AQRS Omni - 25K with Salt and Heat",
+      "price": 0,
+      "zones": 0
+    },
+    "poolLights": [
+      {
+        "name": "Hydura Colored LED Light",
+        "type": "pool",
+        "price": 0,
+        "addCost1": 0,
+        "addCost2": 0,
+        "basePrice": 0
+      }
+    ],
+    "saltSystem": {
+      "name": "25K Salt System",
+      "price": 0,
+      "includedSaltCellPlaceholder": false
+    },
+    "hasAutoFill": false,
+    "hasHandrail": false,
+    "hasSpaLight": false,
+    "pumpQuantity": 1,
+    "customOptions": [],
+    "hasBeenEdited": true,
+    "auxiliaryPumps": [],
+    "filterQuantity": 1,
+    "hasBlanketReel": false,
+    "heaterQuantity": 0,
+    "numberOfLights": 0,
+    "additionalPumps": [],
+    "cleanerQuantity": 0,
+    "hasSolarBlanket": false,
+    "includeSpaLights": false,
+    "additionalFilters": [],
+    "additionalHeaters": [],
+    "includePoolLights": true,
+    "automationQuantity": 1,
+    "packageSelectionId": "pmf03-standard-automation",
+    "saltSystemQuantity": 1,
+    "hasStartupChemicals": false,
+    "heaterChillerQuantity": 0,
+    "autoFillSystemQuantity": 0,
+    "packageSelectionTouched": true,
+    "sanitationAccessoryQuantity": 0,
+    "waterFeatureAutoPumpDismissed": false,
+    "applyCustomPackageDefaultPoolLights": false
+  },
+  "poolSpecs": {
+    "spaType": "none",
+    "endDepth": 3.5,
+    "maxWidth": 10,
+    "poolType": "gunite",
+    "spaShape": "round",
+    "spaWidth": 0,
+    "maxLength": 20,
+    "perimeter": 57,
+    "poolShape": "geometric",
+    "spaLength": 0,
+    "deckingArea": 175,
+    "isRaisedSpa": false,
+    "surfaceArea": 198,
+    "hasSiltFence": true,
+    "hasSpillover": false,
+    "shallowDepth": 3.5,
+    "spaPerimeter": 0,
+    "travelDistance": 0,
+    "waterfallCount": 0,
+    "hasTanningShelf": false,
+    "raisedSpaFacing": "none",
+    "hasAutomaticCover": false,
+    "approximateGallons": 5270,
+    "totalStepsAndBench": 35.11,
+    "needsFiberglassCrane": false,
+    "poolToStreetDistance": 0,
+    "fiberglassCraneOption": "no-crane",
+    "needsFiberglassSpaCrane": false,
+    "fiberglassSpaSpecsAutoFilled": false,
+    "fiberglassPoolSpecsAutoFilled": false,
+    "fiberglassSpecAutofillEnabled": true,
+    "automaticCoverManufacturerCost": 0,
+    "fiberglassLedgeSpecsAutoFilled": false
+  },
+  "taxAmount": 0,
+  "totalCost": 79829,
+  "versionId": "version-m57wjpr",
+  "electrical": {
+    "cost": 0,
+    "runs": {
+      "lightRun": 78,
+      "electricalRun": 105,
+      "heatPumpElectricalRun": 0
+    },
+    "customOptions": []
+  },
+  "excavation": {
+    "cost": 0,
+    "columns": {
+      "count": 0,
+      "depth": 0,
+      "width": 0,
+      "facing": "none",
+      "height": 0
+    },
+    "rbbLevels": [
+      {
+        "facing": "panel-ledge",
+        "height": 24,
+        "length": 4.6,
+        "backsideFacing": "none",
+        "hasBacksideFacing": false
+      },
+      {
+        "facing": "panel-ledge",
+        "height": 18,
+        "length": 3.6,
+        "backsideFacing": "none",
+        "hasBacksideFacing": false
+      }
+    ],
+    "hasDirtHaul": true,
+    "totalRBBSqft": 0,
+    "customOptions": [],
+    "retainingWalls": [],
+    "additionalBench": 0,
+    "dirtHaulQuantity": 1,
+    "hasDoubleCurtain": false,
+    "hasGravelInstall": true,
+    "hasTightAccessJob": false,
+    "retainingWallType": "None",
+    "doubleCurtainLength": 0,
+    "retainingWallLength": 0,
+    "hasAdditionalDigging": false,
+    "additionalDiggingDays": 1,
+    "exposedPoolWallLevels": [],
+    "gravelInstallQuantity": 0,
+    "hasAdditionalSitePrep": false,
+    "additionalSitePrepHours": 0,
+    "needsSoilSampleEngineer": false
+  },
+  "syncStatus": "synced",
+  "createdDate": "2026-11-17T14:49:15.392Z",
+  "franchiseId": "aa414a3a-f9b2-4c96-b3c0-8ea496105354",
+  "syncMessage": "Synced with cloud",
+  "versionName": "Version 2with  heater chiller",
+  "customerInfo": {
+    "city": "Charlotte",
+    "state": "NC",
+    "customerName": "Alexis Pawling"
+  },
+  "designerCode": "9724",
+  "designerName": "Dedra Erwin (West)",
+  "designerRole": "designer",
+  "lastModified": "2026-11-19T17:35:43.307Z",
+  "papDiscounts": {
+    "steel": 0.05,
+    "startup": 0.1,
+    "plumbing": 0,
+    "equipment": 0,
+    "shotcrete": 0,
+    "electrical": 0.05,
+    "excavation": 0.1,
+    "interiorFinish": 0,
+    "fiberglassShell": 0.25,
+    "tileCopingLabor": 0,
+    "tileCopingMaterial": 0
+  },
+  "costBreakdown": {
+    "gas": [],
+    "steel": [
+      {
+        "total": 1368,
+        "category": "Steel",
+        "quantity": 57,
+        "unitPrice": 24,
+        "description": "Pool Base"
+      },
+      {
+        "total": 100,
+        "category": "Steel",
+        "quantity": 1,
+        "unitPrice": 100,
+        "description": "4-Bar Beam"
+      },
+      {
+        "total": 350,
+        "category": "Steel",
+        "quantity": 1,
+        "unitPrice": 350,
+        "description": "Pool Bonding"
+      },
+      {
+        "total": 280.88,
+        "category": "Steel",
+        "quantity": 35.11,
+        "unitPrice": 8,
+        "description": "Steps & Bench"
+      },
+      {
+        "total": 27.599999999999998,
+        "category": "Steel",
+        "quantity": 4.6,
+        "unitPrice": 6,
+        "description": "24\" RBB Steel"
+      },
+      {
+        "total": 18,
+        "category": "Steel",
+        "quantity": 3.6,
+        "unitPrice": 5,
+        "description": "18\" RBB Steel"
+      },
+      {
+        "total": 200,
+        "category": "Steel",
+        "quantity": 2,
+        "unitPrice": 100,
+        "description": "Muck Out"
+      },
+      {
+        "total": -117.224,
+        "category": "Steel",
+        "quantity": 1,
+        "unitPrice": -117.224,
+        "description": "PAP Discount"
+      }
+    ],
+    "layout": [
+      {
+        "total": 50,
+        "category": "Layout",
+        "quantity": 1,
+        "unitPrice": 50,
+        "description": "Pool Only"
+      },
+      {
+        "total": 500,
+        "category": "Layout",
+        "quantity": 1,
+        "unitPrice": 500,
+        "description": "Silt Fencing"
+      }
+    ],
+    "permit": [
+      {
+        "total": 900,
+        "category": "Permit",
+        "quantity": 1,
+        "unitPrice": 900,
+        "description": "Pool Only"
+      },
+      {
+        "total": 75,
+        "category": "Permit",
+        "quantity": 1,
+        "unitPrice": 75,
+        "description": "Permit Runner"
+      }
+    ],
+    "totals": {
+      "gas": 0,
+      "steel": 2227.256,
+      "layout": 550,
+      "permit": 975,
+      "cleanup": 1686.5,
+      "drainage": 0,
+      "plumbing": 7283.73,
+      "tileLabor": 570,
+      "electrical": 2636.25,
+      "excavation": 3980.7,
+      "grandTotal": 55321.251399999994,
+      "waterTruck": 490,
+      "equipmentSet": 750,
+      "tileMaterial": 401.06625,
+      "waterFeatures": 0,
+      "customFeatures": 7666.17,
+      "interiorFinish": 6490.2,
+      "shotcreteLabor": 3200,
+      "fiberglassShell": 0,
+      "equipmentOrdered": 4907.02,
+      "fiberglassInstall": 0,
+      "shotcreteMaterial": 4687.225,
+      "copingDeckingLabor": 2961,
+      "startupOrientation": 900,
+      "stoneRockworkLabor": 182.5,
+      "plansAndEngineering": 0,
+      "copingDeckingMaterial": 2540.356875,
+      "stoneRockworkMaterial": 236.27727499999997
+    },
+    "cleanup": [
+      {
+        "total": 950,
+        "category": "Cleanup",
+        "quantity": 1,
+        "unitPrice": 950,
+        "description": "Base Pool Cleanup"
+      },
+      {
+        "total": 36.5,
+        "category": "Cleanup",
+        "quantity": 14.6,
+        "unitPrice": 2.5,
+        "description": "RBB Cleanup"
+      },
+      {
+        "total": 700,
+        "category": "Cleanup",
+        "quantity": 1,
+        "unitPrice": 700,
+        "description": "Rough Grading"
+      }
+    ],
+    "drainage": [],
+    "plumbing": [
+      {
+        "total": 500,
+        "category": "Plumbing",
+        "quantity": 1,
+        "unitPrice": 500,
+        "description": "Short Stub"
+      },
+      {
+        "total": 1825,
+        "category": "Plumbing",
+        "quantity": 73,
+        "unitPrice": 25,
+        "description": "Pool Overrun"
+      },
+      {
+        "total": 1224,
+        "category": "Plumbing",
+        "quantity": 204,
+        "unitPrice": 6,
+        "description": "2.0\" Plumbing"
+      },
+      {
+        "total": 473,
+        "category": "Plumbing",
+        "quantity": 86,
+        "unitPrice": 5.5,
+        "description": "2.5\" Plumbing"
+      },
+      {
+        "total": 596,
+        "category": "Plumbing",
+        "quantity": 66,
+        "unitPrice": 6,
+        "description": "Water Feature 1"
+      },
+      {
+        "total": 576,
+        "category": "Plumbing",
+        "quantity": 96,
+        "unitPrice": 6,
+        "description": "Additional Water Feature Run"
+      },
+      {
+        "total": 710.5,
+        "category": "Plumbing",
+        "quantity": 203,
+        "unitPrice": 3.5,
+        "description": "Conduit"
+      },
+      {
+        "total": 175,
+        "category": "Plumbing",
+        "quantity": 1,
+        "unitPrice": 175,
+        "description": "Manifold"
+      },
+      {
+        "total": 300,
+        "category": "Plumbing",
+        "quantity": 1,
+        "unitPrice": 300,
+        "description": "Heater Set"
+      },
+      {
+        "total": 700,
+        "category": "Plumbing",
+        "quantity": 1,
+        "unitPrice": 700,
+        "description": "Strip Forms"
+      },
+      {
+        "total": 204.23,
+        "details": {
+          "subcategory": "Misc. Plumbing"
+        },
+        "category": "Plumbing",
+        "quantity": 1,
+        "unitPrice": 204.23,
+        "description": "Valve Actuator"
+      }
+    ],
+    "tileLabor": [
+      {
+        "total": 570,
+        "category": "Tile Labor",
+        "quantity": 57,
+        "unitPrice": 10,
+        "description": "NPT Level 1 Tile Labor"
+      }
+    ],
+    "electrical": [
+      {
+        "total": 2050,
+        "category": "Electrical",
+        "quantity": 1,
+        "unitPrice": 2050,
+        "description": "Base Electrical (includes first 65 ft)"
+      },
+      {
+        "total": 90,
+        "category": "Electrical",
+        "quantity": 5,
+        "unitPrice": 18,
+        "description": "Homerun"
+      },
+      {
+        "total": 250,
+        "category": "Electrical",
+        "quantity": 1,
+        "unitPrice": 250,
+        "description": "Automation"
+      },
+      {
+        "total": 300,
+        "category": "Electrical",
+        "quantity": 1,
+        "unitPrice": 300,
+        "description": "Bonding"
+      },
+      {
+        "total": 85,
+        "category": "Electrical",
+        "quantity": 1,
+        "unitPrice": 85,
+        "description": "Outlet"
+      },
+      {
+        "total": -138.75,
+        "category": "Electrical",
+        "quantity": 1,
+        "unitPrice": -138.75,
+        "description": "PAP Discount"
+      }
+    ],
+    "excavation": [
+      {
+        "total": 2200,
+        "category": "Excavation",
+        "quantity": 1,
+        "unitPrice": 2200,
+        "description": "Base Excavation (Up to 400 SQFT)"
+      },
+      {
+        "total": 39.099999999999994,
+        "category": "Excavation",
+        "quantity": 4.6,
+        "unitPrice": 8.5,
+        "description": "24\" RBB"
+      },
+      {
+        "total": 27,
+        "category": "Excavation",
+        "quantity": 3.6,
+        "unitPrice": 7.5,
+        "description": "18\" RBB"
+      },
+      {
+        "total": 600,
+        "category": "Excavation",
+        "quantity": 1,
+        "unitPrice": 600,
+        "description": "Backfill"
+      },
+      {
+        "total": 544.5,
+        "category": "Excavation",
+        "quantity": 198,
+        "unitPrice": 2.75,
+        "description": "Gravel Install"
+      },
+      {
+        "total": 812,
+        "category": "Excavation",
+        "quantity": 45.07,
+        "unitPrice": 18,
+        "description": "Dirt Haul"
+      },
+      {
+        "total": 125.4,
+        "category": "Excavation",
+        "quantity": 57,
+        "unitPrice": 2,
+        "description": "Pool Bonding"
+      },
+      {
+        "total": 75,
+        "category": "Excavation",
+        "quantity": 1,
+        "unitPrice": 75,
+        "description": "Misc"
+      },
+      {
+        "total": -442.3,
+        "category": "Excavation",
+        "quantity": 1,
+        "unitPrice": -442.3,
+        "description": "PAP Discount"
+      }
+    ],
+    "waterTruck": [
+      {
+        "total": 490,
+        "details": {
+          "totalGallons": 5270,
+          "truckTotalGallons": 7000
+        },
+        "category": "Water Truck",
+        "quantity": 1,
+        "unitPrice": 490,
+        "description": "Water Truck"
+      }
+    ],
+    "equipmentSet": [
+      {
+        "total": 750,
+        "category": "Equipment Set",
+        "quantity": 1,
+        "unitPrice": 750,
+        "description": "Base Equipment Set"
+      }
+    ],
+    "tileMaterial": [
+      {
+        "total": 370.5,
+        "category": "Tile Material",
+        "quantity": 57,
+        "unitPrice": 6.5,
+        "description": "NPT Level 1 Tile"
+      },
+      {
+        "total": 30.56625,
+        "category": "Tile Material",
+        "quantity": 370.5,
+        "unitPrice": 0.0825,
+        "description": "Tile Materials Tax"
+      }
+    ],
+    "waterFeatures": [],
+    "customFeatures": [
+      {
+        "notes": "",
+        "total": 900,
+        "category": "Custom Features",
+        "quantity": 1,
+        "unitPrice": 900,
+        "description": "24 x 24 pavers"
+      },
+      {
+        "notes": "",
+        "total": 320,
+        "category": "Custom Features",
+        "quantity": 1,
+        "unitPrice": 320,
+        "description": "3 24 x 24 pavers"
+      },
+      {
+        "notes": "",
+        "total": 614,
+        "category": "Custom Features",
+        "quantity": 1,
+        "unitPrice": 614,
+        "description": "backside facing for water feature wall"
+      },
+      {
+        "notes": "",
+        "total": 3002.17,
+        "category": "Custom Features",
+        "quantity": 1,
+        "unitPrice": 3002.17,
+        "description": "chiller"
+      },
+      {
+        "notes": "additional elect",
+        "total": 2830,
+        "category": "Custom Features",
+        "quantity": 1,
+        "unitPrice": 2830,
+        "description": "Custom Feature #5"
+      }
+    ],
+    "interiorFinish": [
+      {
+        "total": 5228,
+        "category": "Interior Finish",
+        "quantity": 850,
+        "unitPrice": 6.15,
+        "description": "StoneScape Level 1 Finish"
+      },
+      {
+        "total": 750,
+        "category": "Interior Finish",
+        "quantity": 1,
+        "unitPrice": 750,
+        "description": "Pool Prep"
+      },
+      {
+        "total": 100,
+        "category": "Interior Finish",
+        "quantity": 1,
+        "unitPrice": 100,
+        "description": "Miscellaneous"
+      },
+      {
+        "total": 302.2,
+        "category": "Interior Finish",
+        "quantity": 15.11,
+        "unitPrice": 20,
+        "description": "Step & Bench Detail"
+      },
+      {
+        "total": 110,
+        "category": "Interior Finish",
+        "quantity": 1,
+        "unitPrice": 110,
+        "description": "Fittings (Drains/Vac/Returns/Hydro)"
+      }
+    ],
+    "shotcreteLabor": [
+      {
+        "total": 3200,
+        "category": "Shotcrete Labor",
+        "quantity": 32,
+        "unitPrice": 100,
+        "description": "Minimum Labor"
+      }
+    ],
+    "fiberglassShell": [],
+    "equipmentOrdered": [
+      {
+        "total": 3965.04,
+        "category": "Equipment",
+        "quantity": 1,
+        "unitPrice": 3965.04,
+        "description": "PMF03 Standard Automation Package"
+      },
+      {
+        "total": 0,
+        "category": "Equipment",
+        "quantity": 1,
+        "unitPrice": 0,
+        "description": "Check Valve"
+      },
+      {
+        "total": 0,
+        "category": "Equipment",
+        "quantity": 1,
+        "unitPrice": 0,
+        "description": "Hayward 1.65 HP"
+      },
+      {
+        "total": 0,
+        "category": "Equipment",
+        "quantity": 1,
+        "unitPrice": 0,
+        "description": "Hayward C3030 (325 SQFT)"
+      },
+      {
+        "total": 0,
+        "category": "Equipment",
+        "quantity": 1,
+        "unitPrice": 0,
+        "description": "AQRS Omni - 25K with Salt and Heat"
+      },
+      {
+        "total": 0,
+        "category": "Equipment",
+        "quantity": 1,
+        "unitPrice": 0,
+        "description": "25K Salt System"
+      },
+      {
+        "total": 0,
+        "category": "Equipment",
+        "quantity": 1,
+        "unitPrice": 0,
+        "description": "Pool Light - Hydura Colored LED Light"
+      },
+      {
+        "notes": "Cascading Water Feature",
+        "total": 568,
+        "details": {
+          "sourceCategory": "Water Features",
+          "waterFeatureId": "sheer-2"
+        },
+        "category": "Equipment",
+        "quantity": 1,
+        "unitPrice": 568,
+        "description": "2' Sheer Descent (upgrade)"
+      },
+      {
+        "total": 373.98,
+        "category": "Equipment",
+        "quantity": 4533.04,
+        "unitPrice": 0.0825,
+        "description": "Equipment Tax"
+      }
+    ],
+    "fiberglassInstall": [],
+    "shotcreteMaterial": [
+      {
+        "total": 3680,
+        "category": "Shotcrete Material",
+        "quantity": 16,
+        "unitPrice": 230,
+        "description": "Pool Material"
+      },
+      {
+        "total": 125,
+        "category": "Shotcrete Material",
+        "quantity": 1,
+        "unitPrice": 125,
+        "description": "Clean Out"
+      },
+      {
+        "total": 400,
+        "category": "Shotcrete Material",
+        "quantity": 16,
+        "unitPrice": 25,
+        "description": "Env / Fuel"
+      },
+      {
+        "total": 125,
+        "category": "Shotcrete Material",
+        "quantity": 1,
+        "unitPrice": 125,
+        "description": "Miscellaneous"
+      },
+      {
+        "total": 357.225,
+        "category": "Shotcrete Material",
+        "quantity": 4330,
+        "unitPrice": 0.0825,
+        "description": "Material Tax"
+      }
+    ],
+    "copingDeckingLabor": [
+      {
+        "total": 756,
+        "category": "Coping Labor",
+        "quantity": 63,
+        "unitPrice": 12,
+        "description": "Travertine Level 2, 12x12 &12x24 Bullnose-Silver, River Silver, Alaskan Silver, Atlantic Gray, Silver Vogue, Dianna Royal , Champagne Beige, Tundra Gray Coping"
+      },
+      {
+        "total": 2205,
+        "details": {
+          "deckingSource": "primary",
+          "offContractGroup": "Decking",
+          "deckingSelectionKey": "primary",
+          "offContractEligible": true,
+          "offContractSelectionLabel": "Travertine Level 2, French Pattern, Atlantic Gray, River Silver Silver Vogue,"
+        },
+        "category": "Decking Labor",
+        "quantity": 183.75,
+        "unitPrice": 12,
+        "description": "Travertine Level 2, French Pattern, Atlantic Gray, River Silver Silver Vogue, Decking Labor"
+      },
+      {
+        "total": 0,
+        "category": "Coping Labor",
+        "quantity": 1,
+        "unitPrice": 0,
+        "description": "12x24"
+      }
+    ],
+    "startupOrientation": [
+      {
+        "total": 700,
+        "category": "Start-Up / Orientation",
+        "quantity": 1,
+        "unitPrice": 700,
+        "description": "Start-Up & 30 Days"
+      },
+      {
+        "total": 300,
+        "category": "Start-Up / Orientation",
+        "quantity": 1,
+        "unitPrice": 300,
+        "description": "Add Automation"
+      },
+      {
+        "total": -100,
+        "category": "Start-Up / Orientation",
+        "quantity": 1,
+        "unitPrice": -100,
+        "description": "PAP Discount"
+      }
+    ],
+    "stoneRockworkLabor": [
+      {
+        "total": 114.99999999999999,
+        "category": "Masonry Labor",
+        "quantity": 9.2,
+        "unitPrice": 12.5,
+        "description": "24\" RBB Panel Ledge Facing"
+      },
+      {
+        "total": 67.5,
+        "category": "Masonry Labor",
+        "quantity": 5.4,
+        "unitPrice": 12.5,
+        "description": "18\" RBB Panel Ledge Facing"
+      }
+    ],
+    "plansAndEngineering": [
+      {
+        "total": 0,
+        "category": "Plans & Engineering",
+        "quantity": 1,
+        "unitPrice": 0,
+        "description": "Pool Only"
+      },
+      {
+        "total": 0,
+        "category": "Plans & Engineering",
+        "quantity": 1,
+        "unitPrice": 0,
+        "description": "Water Features"
+      }
+    ],
+    "copingDeckingMaterial": [
+      {
+        "total": 693,
+        "category": "Coping Material",
+        "quantity": 63,
+        "unitPrice": 11,
+        "description": "Travertine Level 2, 12x12 &12x24 Bullnose-Silver, River Silver, Alaskan Silver, Atlantic Gray, Silver Vogue, Dianna Royal , Champagne Beige, Tundra Gray Coping Material"
+      },
+      {
+        "total": 1653.75,
+        "details": {
+          "deckingSource": "primary",
+          "offContractGroup": "Decking",
+          "deckingSelectionKey": "primary",
+          "offContractEligible": true,
+          "offContractSelectionLabel": "Travertine Level 2, French Pattern, Atlantic Gray, River Silver Silver Vogue,"
+        },
+        "category": "Decking Material",
+        "quantity": 183.75,
+        "unitPrice": 9,
+        "description": "Travertine Level 2, French Pattern, Atlantic Gray, River Silver Silver Vogue, Decking Material"
+      },
+      {
+        "total": 0,
+        "category": "Coping Material",
+        "quantity": 1,
+        "unitPrice": 0,
+        "description": "12x24"
+      },
+      {
+        "total": 57.1725,
+        "category": "Coping Material",
+        "quantity": 693,
+        "unitPrice": 0.0825,
+        "description": "Coping Material Tax"
+      },
+      {
+        "total": 136.43437500000002,
+        "details": {
+          "deckingSource": "primary",
+          "offContractGroup": "Decking",
+          "deckingSelectionKey": "primary",
+          "offContractEligible": true,
+          "offContractSelectionLabel": "Travertine Level 2, French Pattern, Atlantic Gray, River Silver Silver Vogue,"
+        },
+        "category": "Decking Material",
+        "quantity": 1653.75,
+        "unitPrice": 0.0825,
+        "description": "Decking Material Tax"
+      }
+    ],
+    "stoneRockworkMaterial": [
+      {
+        "total": 137.54,
+        "category": "Masonry Material",
+        "quantity": 10.58,
+        "unitPrice": 13,
+        "description": "24\" RBB Panel Ledge Facing"
+      },
+      {
+        "total": 80.73,
+        "category": "Masonry Material",
+        "quantity": 6.21,
+        "unitPrice": 13,
+        "description": "18\" RBB Panel Ledge Facing"
+      },
+      {
+        "total": 18.007275,
+        "category": "Stone & Rockwork Material",
+        "quantity": 218.26999999999998,
+        "unitPrice": 0.0825,
+        "description": "Stone & Rockwork Material Tax (Masonry)"
+      }
+    ]
+  },
+  "pricingTierId": "bronze",
+  "versionLocked": false,
+  "waterFeatures": {
+    "totalCost": 568,
+    "selections": [
+      {
+        "quantity": 1,
+        "featureId": "sheer-2",
+        "includeValveActuator": true
+      }
+    ],
+    "customOptions": []
+  },
+  "customFeatures": {
+    "features": [
+      {
+        "name": "24 x 24 pavers",
+        "source": "manual",
+        "laborCost": 0,
+        "totalCost": 900,
+        "description": "",
+        "materialCost": 900,
+        "isOffContract": false
+      },
+      {
+        "name": "2nd day dig",
+        "source": "manual",
+        "laborCost": 0,
+        "totalCost": 1500,
+        "description": "",
+        "materialCost": 0,
+        "isOffContract": true
+      },
+      {
+        "name": "electric",
+        "source": "manual",
+        "laborCost": 0,
+        "totalCost": 1000,
+        "description": "",
+        "materialCost": 1000,
+        "isOffContract": true
+      },
+      {
+        "name": "3 24 x 24 pavers",
+        "source": "manual",
+        "laborCost": 195,
+        "totalCost": 320,
+        "description": "",
+        "materialCost": 125,
+        "isOffContract": false
+      },
+      {
+        "name": "backside facing for water feature wall",
+        "source": "manual",
+        "laborCost": 0,
+        "totalCost": 614,
+        "description": "",
+        "materialCost": 614,
+        "isOffContract": false
+      },
+      {
+        "name": "chiller",
+        "source": "manual",
+        "laborCost": 0,
+        "totalCost": 3002.17,
+        "description": "",
+        "materialCost": 3002.17,
+        "isOffContract": false
+      },
+      {
+        "name": "",
+        "source": "manual",
+        "laborCost": 0,
+        "totalCost": 2830,
+        "description": "additional elect",
+        "materialCost": 2830,
+        "isOffContract": false
+      }
+    ],
+    "totalCost": 10166.17
+  },
+  "interiorFinish": {
+    "cost": 0,
+    "color": "Assign Later",
+    "addOns": [],
+    "hasSpa": false,
+    "finishType": "pebble-tec-l1",
+    "surfaceArea": 0,
+    "customOptions": [],
+    "hasWaterproofing": false
+  },
+  "pricingModelId": "9436fbf1-d4c5-4007-995b-07c46bf871f2",
+  "proposalNumber": "PROP-1794917074283",
+  "activeVersionId": "version-m57wjpr",
+  "contentRevision": 0,
+  "ownerAuthUserId": "951d0382-526d-493f-9df1-b1e9d8160ef9",
+  "pricingTierName": "Bronze",
+  "versionLockedAt": null,
+  "pricingModelName": "August 2026",
+  "warrantySections": null,
+  "contractOverrides": {
+    "p1_2": "917-597-7127",
+    "p1_4": "28209",
+    "p1_5": "alexispawling.interiors@gmail.com",
+    "p1_18": "X",
+    "p1_1b": "1687 Sterling Rd.",
+    "p1_20": "X",
+    "p2_46": "917-597-7127",
+    "p2_48": "28209",
+    "p2_49": "alexispawling.interiors@gmail.com",
+    "p2_45b": "1687 Sterling Rd.",
+    "p1_pay_deposit": "$2000",
+    "p1_deposit_amount": "$2000",
+    "p1_body_job_site_address": "1687 Sterling Rd.",
+    "p1_house_sewer_municipal": "X",
+    "p1_house_water_municipal": "X"
+  },
+  "isOriginalVersion": false,
+  "manualAdjustments": {
+    "negative1": 1,
+    "negative2": 0,
+    "positive1": 0,
+    "positive2": 0
+  },
+  "retailAdjustments": [
+    {
+      "name": "pool",
+      "amount": 0
+    },
+    {
+      "name": "",
+      "amount": 0
+    }
+  ],
+  "tileCopingDecking": {
+    "cost": 0,
+    "tileLevel": 2,
+    "copingSize": "12x24",
+    "copingType": "t-2",
+    "deckingArea": 0,
+    "deckingType": "t",
+    "bullnoseLnft": 0,
+    "copingLength": 0,
+    "spillwayLnft": 0,
+    "tileOptionId": "level2",
+    "customOptions": [],
+    "hasRoughGrading": true,
+    "rockworkTileSqft": 0,
+    "doubleBullnoseLnft": 0,
+    "hasTrimTileOnSteps": false,
+    "concreteStepsLength": 0,
+    "additionalTileLength": 0,
+    "isDeckingOffContract": false,
+    "additionalDeckingArea": 0,
+    "additionalDeckingType": "",
+    "isDeckingWasteRemoved": false,
+    "deckingOffContractCost": 0,
+    "rockworkPanelLedgeSqft": 0,
+    "rockworkStackedStoneSqft": 0,
+    "additionalDeckingSelections": [],
+    "isAdditionalDeckingOffContract": false,
+    "rockworkPanelLedgeMaterialSqft": 0,
+    "isAdditionalDeckingWasteRemoved": false
+  },
+  "contractTemplateId": "b0a60edc-2ed4-4835-a4b3-74faaa39a768",
+  "designerAuthUserId": "951d0382-526d-493f-9df1-b1e9d8160ef9",
+  "versionSubmittedAt": null,
+  "versionSubmittedBy": null,
+  "versionCreationMode": "copy",
+  "collaborationEnabled": false,
+  "pricingEngineVersion": "2026-08-17-selected-model-v1",
+  "pricingModelIsDefault": true,
+  "pricingRevisionReview": {
+    "decision": "upgraded",
+    "decidedAt": "2026-11-18T15:53:10.812Z",
+    "decidedBy": {
+      "name": "Dedra Erwin (West)",
+      "role": "designer",
+      "email": "dedraerwin@ppas.com",
+      "userId": "951d0382-526d-493f-9df1-b1e9d8160ef9"
+    },
+    "detectedAt": "2026-11-18T15:53:10.812Z",
+    "pricingModelId": "9436fbf1-d4c5-4007-995b-07c46bf871f2",
+    "latestRevisionId": "1e30f54c-3552-4b66-8601-a93e083ab992",
+    "underlyingStatus": "draft",
+    "baselineRevisionId": "1e30f54c-3552-4b66-8601-a93e083ab992",
+    "latestRevisionNumber": 10,
+    "baselineRevisionNumber": 10
+  },
+  "contractRevisionReview": {
+    "decision": "upgraded",
+    "decidedAt": "2026-11-19T14:54:49.048Z",
+    "decidedBy": {
+      "name": "Dedra Erwin (West)",
+      "role": "designer",
+      "email": "dedraerwin@ppas.com",
+      "userId": "951d0382-526d-493f-9df1-b1e9d8160ef9"
+    },
+    "detectedAt": "2026-11-19T14:54:49.048Z",
+    "latestRevisionId": "413198cb-f282-4baf-8dac-1f8da29fec44",
+    "latestRevisionNumber": 3
+  },
+  "pricingModelRevisionId": "1e30f54c-3552-4b66-8601-a93e083ab992",
+  "pricingModelFranchiseId": "aa414a3a-f9b2-4c96-b3c0-8ea496105354",
+  "contractTemplateRevision": "2026-04-21-blowers-and-2026-contracts-v1",
+  "contractTemplateRevisionId": "413198cb-f282-4baf-8dac-1f8da29fec44",
+  "pricingModelRevisionNumber": 10,
+  "historicalPricingAdjustment": 0,
+  "contractTemplateRevisionNumber": 3
+}
